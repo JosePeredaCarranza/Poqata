@@ -13,15 +13,11 @@ export default function TextIndex() {
         {EDITABLE_PAGES.map((page) => (
           <li className="text-row" key={page.key}>
             <div><h2>{page.name}</h2><p>{page.description}</p></div>
-            {page.key === "inicio" ? (
-              <><span className="editable-status">Editable</span><Link href="/textos/inicio" className="row-link">Abrir&nbsp; ↗</Link></>
-            ) : (
-              <><span className="pending-status">Pendiente</span><span className="row-link row-link--inactive">Incremento 02</span></>
-            )}
+            <span className="editable-status">Editable</span><Link href={`/textos/${page.key}`} className="row-link">Abrir&nbsp; ↗</Link>
           </li>
         ))}
       </ul>
-      <p className="index-note">El editor maestro se amplía a las demás páginas sin cambiar sus nombres ni rutas oficiales.</p>
+      <p className="index-note">Cada página tiene una clave editorial estable. Los nombres, rutas y estructura oficial permanecen protegidos.</p>
     </CmsShell>
   );
 }

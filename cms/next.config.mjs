@@ -2,8 +2,9 @@ import { fileURLToPath } from "node:url";
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // This separate app is only started by cms/scripts/start.mjs on loopback.
+  // The CMS script and isolated tests bind this app to loopback only.
   turbopack: { root: fileURLToPath(new URL("..", import.meta.url)) },
+  distDir: process.env.CMS_LOCAL_TEST === "1" ? ".next-test" : ".next",
   devIndicators: false,
 };
 

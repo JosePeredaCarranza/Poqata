@@ -1,19 +1,19 @@
-# CMS local — incremento 01
+# CMS local — incremento 02
 
-Base: rama `codex/cms-foundation` creada desde `main` en el commit `e4aa8c4362714a0a9086040a8a7020148f9466b3`. La PoC en `poc/architecture-validation` no forma parte del producto.
+Base aceptada: `ea5c9a4` (`codex/cms-foundation`). Este incremento se desarrolla en `codex/cms-seven-pages-d1`. La PoC histórica y los archivos de marca sin seguimiento permanecen fuera del producto.
 
-## Ejecutar
+## Iniciar y usar
 
-Desde la raíz del repositorio, con Node.js 24 o superior y dependencias instaladas:
+Desde la raíz, con Node.js 24 o superior:
 
 ```powershell
 npm ci
 npm run cms:dev
 ```
 
-Abrir `http://127.0.0.1:3100`. El comando aplica la migración antes de iniciar. La base se guarda en `cms/.data/editorial.sqlite` y no se versiona. Reiniciar el proceso no borra el borrador.
+Abre `http://127.0.0.1:3100`, entra a **Textos del sitio** y selecciona cualquiera de las siete páginas. Cada una tiene un campo comercial con clave fija. Guarda el borrador, detén el servidor con Ctrl+C, vuelve a iniciarlo y revisa el contenido y su vista previa. `cms/.data/editorial.sqlite` conserva los borradores entre reinicios y está ignorado por Git. La migración se aplica al iniciar o mediante `npm run cms:migrate`.
 
-Para migrar manualmente: `npm run cms:migrate`. La migración `cms/migrations/0001_editorial_texts.sql` usa SQL compatible con SQLite/D1; este incremento usa solo SQLite de Node en la computadora local. No se creó D1 remoto ni se incluyó Wrangler como dependencia.
+Las páginas son Inicio (`hero_support`), Servicios (`overview`), Desarrollo web (`intro`), Sistemas empresariales personalizados (`intro`), Aplicaciones móviles (`intro`), Nosotros (`intro`) y Contacto (`intro`). La clave compuesta `(page_key, field_key)` identifica cada texto. Los nombres oficiales, rutas, navegación y estructura visual no son editables.
 
 ## Verificar
 
@@ -22,14 +22,17 @@ npm run cms:typecheck
 npm run build
 npm run typecheck
 npm run cms:test
+npm run cms:test:d1
 ```
 
-El test de integración usa una base temporal, inicia el CMS, guarda un borrador con espacios conservados, reinicia el proceso y comprueba recuperación exacta, validación, conflicto de versión, texto HTML escapado y ausencia del borrador en la exportación pública. Requiere que el puerto 3100 esté libre y que `npm run build` se haya ejecutado antes. Para comprobar cambios sin guardar con teclado: abrir Textos → Inicio, modificar el campo, pulsar Tab hasta Textos del sitio y Enter; el diálogo debe mantener foco y permitir continuar o descartar. Recargar o cerrar la pestaña con cambios pendientes debe mostrar la advertencia del navegador. Si se usa Atrás en la navegación interna, el texto pendiente se conserva en el almacenamiento de sesión del navegador y se recupera al volver a Inicio.
+`cms:test` usa SQLite de Node en una base temporal y el puerto local 3110, separado del CMS normal en 3100. Comprueba los siete editores y borradores, reinicio, contenido exacto, conflictos, validación, vista previa con HTML escapado y ausencia de los borradores en la exportación pública. Requiere haber ejecutado `npm run build` para disponer de `out/index.html`.
 
-Capturas móviles: [índice](evidence/text-index-mobile.png), [editor](evidence/editor-mobile.png), [aviso de salida](evidence/unsaved-mobile.png), [vista previa](evidence/preview-mobile.png).
+`cms:test:d1` usa Wrangler 4 como dependencia de desarrollo, aplica **solo** `cms/migrations/0001_editorial_texts.sql` a un D1 local temporal y levanta un Worker de prueba en `127.0.0.1:3199`. El Worker importa el mismo contrato editorial y el adaptador de `cms/lib/d1-repository.ts`. Se verifican lectura de valores iniciales, inserción de los siete campos, actualización condicionada por versión, conflicto, validación y recuperación exacta tras reiniciar Wrangler. El estado temporal se elimina al terminar. `cms/wrangler.d1-local.jsonc` contiene un ID ficticio y no define recurso remoto utilizable.
 
-## Alcance y seguridad
+## Alcance
 
-El CMS corre solo con `NODE_ENV=development`, variable local de arranque y servidor ligado a `127.0.0.1`. La API comprueba host/origen y no tiene autenticación productiva. El sitio principal sigue con exportación estática y no incluye el código ni los datos del CMS. No se han implementado publicación, despliegue, usuarios, artículos, proyectos, imágenes ni edición de las otras seis páginas. No desplegar esta aplicación: el incremento 02 deberá reemplazar el acceso provisional por autenticación y autorización reales antes de cualquier exposición de red.
+El CMS Next.js sigue usando **SQLite de Node** para su ruta API, editor y vista previa. El adaptador D1 se verificó en el Worker local de prueba; no se ha conectado al CMS Next.js ni se ha probado en Cloudflare remoto. `cms/lib/draft-repository.ts` concentra el contrato, las consultas parametrizadas y la lógica de revisión que comparten ambos adaptadores.
 
-La interfaz sigue las pantallas aprobadas de Figma para panel, índice, editor y aviso de salida. El logo blanco y el logo sobre fondo claro se copiaron del kit local sin modificar el original. La descarga temporal de activos de Figma falló por DNS del entorno; las variantes oscuras aún pendientes de validación no se usaron. DM Sans no estaba disponible localmente: se emplea una familia de sistema como reserva.
+El CMS solo arranca en desarrollo, ligado a `127.0.0.1`, con comprobaciones de host y origen para las escrituras. No tiene autenticación productiva y no debe exponerse a la red. Guardar un borrador no modifica el sitio estático, no despliega y no envía solicitudes a Cloudflare remoto. Quedan fuera publicación, usuarios, R2, Resend, artículos, proyectos e imágenes.
+
+Los enlaces y la recarga advierten sobre cambios sin guardar; la navegación Atrás conserva el texto pendiente en el almacenamiento de sesión para recuperarlo al volver. Las capturas del incremento 01 permanecen en `cms/evidence/`; la interfaz del índice ahora habilita los siete destinos.

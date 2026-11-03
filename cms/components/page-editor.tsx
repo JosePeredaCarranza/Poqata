@@ -3,13 +3,13 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { CmsShell } from "./cms-shell";
-import { HOME_FIELD, type Draft } from "../lib/editorial";
+import { type Draft, type EditablePage } from "../lib/editorial";
 
 type ApiError = { error?: string; current?: Draft };
-const UNSAVED_KEY = "poqata:inicio:hero_support:unsaved";
 
-export function HomeEditor() {
+export function PageEditor({ page }: { page: EditablePage }) {
   const router = useRouter();
+  const unsavedKey = `poqata:${page.key}:${page.field.key}:unsaved`;
   const [saved, setSaved] = useState<Draft | null>(null);
   const [value, setValue] = useState("");
   const [loading, setLoading] = useState(true);
@@ -26,7 +26,7 @@ export function HomeEditor() {
 
   useEffect(() => {
     let active = true;
-    fetch("/api/drafts", { cache: "no-store" })
+    fetch(`/api/drafts?pageKey=${encodeURIComponent(page.key)}&fieldKey=${encodeURIComponent(page.field.key)}`, { cache: "no-store" })
       .then(async (response) => {
         if (!response.ok) throw new Error("No se pudo recuperar el borrador local.");
         return await response.json() as Draft;
@@ -36,7 +36,7 @@ export function HomeEditor() {
         setSaved(draft);
         let nextValue = draft.content;
         try {
-          const pending = JSON.parse(sessionStorage.getItem(UNSAVED_KEY) || "null") as { value?: unknown; baseVersion?: unknown } | null;
+          const pending = JSON.parse(sessionStorage.getItem(unsavedKey) || "null") as { value?: unknown; baseVersion?: unknown } | null;
           if (typeof pending?.value === "string" && pending.value !== draft.content) {
             if (pending.baseVersion === draft.version) {
               nextValue = pending.value;
@@ -52,7 +52,7 @@ export function HomeEditor() {
       .catch((reason) => { if (active) setError(String(reason.message || reason)); })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
-  }, []);
+  }, [page.key, page.field.key, unsavedKey]);
 
   useEffect(() => {
     function warn(event: BeforeUnloadEvent) {
@@ -65,10 +65,10 @@ export function HomeEditor() {
   useEffect(() => {
     if (!saved) return;
     try {
-      if (dirty) sessionStorage.setItem(UNSAVED_KEY, JSON.stringify({ value, baseVersion: saved.version }));
-      else if (recovery === null) sessionStorage.removeItem(UNSAVED_KEY);
+      if (dirty) sessionStorage.setItem(unsavedKey, JSON.stringify({ value, baseVersion: saved.version }));
+      else if (recovery === null) sessionStorage.removeItem(unsavedKey);
     } catch { /* El aviso al salir sigue activo cuando el almacenamiento no está disponible. */ }
-  }, [dirty, value, saved, recovery]);
+  }, [dirty, value, saved, recovery, unsavedKey]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -95,8 +95,8 @@ export function HomeEditor() {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          pageKey: HOME_FIELD.pageKey,
-          fieldKey: HOME_FIELD.fieldKey,
+          pageKey: page.key,
+          fieldKey: page.field.key,
           content: submitted,
           expectedVersion: saved.version,
         }),
@@ -136,16 +136,16 @@ export function HomeEditor() {
 
   return (
     <CmsShell active="textos" onNavigate={handleNavigate}>
-      <p className="eyebrow">TEXTOS DEL SITIO / INICIO</p>
-      <h1>Editar propuesta de valor</h1>
-      <p className="intro">Patrón reutilizado por Inicio, Servicios, Desarrollo web, Sistemas empresariales personalizados, Aplicaciones móviles, Nosotros y Contacto. No cambia nombres oficiales, rutas, logo ni estructura.</p>
-      <p className="section-label">Inicio / sección principal — editor compartido</p>
+      <p className="eyebrow">TEXTOS DEL SITIO / {page.name.toUpperCase()}</p>
+      <h1>Editar {page.name}</h1>
+      <p className="intro">Edita el texto comercial de esta página. El nombre oficial, la ruta, la navegación y la estructura visual permanecen protegidos.</p>
+      <p className="section-label">{page.name} / texto principal — editor compartido</p>
       <div className="editor-form">
-        <label htmlFor="home-support">Texto comercial</label>
+        <label htmlFor="page-text">{page.field.label}</label>
         <textarea
-          id="home-support"
+          id="page-text"
           value={value}
-          maxLength={HOME_FIELD.maxLength}
+          maxLength={page.field.maxLength}
           disabled={loading || saved === null}
           onChange={(event) => { setValue(event.target.value); setNotice(""); }}
           aria-describedby="draft-meta draft-status"
@@ -153,15 +153,10 @@ export function HomeEditor() {
         />
         <p className="field-help" id="draft-meta">
           {loading ? "Cargando borrador…" : saved ? (
-            saved.version === 0 ? "Valor inicial · todavía no hay un borrador guardado" :
+            saved.version === 0 ? "Todavía no hay un borrador guardado" :
               "Borrador guardado · revisión " + saved.version + " · " + new Date(saved.updatedAt || "").toLocaleString("es-PE")
           ) : "No se pudo cargar el valor guardado."}
         </p>
-        <div className="editor-secondary">
-          <label htmlFor="home-description">Descripción complementaria</label>
-          <textarea id="home-description" readOnly value="Explica qué puede resolver Poqata sin prometer resultados." rows={4} aria-describedby="description-note" />
-          <p className="field-help" id="description-note">Este campo se habilitará en el siguiente incremento.</p>
-        </div>
       </div>
       <div className="info-panel editor-info" id="draft-status" role="status" aria-live="polite">
         {error ? <><strong>Error recuperable:</strong> {error} {conflict && <button type="button" className="inline-action" onClick={loadCurrent}>Cargar revisión guardada</button>} {recovery !== null && <button type="button" className="inline-action" onClick={restoreUnsaved}>Recuperar texto local</button>}</> :
@@ -174,7 +169,7 @@ export function HomeEditor() {
         </button>
         <button type="button" className="button button--secondary" onClick={() => {
           if (dirty) { setError("Guarda los cambios antes de abrir la vista previa."); return; }
-          router.push("/textos/inicio/vista-previa");
+          router.push(`/textos/${page.key}/vista-previa`);
         }} disabled={loading || saved === null}>Vista previa</button>
       </div>
       <p className="editor-note">Guardar un borrador no inicia una publicación ni modifica el sitio público.</p>
@@ -185,7 +180,7 @@ export function HomeEditor() {
           <button type="button" className="button button--primary" autoFocus onClick={() => setDialogOpen(false)}>Continuar editando</button>
           <button type="button" className="button button--secondary" onClick={() => {
             allowDiscardNavigation.current = true;
-            try { sessionStorage.removeItem(UNSAVED_KEY); } catch { /* El descarte sigue navegando. */ }
+            try { sessionStorage.removeItem(unsavedKey); } catch { /* El descarte sigue navegando. */ }
             setDialogOpen(false);
             if (pendingHref) window.location.assign(pendingHref);
           }}>Descartar cambios</button>

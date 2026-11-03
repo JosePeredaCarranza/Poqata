@@ -9,7 +9,8 @@
     "cms:dev": "node cms/scripts/start.mjs",
     "cms:migrate": "node cms/scripts/migrate.mjs",
     "cms:typecheck": "tsc --noEmit -p cms/tsconfig.json",
-    "cms:test": "node --test cms/tests/*.test.mjs"
+    "cms:test": "node --test cms/tests/local-cms.test.mjs",
+    "cms:test:d1": "node cms/scripts/run-d1-test.mjs"
   },
   "dependencies": {
     "next": "^16.3.0",
@@ -20,6 +21,7 @@
     "@types/node": "^24.0.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
-    "typescript": "^5.9.0"
+    "typescript": "^5.9.0",
+    "wrangler": "^4.157.0"
   }
 }

@@ -6,3 +6,5 @@ out/
 *.tsbuildinfo
 cms/.data/
 cms/.next/
+cms/.next-test/
+cms/.wrangler/

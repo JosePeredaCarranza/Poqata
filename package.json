@@ -5,7 +5,11 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "cms:dev": "node cms/scripts/start.mjs",
+    "cms:migrate": "node cms/scripts/migrate.mjs",
+    "cms:typecheck": "tsc --noEmit -p cms/tsconfig.json",
+    "cms:test": "node --test cms/tests/*.test.mjs"
   },
   "dependencies": {
     "next": "^16.3.0",

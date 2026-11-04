@@ -1,0 +1,39 @@
+{
+  "baseCommit": "a2fac55",
+  "backend": "D1 local de Wrangler",
+  "importedVersion": 2,
+  "approvedA": {
+    "approvalId": "inicio-hero_support-v3-9f30b49049f3cdb223378bc4d1fb5c03cb67cdbbe54c27cec6845400abd9be6c",
+    "contentHash": "9f30b49049f3cdb223378bc4d1fb5c03cb67cdbbe54c27cec6845400abd9be6c",
+    "artifactHash": "a7acab2a984e8c76790a935f535ed55bd62bb9c6749b0d8ceb3c04a2eed6a7ce"
+  },
+  "approvedB": {
+    "approvalId": "inicio-hero_support-v4-5256ac4a0b84afc401808edb5c15c58a7ba5ac6b0f6160dd9d8a60180dded1ef",
+    "contentHash": "5256ac4a0b84afc401808edb5c15c58a7ba5ac6b0f6160dd9d8a60180dded1ef",
+    "artifactHash": "7b72004b29097ab5cd3b59e19f30f4c8afa0bb147a83924cde77c025658aa1f4"
+  },
+  "repeatedArtifactMatches": true,
+  "failedBuildPreservedPrevious": true,
+  "staleRevisionRejected": true,
+  "previewRecoveredFromD1": true,
+  "workerGuarded": true,
+  "routes": [
+    {
+      "route": "/",
+      "status": 200
+    },
+    {
+      "route": "/robots.txt",
+      "status": 200
+    },
+    {
+      "route": "/sitemap.xml",
+      "status": 200
+    },
+    {
+      "route": "/manifest.webmanifest",
+      "status": 200
+    }
+  ],
+  "result": "compilación local verificada"
+}

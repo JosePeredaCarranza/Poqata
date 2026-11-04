@@ -22,7 +22,7 @@ async function start(dbPath) {
   const child = spawn(process.execPath, [nextBin, "dev", "cms", "-H", "127.0.0.1", "-p", "3110"], {
     cwd: projectRoot,
     stdio: ["ignore", "pipe", "pipe"],
-    env: { ...process.env, CMS_LOCAL_ONLY: "1", CMS_LOCAL_TEST: "1", CMS_LOCAL_PORT: "3110", CMS_LOCAL_DB_PATH: dbPath, NEXT_TELEMETRY_DISABLED: "1" },
+    env: { ...process.env, CMS_LOCAL_ONLY: "1", CMS_DRAFT_BACKEND: "sqlite", CMS_LOCAL_TEST: "1", CMS_LOCAL_PORT: "3110", CMS_LOCAL_DB_PATH: dbPath, NEXT_TELEMETRY_DISABLED: "1" },
   });
   let output = "";
   child.stdout.on("data", (chunk) => { output += chunk; });

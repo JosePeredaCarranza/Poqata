@@ -10,6 +10,10 @@ const wrangler = resolve(root, "node_modules/wrangler/bin/wrangler.js");
 const config = resolve(root, "cms/wrangler.d1-local.jsonc");
 const testRoot = resolve(root, "cms/.data");
 const origin = "http://127.0.0.1:3199";
+const localFetch = (url, init = {}) => fetch(url, {
+  ...init,
+  headers: { Origin: "http://127.0.0.1:3100", "X-Poqata-Local-CMS": "1", ...init.headers },
+});
 const pages = [
   ["inicio", "hero_support"], ["servicios", "overview"], ["desarrollo-web", "intro"],
   ["sistemas-empresariales", "intro"], ["aplicaciones-moviles", "intro"],
@@ -27,7 +31,7 @@ async function start(env, statePath) {
   for (let attempt = 0; attempt < 100; attempt++) {
     if (child.exitCode !== null) throw new Error("Wrangler local terminó: " + output);
     try {
-      const response = await fetch(urlFor("inicio", "hero_support"), { signal: AbortSignal.timeout(1500) });
+      const response = await localFetch(urlFor("inicio", "hero_support"), { signal: AbortSignal.timeout(1500) });
       if (response.ok) return child;
     } catch {}
     await new Promise((done) => setTimeout(done, 300));
@@ -57,14 +61,15 @@ test("el esquema y repositorio funcionan con D1 local de Wrangler", { timeout: 1
     });
     assert.equal(migration.status, 0, migration.stdout + migration.stderr);
     assert.match(migration.stdout, /0001_editorial_texts\.sql/);
+    assert.match(migration.stdout, /0002_approved_revisions\.sql/);
 
     child = await start(env, statePath);
     const saved = new Map();
     for (const [pageKey, fieldKey] of pages) {
-      const before = await (await fetch(urlFor(pageKey, fieldKey))).json();
+      const before = await (await localFetch(urlFor(pageKey, fieldKey))).json();
       assert.equal(before.version, 0);
       const content = `  D1 local ${pageKey} ñ <script>  `;
-      const response = await fetch(`${origin}/draft`, {
+      const response = await localFetch(`${origin}/draft`, {
         method: "PUT", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ pageKey, fieldKey, content, expectedVersion: 0 }),
       });
@@ -75,28 +80,28 @@ test("el esquema y repositorio funcionan con D1 local de Wrangler", { timeout: 1
       saved.set(pageKey, result);
     }
 
-    const stale = await fetch(`${origin}/draft`, {
+    const stale = await localFetch(`${origin}/draft`, {
       method: "PUT", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ pageKey: "servicios", fieldKey: "overview", content: "No debe sobrescribir", expectedVersion: 0 }),
     });
     assert.equal(stale.status, 409);
     assert.equal((await stale.json()).current.content, saved.get("servicios").content);
 
-    const update = await fetch(`${origin}/draft`, {
+    const update = await localFetch(`${origin}/draft`, {
       method: "PUT", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ pageKey: "servicios", fieldKey: "overview", content: "Segunda revisión exacta", expectedVersion: 1 }),
     });
     assert.equal(update.status, 200);
     assert.equal((await update.json()).version, 2);
 
-    const staleUpdate = await fetch(`${origin}/draft`, {
+    const staleUpdate = await localFetch(`${origin}/draft`, {
       method: "PUT", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ pageKey: "servicios", fieldKey: "overview", content: "No debe sobrescribir", expectedVersion: 1 }),
     });
     assert.equal(staleUpdate.status, 409);
     assert.equal((await staleUpdate.json()).current.version, 2);
 
-    const invalid = await fetch(`${origin}/draft`, {
+    const invalid = await localFetch(`${origin}/draft`, {
       method: "PUT", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ pageKey: "servicios", fieldKey: "name", content: "Alteración", expectedVersion: 0 }),
     });
@@ -105,7 +110,7 @@ test("el esquema y repositorio funcionan con D1 local de Wrangler", { timeout: 1
     await stop(child);
     child = await start(env, statePath);
     for (const [pageKey, fieldKey] of pages) {
-      const recovered = await (await fetch(urlFor(pageKey, fieldKey))).json();
+      const recovered = await (await localFetch(urlFor(pageKey, fieldKey))).json();
       assert.equal(recovered.content, pageKey === "servicios" ? "Segunda revisión exacta" : saved.get(pageKey).content);
       assert.equal(recovered.version, pageKey === "servicios" ? 2 : 1);
     }

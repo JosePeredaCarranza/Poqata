@@ -1,6 +1,7 @@
 import { nodeSqliteRepository } from "../../../lib/db";
 import { readDraft, writeDraft } from "../../../lib/draft-repository";
 import { getField, HOME_FIELD, validateDraftInput } from "../../../lib/editorial";
+import { getLocalD1Draft, localD1Request, usesLocalD1 } from "../../../lib/local-d1";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -34,7 +35,10 @@ export async function GET(request: Request) {
   const fieldKey = url.searchParams.get("fieldKey") ?? HOME_FIELD.fieldKey;
   if (!getField(pageKey, fieldKey)) return Response.json({ error: "Página o campo no admitido." }, { status: 400, headers });
   try {
-    return Response.json(await readDraft(nodeSqliteRepository(), pageKey, fieldKey), { headers });
+    const draft = usesLocalD1()
+      ? await getLocalD1Draft(pageKey, fieldKey)
+      : await readDraft(nodeSqliteRepository(), pageKey, fieldKey);
+    return Response.json(draft, { headers });
   } catch {
     return Response.json({ error: "No se pudo leer el borrador local." }, { status: 500, headers });
   }
@@ -53,6 +57,13 @@ export async function PUT(request: Request) {
     if (raw.length > 4096) return Response.json({ error: "Solicitud demasiado grande." }, { status: 413, headers });
     const parsed = validateDraftInput(JSON.parse(raw));
     if (!parsed.ok) return Response.json({ error: parsed.message }, { status: 400, headers });
+    if (usesLocalD1()) {
+      const response = await localD1Request("/draft", {
+        method: "PUT", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(parsed),
+      });
+      return Response.json(await response.json(), { status: response.status, headers });
+    }
     const repository = nodeSqliteRepository();
     const saved = await writeDraft(repository, parsed.pageKey, parsed.fieldKey, parsed.content, parsed.expectedVersion);
     if (!saved) return Response.json(

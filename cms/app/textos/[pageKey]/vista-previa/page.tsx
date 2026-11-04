@@ -4,6 +4,7 @@ import { CmsShell } from "../../../../components/cms-shell";
 import { nodeSqliteRepository } from "../../../../lib/db";
 import { readDraft } from "../../../../lib/draft-repository";
 import { getPage } from "../../../../lib/editorial";
+import { getLocalD1Draft, usesLocalD1 } from "../../../../lib/local-d1";
 
 export const dynamic = "force-dynamic";
 
@@ -11,7 +12,9 @@ export default async function PagePreview({ params }: { params: Promise<{ pageKe
   const { pageKey } = await params;
   const page = getPage(pageKey);
   if (!page) notFound();
-  const draft = await readDraft(nodeSqliteRepository(), page.key, page.field.key);
+  const draft = usesLocalD1()
+    ? await getLocalD1Draft(page.key, page.field.key)
+    : await readDraft(nodeSqliteRepository(), page.key, page.field.key);
   return (
     <CmsShell active="textos">
       <p className="eyebrow">TEXTOS DEL SITIO / {page.name.toUpperCase()}</p>

@@ -3,6 +3,7 @@ import { randomBytes } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve, relative, isAbsolute } from "node:path";
 import { fileURLToPath } from "node:url";
+import { recoverLocalUsers } from "./recover-local-users.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 process.chdir(root);
@@ -26,6 +27,8 @@ if (!existsSync(vars))
     flag: "wx",
   });
 process.loadEnvFile(vars);
+await recoverLocalUsers(state);
+console.log(`Estado editorial local: ${resolve(state, "v3")}`);
 const port = process.env.PAYLOAD_PORT || "3200";
 if (!["3200", "3220"].includes(port))
   throw new Error("Puerto editorial local no permitido.");

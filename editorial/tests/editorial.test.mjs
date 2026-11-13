@@ -2,6 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
 import { randomBytes, createHash } from "node:crypto";
+import { backup, DatabaseSync } from "node:sqlite";
+import { getPlatformProxy } from "wrangler";
 import {
   mkdirSync,
   mkdtempSync,
@@ -215,6 +217,71 @@ test(
         password,
       });
       assert.ok(register.response.ok, JSON.stringify(register.data));
+      // Reproduce the initial unversioned -> v3 transition using genuine Payload credentials.
+      const currentD1 = join(
+        env.POQATA_PAYLOAD_STATE_DIR,
+        "v3/d1/miniflare-D1DatabaseObject",
+      );
+      const databaseName = readdirSync(currentD1).find(
+        (name) => name.endsWith(".sqlite") && name !== "metadata.sqlite",
+      );
+      assert.ok(databaseName);
+      const oldD1 = join(
+        env.POQATA_PAYLOAD_STATE_DIR,
+        "d1/miniflare-D1DatabaseObject",
+      );
+      mkdirSync(oldD1, { recursive: true });
+      const previousDatabase = join(oldD1, databaseName);
+      const original = new DatabaseSync(join(currentD1, databaseName), {
+        readOnly: true,
+      });
+      try {
+        await backup(original, previousDatabase);
+      } catch (error) {
+        throw new Error(
+          "No se pudo preparar el respaldo de la cuenta de prueba.",
+          { cause: error },
+        );
+      } finally {
+        original.close();
+      }
+      const fixture = new DatabaseSync(previousDatabase);
+      try {
+        fixture.exec("PRAGMA journal_mode=DELETE");
+      } finally {
+        fixture.close();
+      }
+      await stop(child);
+      const previousHash = hash(readFileSync(previousDatabase));
+      const proxy = await getPlatformProxy({
+        configPath: join(editorial, "wrangler.jsonc"),
+        remoteBindings: false,
+        persist: { path: join(env.POQATA_PAYLOAD_STATE_DIR, "v3") },
+      });
+      try {
+        await proxy.env.D1.prepare("DELETE FROM users").run();
+        await proxy.env.D1.prepare("UPDATE pages SET content = ? WHERE key = ?")
+          .bind(
+            "Contenido actual conservado al recuperar el usuario.",
+            "contacto",
+          )
+          .run();
+      } finally {
+        await proxy.dispose();
+      }
+      child = await start(env);
+      assert.equal(
+        (await (await request("/api/users/init")).json()).initialized,
+        true,
+      );
+      assert.equal(hash(readFileSync(previousDatabase)), previousHash);
+      const currentPages = await (
+        await request("/api/pages?limit=10&depth=0")
+      ).json();
+      assert.equal(
+        currentPages.docs.find((page) => page.key === "contacto").content,
+        "Contenido actual conservado al recuperar el usuario.",
+      );
       const login = await json("/api/users/login", "POST", { email, password });
       assert.ok(login.response.ok, JSON.stringify(login.data));
       const admin = login.data.token;
@@ -741,6 +808,9 @@ test(
       };
       evidence.worker = workerEvidence;
       evidence.initialMigrationApplied = true;
+      evidence.previousStateUserRecovered = true;
+      evidence.originalPasswordWorksAfterRecovery = true;
+      evidence.currentContentPreservedDuringRecovery = true;
     } catch (error) {
       console.error(child?.testOutput?.().slice(-12000));
       throw error;

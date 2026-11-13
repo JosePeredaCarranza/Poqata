@@ -14,6 +14,7 @@
     "generate:types": "payload generate:types",
     "generate:importmap": "payload generate:importmap",
     "db:migrate:local": "node scripts/migrate-local.mjs",
+    "users:recover:local": "node scripts/recover-local-users.mjs",
     "worker:build": "opennextjs-cloudflare build",
     "worker:preview": "node scripts/worker-preview.mjs",
     "test": "node tests/editorial.test.mjs",

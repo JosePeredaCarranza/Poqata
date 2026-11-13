@@ -1,10 +1,12 @@
 import { spawn, spawnSync } from "node:child_process";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { recoverLocalUsers } from "./recover-local-users.mjs";
 const root = fileURLToPath(new URL("../", import.meta.url));
 process.chdir(root);
 const state =
   process.env.POQATA_PAYLOAD_STATE_DIR || resolve(root, ".data/cloudflare");
+await recoverLocalUsers(state);
 const child = spawn(
   process.execPath,
   [

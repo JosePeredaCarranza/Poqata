@@ -24,9 +24,9 @@
   "buildWithoutCMS": true,
   "previousArtifactPreservedOnFailure": true,
   "reproducibleArtifact": true,
-  "snapshot": "payload-33aec8257ce4b1114bfa09870e471d76704dc965aefd9e0e10800dd7a618fd17",
-  "contentHash": "33aec8257ce4b1114bfa09870e471d76704dc965aefd9e0e10800dd7a618fd17",
-  "artifactHash": "0594a224106ad2c3526b390dc53c08a2a283b9f1b08bbeb017fb602ea1192b0d",
+  "snapshot": "payload-8ec815c5a95ea90abcf804a823c15223663b7030896a126292af28831b2fb27e",
+  "contentHash": "8ec815c5a95ea90abcf804a823c15223663b7030896a126292af28831b2fb27e",
+  "artifactHash": "0f10ed1da2e3107531c63f2aa3110c96fd590e374734f47ff117743e06b36b4e",
   "localRoutes": [
     {
       "path": "/",
@@ -78,15 +78,10 @@
     }
   ],
   "worker": {
-    "verified": true,
-    "nativeAuth": true,
-    "d1DraftAndRestart": true,
-    "r2UploadAndRestart": true,
-    "sameApprovedSnapshot": true,
-    "nativePanel": true,
-    "nativeAutosave": true,
-    "richTextEditor": true,
-    "consoleErrors": []
+    "verified": false
   },
-  "initialMigrationApplied": true
+  "initialMigrationApplied": true,
+  "previousStateUserRecovered": true,
+  "originalPasswordWorksAfterRecovery": true,
+  "currentContentPreservedDuringRecovery": true
 }

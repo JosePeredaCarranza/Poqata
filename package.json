@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "node scripts/normalize-static-export.mjs",
     "typecheck": "tsc --noEmit",
     "cms:dev": "node cms/scripts/start.mjs",
     "cms:migrate": "node cms/scripts/migrate.mjs",
@@ -14,7 +15,8 @@
     "cms:test:publication": "node cms/scripts/run-publication-test.mjs",
     "cms:approve:local": "node cms/scripts/approve-local.mjs",
     "site:build:local": "node cms/scripts/build-public-local.mjs",
-    "site:serve:local": "node cms/scripts/static-server.mjs"
+    "site:serve:local": "node cms/scripts/static-server.mjs",
+    "site:test": "node scripts/verify-public.mjs"
   },
   "dependencies": {
     "next": "^16.3.0",

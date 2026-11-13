@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-12T23:55:00Z",
+  "title": "Design System: Poqata",
+  "extensions": {
+    "breakpoints": [
+      { "name": "navigation", "value": "1000px" },
+      { "name": "single-column", "value": "700px" }
+    ],
+    "motion": [
+      {
+        "name": "control",
+        "value": "160ms ease",
+        "purpose": "Transiciones de color; desactivadas con reduced motion."
+      }
+    ],
+    "shadows": []
+  },
+  "components": [
+    {
+      "name": "Botón principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Acción de contacto del sistema aprobado.",
+      "html": "<button class=\"ds-button\">Cuéntanos qué necesitas</button>",
+      "css": ".ds-button{background:var(--ink,#101d32);color:#fff;border:0;border-radius:5px;padding:17px 20px;font:600 17px 'DM Sans',sans-serif}.ds-button:hover{background:#263c53}.ds-button:focus-visible{outline:3px solid #a94424;outline-offset:5px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "A — Editorial clara con interacción puntual",
+    "overview": "Sistema aprobado de Hito 2, registrado a partir del sitio implementado.",
+    "rules": [],
+    "dos": ["Preservar recursos oficiales y contenido verificable."],
+    "donts": ["Inventar clientes, cifras o publicaciones."]
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "result": "compilación local verificada",
+  "routes": [
+    {
+      "route": "/",
+      "status": 200
+    },
+    {
+      "route": "/servicios/",
+      "status": 200
+    },
+    {
+      "route": "/servicios/desarrollo-web/",
+      "status": 200
+    },
+    {
+      "route": "/servicios/sistemas-empresariales-personalizados/",
+      "status": 200
+    },
+    {
+      "route": "/servicios/aplicaciones-moviles/",
+      "status": 200
+    },
+    {
+      "route": "/nosotros/",
+      "status": 200
+    },
+    {
+      "route": "/contacto/",
+      "status": 200
+    },
+    {
+      "route": "/proyectos/",
+      "status": 200
+    },
+    {
+      "route": "/articulos/",
+      "status": 200
+    },
+    {
+      "route": "/privacidad/",
+      "status": 200
+    },
+    {
+      "route": "/ruta-inexistente/",
+      "status": 404
+    },
+    {
+      "route": "/proyectos/no-publicado/",
+      "status": 404
+    },
+    {
+      "route": "/articulos/retirado/",
+      "status": 404
+    },
+    {
+      "route": "/textos/inicio/",
+      "status": 404
+    }
+  ],
+  "privateContentExcluded": true,
+  "fictionalDetailsEmitted": false
+}

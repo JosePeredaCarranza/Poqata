@@ -87,7 +87,7 @@ test("CMS usa D1 local y solo activa una revisión aprobada tras verificar el bu
   const baseline = cli(next, ["build"], baselineEnv);
   assert.equal(baseline.status, 0, baseline.stdout + baseline.stderr);
   const initialHtml = readFileSync(join(output, "index.html"), "utf8");
-  assert.match(initialHtml, /Proyecto en desarrollo/);
+  assert.match(initialHtml, /Desarrollamos software a medida para resolver necesidades empresariales/);
   const initialHash = digest(initialHtml);
 
   let child;
@@ -180,7 +180,7 @@ test("CMS usa D1 local y solo activa una revisión aprobada tras verificar el bu
   } finally {
     if (child) await stop(child);
   }
-  const evidencePath = resolve(root, "cms/evidence/increment-03-local.json");
+  const evidencePath = resolve(root, process.env.CMS_PUBLICATION_EVIDENCE_PATH || "cms/evidence/increment-03-local.json");
   const { writeFileSync } = await import("node:fs");
   writeFileSync(evidencePath, JSON.stringify(evidence, null, 2) + "\n");
 });

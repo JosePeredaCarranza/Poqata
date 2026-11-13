@@ -5,6 +5,7 @@ import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "nod
 import { fileURLToPath } from "node:url";
 import { requestLocalD1 } from "./local-d1-request.mjs";
 import { startStaticServer } from "./static-server.mjs";
+import { normalizeStaticExport } from "../../scripts/normalize-static-export.mjs";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const dataRoot = resolve(root, "cms/.data");
@@ -122,6 +123,7 @@ try {
     cwd: root, env: buildEnv, encoding: "utf8", timeout: 120000, windowsHide: true,
   });
   if (build.status !== 0) throw new Error("Falló Next.js; la compilación anterior permanece activa.\n" + build.stdout + build.stderr);
+  normalizeStaticExport(stage);
 
   const pocMarker = resolve(stage, "__poc-version.json");
   if (existsSync(pocMarker)) unlinkSync(pocMarker);

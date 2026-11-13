@@ -1,29 +1,44 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import localFont from "next/font/local";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/commercial";
 import { siteDescription, siteName, siteUrl } from "@/lib/site";
 import "./globals.css";
 
+const dmSans = localFont({
+  src: "../assets/fonts/DM-Sans.ttf",
+  display: "swap",
+  weight: "100 1000",
+  variable: "--font-dm-sans",
+});
+
 export const metadata: Metadata = {
-  title: `${siteName} | Proyecto en desarrollo`,
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: `${siteName} | Software a medida`,
+    template: `%s | ${siteName}`,
+  },
   description: siteDescription,
-  icons: { icon: "data:," },
-  alternates: { canonical: `${siteUrl}/` },
+  icons: { icon: "/brand/favicon.svg" },
   openGraph: {
     type: "website",
     locale: "es_PE",
     url: `${siteUrl}/`,
     siteName,
-    title: `${siteName} | Proyecto en desarrollo`,
+    title: `${siteName} | Software a medida`,
     description: siteDescription,
   },
   twitter: {
     card: "summary",
-    title: `${siteName} | Proyecto en desarrollo`,
+    title: `${siteName} | Software a medida`,
     description: siteDescription,
   },
 };
 
-export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
+export default function RootLayout({
+  children,
+}: Readonly<{ children: ReactNode }>) {
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -32,8 +47,12 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
   };
 
   return (
-    <html lang="es">
+    <html lang="es" className={dmSans.variable}>
       <body>
+        <a href="#contenido" className="skip-link">
+          Saltar al contenido
+        </a>
+        <SiteHeader />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -41,6 +60,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           }}
         />
         {children}
+        <SiteFooter />
       </body>
     </html>
   );

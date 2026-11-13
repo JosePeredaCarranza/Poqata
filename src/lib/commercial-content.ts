@@ -1,0 +1,210 @@
+// Copy transcribed from the approved Hito 2 masters (Figma 28, 29 and 31).
+// Keep editorial keys independent of layout to allow progressive CMS integration.
+export const navigation = [
+  { href: "/", label: "Inicio" },
+  { href: "/servicios/", label: "Servicios" },
+  { href: "/proyectos/", label: "Proyectos" },
+  { href: "/nosotros/", label: "Nosotros" },
+  { href: "/contacto/", label: "Contacto" },
+] as const;
+
+export const shared = {
+  cta: "Cuéntanos qué necesitas",
+  description: "Software a medida para resolver necesidades empresariales.",
+  scope: [
+    ["Entender la necesidad", "Objetivos, usuarios y problemas concretos."],
+    ["Definir límites", "Contenido, datos, dependencias y prioridades."],
+    ["Acordar camino", "Alcance y propuesta personalizada."],
+  ],
+  process: [
+    ["Escuchamos", "Nos cuentas qué necesitas mejorar y a quién afecta."],
+    [
+      "Delimitamos",
+      "Revisamos información, prioridades, dependencias y riesgos.",
+    ],
+    [
+      "Proponemos",
+      "Preparamos una propuesta personalizada, sin precios automáticos.",
+    ],
+  ],
+} as const;
+
+export const services = [
+  {
+    key: "desarrollo-web",
+    name: "Desarrollo web",
+    slug: "desarrollo-web",
+    number: "01",
+    short: "Presencia digital, plataformas e interacción con clientes.",
+    when: "Necesitas informar, captar solicitudes o desarrollar una plataforma accesible desde el navegador.",
+    possibilities:
+      "Web corporativa, sitio administrable o plataforma web; según el caso.",
+    intro: "Sitios y plataformas que funcionan en el navegador.",
+    evaluation: "Presencia digital y relación con usuarios",
+    summary:
+      "Desde un sitio corporativo hasta herramientas web, el tipo de solución depende de lo que deba hacer.",
+    examples: [
+      [
+        "Sitios corporativos",
+        "Presentar servicios, contenidos y canales de contacto.",
+      ],
+      [
+        "Webs administrables",
+        "Mantener información actualizable cuando sea necesario.",
+      ],
+      [
+        "Plataformas web",
+        "Habilitar operaciones y funciones con alcance propio.",
+      ],
+    ],
+    questions: [
+      [
+        "¿Se incluye un CMS?",
+        "Se evalúa según las personas que actualizarán contenido y los permisos necesarios.",
+      ],
+      [
+        "¿Qué ocurre después de entregar?",
+        "El soporte y mantenimiento se pueden evaluar como servicios adicionales.",
+      ],
+    ],
+  },
+  {
+    key: "sistemas-empresariales",
+    name: "Sistemas empresariales personalizados",
+    slug: "sistemas-empresariales-personalizados",
+    number: "02",
+    short:
+      "Organizar información y procesos que requieren una solución propia.",
+    when: "Tienes información dispersa o procesos que requieren organizarse mejor.",
+    possibilities:
+      "Herramientas internas, registro de operaciones o flujos adaptados.",
+    intro: "Herramientas adaptadas a tus procesos e información.",
+    evaluation: "Operaciones, datos y continuidad",
+    summary:
+      "Cuando una operación necesita organizar información, controles o tareas, primero entendemos cómo funciona hoy.",
+    examples: [
+      [
+        "Información dispersa",
+        "Reunir y consultar datos con responsabilidades claras.",
+      ],
+      [
+        "Procesos manuales",
+        "Evaluar qué pasos conviene simplificar sin automatizar por inercia.",
+      ],
+      [
+        "Herramientas conectadas",
+        "Revisar integración, permisos, mantenimiento y alcance.",
+      ],
+    ],
+    questions: [
+      [
+        "¿Se integra con otros sistemas?",
+        "Depende de los accesos, datos y capacidades de cada herramienta.",
+      ],
+      [
+        "¿Se cambia todo el proceso?",
+        "Se priorizan necesidades y límites antes de decidir etapas.",
+      ],
+    ],
+  },
+  {
+    key: "aplicaciones-moviles",
+    name: "Aplicaciones móviles",
+    slug: "aplicaciones-moviles",
+    number: "03",
+    short:
+      "Experiencias orientadas a personas que necesitan trabajar en movilidad.",
+    when: "Las personas necesitan funciones frecuentes o específicas desde un dispositivo móvil.",
+    possibilities:
+      "Aplicaciones con alcance, compatibilidad e integración por evaluar.",
+    intro: "Aplicaciones móviles cuando la movilidad aporta valor real.",
+    evaluation: "Uso móvil e idoneidad",
+    summary:
+      "Una aplicación móvil puede ser adecuada para uso frecuente, funciones propias del dispositivo o trabajo fuera del escritorio.",
+    examples: [
+      [
+        "Contextos de uso",
+        "Definir quién utiliza la app, con qué frecuencia y dónde.",
+      ],
+      [
+        "Funciones necesarias",
+        "Evaluar autenticación, sincronización y experiencia.",
+      ],
+      [
+        "Alternativa web",
+        "Comparar una app con una experiencia web adaptable.",
+      ],
+    ],
+    questions: [
+      [
+        "¿Debe publicarse en tiendas?",
+        "Distribución y requisitos de tiendas se consideran según la solución elegida.",
+      ],
+      [
+        "¿Una app siempre es mejor que una web?",
+        "No. Una solución web puede cubrir la necesidad con menor complejidad.",
+      ],
+    ],
+  },
+] as const;
+
+export const about = {
+  title: "Poqata desarrolla software a partir de necesidades reales.",
+  intro:
+    "Somos una marca dedicada al desarrollo de soluciones digitales a medida para empresas. El trabajo comienza entendiendo el problema, no imponiendo una tecnología.",
+  principles: [
+    [
+      "Escucha y contexto",
+      "Comprendemos objetivos, personas, información y situaciones de uso.",
+    ],
+    [
+      "Alcance explícito",
+      "Acordamos prioridades y dependencias antes de comprometer una solución.",
+    ],
+    [
+      "Continuidad realista",
+      "Soporte y mantenimiento se evalúan según el proyecto y su operación.",
+    ],
+  ],
+  collaboration:
+    "Los equipos y responsabilidades se organizan según las necesidades de cada encargo. No se presenta una nómina o trayectoria individual sin información pública aprobada.",
+} as const;
+
+export const collections = {
+  proyectos: {
+    name: "Proyectos",
+    label: "PROYECTOS",
+    title: "Proyectos que podamos mostrar con contexto y autorización.",
+    intro:
+      "Esta sección permanece disponible aunque todavía no haya fichas publicadas. Aquí se incorporarán trabajos que podamos describir con precisión.",
+    empty: "Aún no hay proyectos publicados.",
+    detail:
+      "Los contenidos se incorporarán progresivamente cuando cuenten con contexto, evidencias y permisos adecuados. No mostramos trabajos sin autorización ni demostraciones como encargos reales.",
+    noteLabel: "CÓMO LEER FUTUROS PROYECTOS",
+    note: "Cada proyecto publicado indicará qué se desarrolló, su naturaleza y las evidencias disponibles; nunca se atribuirán resultados no comprobados.",
+  },
+  articulos: {
+    name: "Artículos técnicos",
+    label: "CONTENIDO TÉCNICO",
+    title: "Ideas y explicaciones para tomar decisiones informadas.",
+    intro:
+      "Esta sección reúne contenidos técnicos cuando estén publicados y revisados. No compite con la orientación comercial del sitio.",
+    empty: "Los contenidos aparecerán aquí cuando estén listos.",
+    detail:
+      "Mientras tanto, puedes revisar los servicios disponibles o contarnos una necesidad. No se muestran títulos ni fechas ficticias.",
+    noteLabel: "REGLA EDITORIAL",
+    note: "Cada artículo publicado podrá incluir problema, explicación, fuentes pertinentes y relación con un servicio. Su autoría y fecha deben ser verificables.",
+  },
+} as const;
+
+export const contact = {
+  title: "Cuéntanos qué necesitas.",
+  intro:
+    "No necesitas una especificación técnica. Describe tu necesidad y elige formulario o WhatsApp.",
+  after: [
+    "Revisamos la información.",
+    "Puede ser necesaria una aclaración.",
+    "Se evalúa el alcance.",
+    "Si corresponde, se prepara una propuesta.",
+  ],
+} as const;

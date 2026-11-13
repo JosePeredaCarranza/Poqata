@@ -10,7 +10,7 @@ export default function manifest(): MetadataRoute.Manifest {
     description: siteDescription,
     start_url: `${basePath}/`,
     display: "standalone",
-    background_color: "#000000",
-    theme_color: "#000000",
+    background_color: "#f6f8fa",
+    theme_color: "#101d32",
   };
 }

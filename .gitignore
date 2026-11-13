@@ -8,3 +8,12 @@ cms/.data/
 cms/.next/
 cms/.next-test/
 cms/.wrangler/
+.playwright-cli/
+output/playwright/*
+!output/playwright/*.json
+!output/playwright/inicio-1440.png
+!output/playwright/inicio-834.png
+!output/playwright/inicio-390.png
+!output/playwright/inicio-320.png
+!output/playwright/menu-390.png
+!output/playwright/contacto-validacion-390.png

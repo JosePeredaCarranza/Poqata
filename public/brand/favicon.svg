@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Favicon Poqata a color">
+  <path id="fondo" d="M48 0H208C234.51 0 256 21.49 256 48V208C256 234.51 234.51 256 208 256H48C21.49 256 0 234.51 0 208V48C0 21.49 21.49 0 48 0Z" fill="#F6F8FA" />
+  <g id="isotipo" transform="matrix(0.71000 0 0 0.71000 58.06500 30.73000)">
+    <path id="silueta-base" d="M0 59 101 0 197 58 197 166 97 222 97 274 0 219Z M52 89 97 113 97 162 145 136 145 89 101 62.184466Z" fill="#101D32" fill-rule="evenodd" />
+    <path id="sustrato-terracota" d="M101 62.184466 155 32.625 197 58 197 166 97 222 97 274 52 248 52 190 97 214 97 162 145 136 145 89Z" fill="#C65C38" />
+    <path id="techo-azul" d="M0 59 101 0 155 32.625 52 89Z" fill="#101D32" />
+    <path id="techo-terracota" d="M101 62.184466 155 32.625 197 58 145 89Z" fill="#DA8160" />
+    <path id="costado-gris" d="M0 59 52 89 52 248 0 219Z" fill="#607789" />
+    <path id="cara-interior-gris" d="M52 89 97 113 97 162 52 190Z" fill="#607789" />
+    <path id="costado-terracota" d="M145 89 197 58 197 166 97 222 97 162 145 136Z" fill="#C65C38" />
+    <path id="encuentro-azul" d="M52 190 97 162 97 214Z" fill="#101D32" />
+    <path id="pie-terracota" d="M52 190 97 214 97 274 52 248Z" fill="#C65C38" />
+  </g>
+</svg>

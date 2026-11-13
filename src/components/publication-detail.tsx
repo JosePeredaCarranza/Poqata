@@ -1,6 +1,7 @@
 import { Breadcrumbs, ContactBand, TextLink } from "./commercial";
 import { services } from "@/lib/commercial-content";
 import type { Project, TechnicalArticle } from "@/lib/publications";
+import { PublicRichTextView } from "./public-rich-text";
 
 export function ProjectDetail({ project }: { project: Project }) {
   return (
@@ -31,7 +32,13 @@ export function ProjectDetail({ project }: { project: Project }) {
       ].map(([label, text]) => (
         <section className="publication-section" key={label}>
           <h2 className="label">{label}</h2>
-          <p>{text}</p>
+          {label === "02 / QUÉ SE DESARROLLÓ" && project.developedBody ? (
+            <div className="public-rich-text">
+              <PublicRichTextView nodes={project.developedBody} />
+            </div>
+          ) : (
+            <p>{text}</p>
+          )}
         </section>
       ))}
       <ContactBand
@@ -64,6 +71,11 @@ export function ArticleDetail({ article }: { article: TechnicalArticle }) {
       <div className="article-layout">
         <article className="panel article-body">
           <h2>{article.question}</h2>
+          {article.body && (
+            <div className="public-rich-text">
+              <PublicRichTextView nodes={article.body} />
+            </div>
+          )}
           {article.sections.map((section) => (
             <section key={section.title}>
               <h2>{section.title}</h2>

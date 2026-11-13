@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, writeFileSync, mkdirSync } from "node:fs";
 import { resolve, join } from "node:path";
-import { startStaticServer } from "../cms/scripts/static-server.mjs";
+import { startStaticServer } from "./static-server.mjs";
 
 const root = resolve("out");
 const routes = [

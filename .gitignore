@@ -17,3 +17,13 @@ output/playwright/*
 !output/playwright/inicio-320.png
 !output/playwright/menu-390.png
 !output/playwright/contacto-validacion-390.png
+editorial/.data/
+editorial/.wrangler/
+editorial/.open-next/
+editorial/.dev.vars*
+editorial/.next/
+editorial/.next-test/
+src/app/(published)/
+output/payload/*.log
+!output/playwright/payload-native-pages.png
+!output/playwright/payload-native-article.png

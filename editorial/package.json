@@ -1,0 +1,51 @@
+{
+  "name": "poqata-editorial",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.22.1"
+  },
+  "scripts": {
+    "dev": "node scripts/local.mjs",
+    "next:dev": "next dev --webpack -H 127.0.0.1 -p 3200",
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "generate:types": "payload generate:types",
+    "generate:importmap": "payload generate:importmap",
+    "db:migrate:local": "node scripts/migrate-local.mjs",
+    "worker:build": "opennextjs-cloudflare build",
+    "worker:preview": "node scripts/worker-preview.mjs",
+    "test": "node tests/editorial.test.mjs",
+    "test:worker": "node scripts/test-worker.mjs"
+  },
+  "dependencies": {
+    "@opennextjs/cloudflare": "1.20.17",
+    "@payloadcms/db-d1-sqlite": "3.93.0",
+    "@payloadcms/next": "3.93.0",
+    "@payloadcms/richtext-lexical": "3.93.0",
+    "@payloadcms/storage-r2": "3.93.0",
+    "@payloadcms/ui": "3.93.0",
+    "@payloadcms/translations": "3.93.0",
+    "graphql": "16.11.0",
+    "next": "16.4.5",
+    "payload": "3.93.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "24.12.3",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "node": "24.22.1",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "wrangler": "4.157.0"
+  },
+  "overrides": {
+    "dompurify": "3.4.17",
+    "happy-dom": "21.0.4",
+    "glob": "14.0.6",
+    "minimatch": "11.0.8"
+  }
+}

@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { ServiceDetail } from "@/components/commercial";
 import { services } from "@/lib/commercial-content";
 import { pageMetadata } from "@/lib/site";
+import { publishedPage } from "@/lib/published-content";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -26,5 +27,9 @@ export default async function ServicePage({
   const { slug } = await params;
   const service = services.find((item) => item.slug === slug);
   if (!service) notFound();
-  return <ServiceDetail service={service} />;
+  return (
+    <ServiceDetail
+      service={{ ...service, intro: publishedPage(service.key, service.intro) }}
+    />
+  );
 }

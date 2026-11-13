@@ -2,6 +2,7 @@ import { PageHero } from "@/components/commercial";
 import { ContactForm } from "@/components/contact-form";
 import { contact } from "@/lib/commercial-content";
 import { pageMetadata } from "@/lib/site";
+import { publishedPage } from "@/lib/published-content";
 export const metadata = pageMetadata(
   "Contacto",
   "Cuéntanos la necesidad de software de tu negocio. No necesitas una especificación técnica.",
@@ -14,7 +15,7 @@ export default function ContactPage() {
         name="Contacto"
         label="CONTACTO"
         title={contact.title}
-        intro={contact.intro}
+        intro={publishedPage("contacto", contact.intro)}
       />
       <div className="contact-grid">
         <ContactForm />

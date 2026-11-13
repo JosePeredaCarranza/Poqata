@@ -1,0 +1,51 @@
+[
+  {
+    "key": "inicio",
+    "name": "Inicio",
+    "route": "/",
+    "fieldKey": "hero_support",
+    "initialContent": "Desarrollamos software a medida para resolver necesidades empresariales."
+  },
+  {
+    "key": "servicios",
+    "name": "Servicios",
+    "route": "/servicios/",
+    "fieldKey": "overview",
+    "initialContent": "Explora qué puede resolver cada tipo de desarrollo. El alcance se define en conversación, no mediante paquetes cerrados."
+  },
+  {
+    "key": "desarrollo-web",
+    "name": "Desarrollo web",
+    "route": "/servicios/desarrollo-web/",
+    "fieldKey": "intro",
+    "initialContent": "Sitios y plataformas que funcionan en el navegador."
+  },
+  {
+    "key": "sistemas-empresariales",
+    "name": "Sistemas empresariales personalizados",
+    "route": "/servicios/sistemas-empresariales-personalizados/",
+    "fieldKey": "intro",
+    "initialContent": "Herramientas adaptadas a tus procesos e información."
+  },
+  {
+    "key": "aplicaciones-moviles",
+    "name": "Aplicaciones móviles",
+    "route": "/servicios/aplicaciones-moviles/",
+    "fieldKey": "intro",
+    "initialContent": "Aplicaciones móviles cuando la movilidad aporta valor real."
+  },
+  {
+    "key": "nosotros",
+    "name": "Nosotros",
+    "route": "/nosotros/",
+    "fieldKey": "intro",
+    "initialContent": "Somos una marca dedicada al desarrollo de soluciones digitales a medida para empresas. El trabajo comienza entendiendo el problema, no imponiendo una tecnología."
+  },
+  {
+    "key": "contacto",
+    "name": "Contacto",
+    "route": "/contacto/",
+    "fieldKey": "intro",
+    "initialContent": "No necesitas una especificación técnica. Describe tu necesidad y elige formulario o WhatsApp."
+  }
+]

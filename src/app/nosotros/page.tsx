@@ -1,6 +1,7 @@
 import { ContactBand, PageHero, Steps } from "@/components/commercial";
 import { about } from "@/lib/commercial-content";
 import { pageMetadata } from "@/lib/site";
+import { publishedPage } from "@/lib/published-content";
 
 export const metadata = pageMetadata("Nosotros", about.intro, "/nosotros/");
 export default function AboutPage() {
@@ -10,7 +11,7 @@ export default function AboutPage() {
         name="Nosotros"
         label="NOSOTROS"
         title={about.title}
-        intro={about.intro}
+        intro={publishedPage("nosotros", about.intro)}
       />
       <section className="approach">
         <p className="label">NUESTRO ENFOQUE</p>

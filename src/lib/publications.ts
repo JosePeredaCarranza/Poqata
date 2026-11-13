@@ -9,6 +9,7 @@ export type Project = {
   context: string;
   developed: string;
   evidence: string;
+  developedBody?: PublicRichText[];
 };
 export type TechnicalArticle = {
   slug: string;
@@ -20,6 +21,25 @@ export type TechnicalArticle = {
   sections: { title: string; text: string }[];
   sources: { title: string; url: string }[];
   relatedServiceSlug: string;
+  summary?: string;
+  body?: PublicRichText[];
+};
+export type PublicRichText = {
+  type:
+    | "paragraph"
+    | "heading"
+    | "text"
+    | "link"
+    | "list"
+    | "listitem"
+    | "quote"
+    | "linebreak"
+    | "rule";
+  text?: string;
+  format?: number;
+  tag?: "h2" | "h3" | "ul" | "ol";
+  url?: string;
+  children?: PublicRichText[];
 };
 export const publishedProjects: readonly Project[] = [];
 export const publishedArticles: readonly TechnicalArticle[] = [];

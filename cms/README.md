@@ -1,5 +1,7 @@
 # CMS local — incremento 03
 
+> Referencia histórica preservada. El CMS definitivo está en [editorial/](../editorial/README.md). Los comandos `cms:*` actuales ejecutan Payload; los comandos antiguos descritos debajo corresponden al commit `f70fd20`. No iniciar este CMS junto a Payload. Sus regresiones siguen disponibles como `legacy:cms:typecheck`, `legacy:cms:test`, `legacy:cms:test:d1` y `legacy:cms:test:publication`.
+
 Base aceptada: `a2fac55` (`codex/cms-seven-pages-d1`). Trabajo local en `codex/cms-local-publication`. Node.js 24 o superior. Las siete páginas y el editor del incremento 02 siguen disponibles.
 
 ## Recorrido editorial local

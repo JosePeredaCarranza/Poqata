@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { isAbsolute } from "node:path";
+import { publishedContent } from "./published-content";
 
 type PublicHome = { content: string; approvalId: string; contentHash: string };
 const initialContent =
@@ -9,6 +10,17 @@ const hash = (content: string) =>
   createHash("sha256").update(content, "utf8").digest("hex");
 
 export function publicHome(): PublicHome {
+  const payload = publishedContent();
+  if (payload) {
+    const content = payload.pages.find(
+      (page) => page.key === "inicio",
+    )!.content;
+    return {
+      content,
+      approvalId: payload.revisionId,
+      contentHash: hash(content),
+    };
+  }
   const snapshotPath = process.env.POQATA_PUBLIC_SNAPSHOT_PATH;
   if (!snapshotPath)
     return {

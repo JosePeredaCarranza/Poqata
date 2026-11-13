@@ -14,7 +14,7 @@ npm run site:serve:local
 
 Abre http://127.0.0.1:3180. Para desarrollo: `npm run dev -- -H 127.0.0.1 -p 3000` y http://127.0.0.1:3000. El servidor estático conserva el mismo puerto usado por las pruebas. Ctrl+C lo detiene.
 
-Si ya tienes una compilación editorial activa, conserva el recorrido de `cms/README.md`: `npm run cms:dev`, guardar/reiniciar, `npm run cms:approve:local -- --version N` y `npm run site:build:local -- --approval ID`. El build normal se bloquea cuando existe una salida editorial activa. Guardar borradores sigue sin cambiar la salida pública.
+La integración vigente utiliza [Payload](../editorial/README.md). `npm run cms:dev` abre el panel nativo; después de publicar allí, `npm run cms:snapshot` exporta únicamente contenido aprobado y `npm run site:build:local -- --snapshot payload-HASH` construye la web. El build normal se bloquea cuando existe una salida editorial activa. Guardar borradores sigue sin cambiar la salida pública. Las pruebas y capturas descritas aquí corresponden al incremento de la web; la evidencia nueva está documentada en Payload.
 
 ## Cobertura real
 
@@ -45,9 +45,9 @@ npm run cms:typecheck
 npm run build
 npm run site:test
 npm run cms:test
-npm run cms:test:d1
+npm run legacy:cms:test:d1
 $env:CMS_PUBLICATION_EVIDENCE_PATH = 'output/playwright/cms-publication.json'
-npm run cms:test:publication
+npm run legacy:cms:test:publication
 ```
 
 Pasaron todos estos comandos. Playwright verificó 40 combinaciones de ruta/ancho: 1440, 834, 390 y 320 px, sin desbordamientos, imágenes rotas ni errores de consola en las rutas públicas. Se probaron los cinco destinos principales, los tres servicios, menú con teclado, validaciones, foco del primer error, contacto solo por teléfono, conservación del texto, ausencia de POST y bloqueo de envío sin JavaScript. Se comprobó HTTP 404 real; esa solicitud inválida genera el mensaje de recurso 404 esperado en consola, y se prueba aparte de las rutas válidas.
@@ -72,7 +72,7 @@ Next 16.4.2 exporta en Windows algunos segmentos RSC como carpetas, pero el nave
 
 - Destinatario operativo, transporte real del formulario, protecciones del endpoint y política de privacidad completa. El adaptador actual rechaza el envío; solo una confirmación real de entrega podrá activar el estado de confirmación.
 - Número de WhatsApp verificado por el propietario. No hay enlace a un número de ejemplo.
-- Primeros proyectos/artículos reales, permisos, imágenes y fuentes aprobadas; conectar sus slugs a las plantillas antes de publicarlos.
+- Primeros proyectos/artículos reales, permisos, imágenes y fuentes aprobadas. Sus slugs ya se conectan a las plantillas mediante snapshots de Payload.
 - Revisión visual del propietario y auditoría completa de accesibilidad. Se verificaron controles concretos; no se declara conformidad integral con WCAG 2.2 AA.
 - Configurar URL canónica y hosting autorizado, y comprobar sus códigos/rutas al habilitar un despliegue. No se realizó push ni cambio remoto.
 

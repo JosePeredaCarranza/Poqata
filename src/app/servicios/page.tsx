@@ -1,6 +1,7 @@
 import { ContactBand, PageHero, TextLink } from "@/components/commercial";
 import { services } from "@/lib/commercial-content";
 import { pageMetadata } from "@/lib/site";
+import { publishedPage } from "@/lib/published-content";
 
 export const metadata = pageMetadata(
   "Servicios",
@@ -14,7 +15,10 @@ export default function ServicesPage() {
         name="Servicios"
         label="SERVICIOS"
         title="Tres tipos de soluciones digitales."
-        intro="Explora qué puede resolver cada tipo de desarrollo. El alcance se define en conversación, no mediante paquetes cerrados."
+        intro={publishedPage(
+          "servicios",
+          "Explora qué puede resolver cada tipo de desarrollo. El alcance se define en conversación, no mediante paquetes cerrados.",
+        )}
       />
       <div className="service-panels">
         {services.map((service) => (

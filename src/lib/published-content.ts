@@ -31,8 +31,6 @@ export function publishedContent(): PublishedContent | null {
   const path = process.env.POQATA_PUBLIC_SNAPSHOT_PATH;
   if (!path) return null;
   const snapshot = JSON.parse(readFileSync(path, "utf8"));
-  // Increment 03 snapshots remain readable only for its isolated historical tests.
-  if (snapshot.schemaVersion === 1) return null;
   const { revisionId, contentHash, ...content } = snapshot;
   const hash = createHash("sha256")
     .update(JSON.stringify(content))

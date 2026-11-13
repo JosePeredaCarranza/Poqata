@@ -1,0 +1,92 @@
+{
+  "result": "compilación local verificada",
+  "versions": {
+    "payload": "3.93.0",
+    "nextEditorial": "16.4.5",
+    "node": "24.22.1",
+    "wrangler": "4.157.0"
+  },
+  "nativePanel": true,
+  "nativeAutosave": true,
+  "richTextEditor": true,
+  "consoleErrors": [],
+  "nativeAuth": true,
+  "editorCannotPublish": true,
+  "roleEscalationRejected": true,
+  "immutablePageKeys": true,
+  "draftsExcluded": true,
+  "d1PersistenceAfterRestart": true,
+  "r2UploadAndReadAfterRestart": true,
+  "privateMediaProtected": true,
+  "sevenDestinations": true,
+  "publishedProjectAndArticleRoutes": true,
+  "richTextEscaped": true,
+  "buildWithoutCMS": true,
+  "previousArtifactPreservedOnFailure": true,
+  "reproducibleArtifact": true,
+  "snapshot": "payload-33aec8257ce4b1114bfa09870e471d76704dc965aefd9e0e10800dd7a618fd17",
+  "contentHash": "33aec8257ce4b1114bfa09870e471d76704dc965aefd9e0e10800dd7a618fd17",
+  "artifactHash": "0594a224106ad2c3526b390dc53c08a2a283b9f1b08bbeb017fb602ea1192b0d",
+  "localRoutes": [
+    {
+      "path": "/",
+      "status": 200
+    },
+    {
+      "path": "/servicios/",
+      "status": 200
+    },
+    {
+      "path": "/servicios/desarrollo-web/",
+      "status": 200
+    },
+    {
+      "path": "/servicios/sistemas-empresariales-personalizados/",
+      "status": 200
+    },
+    {
+      "path": "/servicios/aplicaciones-moviles/",
+      "status": 200
+    },
+    {
+      "path": "/nosotros/",
+      "status": 200
+    },
+    {
+      "path": "/contacto/",
+      "status": 200
+    },
+    {
+      "path": "/proyectos/",
+      "status": 200
+    },
+    {
+      "path": "/articulos/",
+      "status": 200
+    },
+    {
+      "path": "/proyectos/proyecto-prueba-local/",
+      "status": 200
+    },
+    {
+      "path": "/articulos/articulo-prueba-local/",
+      "status": 200
+    },
+    {
+      "path": "/media/f3ec9e14b9c085b55edc96155f7bd26b6fdeda2462f02af4e0279d8319b365e3.png",
+      "status": 200
+    }
+  ],
+  "worker": {
+    "verified": true,
+    "nativeAuth": true,
+    "d1DraftAndRestart": true,
+    "r2UploadAndRestart": true,
+    "sameApprovedSnapshot": true,
+    "nativePanel": true,
+    "nativeAutosave": true,
+    "richTextEditor": true,
+    "consoleErrors": []
+  },
+  "initialMigrationApplied": true
+}

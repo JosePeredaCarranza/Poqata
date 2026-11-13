@@ -13,13 +13,9 @@
     "cms:test": "npm --prefix editorial test",
     "cms:test:worker": "npm --prefix editorial run test:worker",
     "cms:snapshot": "node scripts/payload-snapshot.mjs",
-    "legacy:cms:typecheck": "tsc --noEmit -p cms/tsconfig.json",
-    "legacy:cms:test": "node --test cms/tests/local-cms.test.mjs",
-    "legacy:cms:test:d1": "node cms/scripts/run-d1-test.mjs",
-    "legacy:cms:test:publication": "node cms/scripts/run-publication-test.mjs",
     "site:build:local": "node scripts/build-public-local.mjs",
     "site:serve:local": "node scripts/static-server.mjs",
-    "site:test": "node scripts/verify-public.mjs"
+    "site:test": "node agente/scripts/verify-public.mjs"
   },
   "dependencies": {
     "next": "^16.3.0",
@@ -30,7 +26,6 @@
     "@types/node": "^24.0.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
-    "typescript": "^5.9.0",
-    "wrangler": "^4.157.0"
+    "typescript": "^5.9.0"
   }
 }

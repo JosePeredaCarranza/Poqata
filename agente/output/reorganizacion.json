@@ -1,0 +1,94 @@
+[
+  {
+    "From": "output",
+    "To": "agente/output"
+  },
+  {
+    "From": "poc",
+    "To": "agente/experimentos/poc"
+  },
+  {
+    "From": "brand-reconstruction",
+    "To": "agente/diseno/brand-reconstruction"
+  },
+  {
+    "From": ".impeccable",
+    "To": "agente/diseno/.impeccable"
+  },
+  {
+    "From": "DESIGN.md",
+    "To": "agente/diseno/DESIGN.md"
+  },
+  {
+    "From": ".playwright-cli",
+    "To": "agente/.playwright-cli"
+  },
+  {
+    "From": ".wrangler",
+    "To": "agente/.wrangler"
+  },
+  {
+    "From": "public/__poc-media",
+    "To": "agente/experimentos/public/__poc-media"
+  },
+  {
+    "From": "public/__poc-version.json",
+    "To": "agente/experimentos/public/__poc-version.json"
+  },
+  {
+    "From": "scripts/browser-check.js",
+    "To": "agente/scripts/browser-check.js"
+  },
+  {
+    "From": "scripts/browser-interactions.js",
+    "To": "agente/scripts/browser-interactions.js"
+  },
+  {
+    "From": "scripts/browser-navigation.js",
+    "To": "agente/scripts/browser-navigation.js"
+  },
+  {
+    "From": "scripts/verify-public.mjs",
+    "To": "agente/scripts/verify-public.mjs"
+  },
+  {
+    "From": "editorial/tests/browser.mjs",
+    "To": "agente/scripts/payload-browser.mjs"
+  },
+  {
+    "From": "cms/evidence",
+    "To": "agente/output/cms-historico"
+  },
+  {
+    "From": "agente/output/poqi",
+    "To": "agente/poqi/poqi"
+  },
+  {
+    "From": "agente/output/poqi-3d",
+    "To": "agente/poqi/poqi-3d"
+  },
+  {
+    "From": "agente/output/poqi-3d-v2",
+    "To": "agente/poqi/poqi-3d-v2"
+  },
+  {
+    "From": "agente/output/poqi-ajuste",
+    "To": "agente/poqi/poqi-ajuste"
+  },
+  {
+    "From": "agente/output/blender-version-errors.log",
+    "To": "agente/poqi/blender-version-errors.log"
+  },
+  {
+    "From": "agente/output/blender-version.log",
+    "To": "agente/poqi/blender-version.log"
+  },
+  {
+    "From": "agente/output/Poqi-modelo-3D.zip",
+    "To": "agente/poqi/Poqi-modelo-3D.zip"
+  },
+  {
+    "From": "agente/output/Poqi-revision-2.zip",
+    "To": "agente/poqi/Poqi-revision-2.zip"
+  }
+]

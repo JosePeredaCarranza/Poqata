@@ -1,4 +1,4 @@
-import { copyFileSync, existsSync, readdirSync, unlinkSync } from "node:fs";
+import { copyFileSync, readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -28,8 +28,6 @@ export function normalizeStaticExport(directory) {
     }
   }
   visit(resolve(directory));
-  const historicalMarker = resolve(directory, "__poc-version.json");
-  if (existsSync(historicalMarker)) unlinkSync(historicalMarker);
   return count;
 }
 if (

@@ -14,6 +14,7 @@ initOpenNextCloudflareForDev({
 
 export default withPayload(
   {
+    agentRules: false,
     outputFileTracingRoot: path.resolve("."),
     outputFileTracingExcludes: {
       "**/*": ["./.data/**/*", "./.dev.vars*", "./.wrangler/**/*"],

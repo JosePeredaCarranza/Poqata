@@ -45,23 +45,20 @@ npm run cms:typecheck
 npm run build
 npm run site:test
 npm run cms:test
-npm run legacy:cms:test:d1
-$env:CMS_PUBLICATION_EVIDENCE_PATH = 'output/playwright/cms-publication.json'
-npm run legacy:cms:test:publication
 ```
 
 Pasaron todos estos comandos. Playwright verificó 40 combinaciones de ruta/ancho: 1440, 834, 390 y 320 px, sin desbordamientos, imágenes rotas ni errores de consola en las rutas públicas. Se probaron los cinco destinos principales, los tres servicios, menú con teclado, validaciones, foco del primer error, contacto solo por teléfono, conservación del texto, ausencia de POST y bloqueo de envío sin JavaScript. Se comprobó HTTP 404 real; esa solicitud inválida genera el mensaje de recurso 404 esperado en consola, y se prueba aparte de las rutas válidas.
 
-`output/playwright/` contiene las 40 capturas, las de menú/validación/404 y los JSON de resultados. Se conservan en Git las cuatro capturas de Inicio, menú y validación, y los resultados JSON; las demás capturas se pueden regenerar con los scripts de navegador. La evidencia del incremento 03 permanece intacta.
+`agente/output/playwright/` contiene las 40 capturas, las de menú/validación/404 y los JSON de resultados. Se conservan en Git las cuatro capturas de Inicio, menú y validación, y los resultados JSON; las demás capturas se pueden regenerar con los scripts de navegador de `agente/scripts/`. El código del CMS anterior se eliminó; sus capturas históricas están en `agente/output/cms-historico/`.
 
 Con `site:serve:local` ejecutándose, los scripts se pueden repetir con Playwright CLI:
 
 ```powershell
-npx --yes --package @playwright/cli playwright-cli -s=poqata-public open http://127.0.0.1:3180 --headed
-npx --yes --package @playwright/cli playwright-cli -s=poqata-public --raw run-code --filename scripts/browser-check.js
+npx --yes --package @playwright/cli playwright-cli --config agente/playwright.config.json -s=poqata-public open http://127.0.0.1:3180 --headed
+npx --yes --package @playwright/cli playwright-cli -s=poqata-public --raw run-code --filename agente/scripts/browser-check.js
 npx --yes --package @playwright/cli playwright-cli -s=poqata-public goto http://127.0.0.1:3180/contacto/
-npx --yes --package @playwright/cli playwright-cli -s=poqata-public --raw run-code --filename scripts/browser-interactions.js
-npx --yes --package @playwright/cli playwright-cli -s=poqata-public --raw run-code --filename scripts/browser-navigation.js
+npx --yes --package @playwright/cli playwright-cli -s=poqata-public --raw run-code --filename agente/scripts/browser-interactions.js
+npx --yes --package @playwright/cli playwright-cli -s=poqata-public --raw run-code --filename agente/scripts/browser-navigation.js
 ```
 
 ## Compatibilidad concreta

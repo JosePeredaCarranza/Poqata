@@ -19,7 +19,7 @@ import {
 } from "../../scripts/payload-snapshot.mjs";
 import { preparePublicRoutes } from "../../scripts/prepare-public-routes.mjs";
 import { startStaticServer } from "../../scripts/static-server.mjs";
-import { verifyNativePanel } from "./browser.mjs";
+import { verifyNativePanel } from "../../agente/scripts/payload-browser.mjs";
 
 const editorial = fileURLToPath(new URL("../", import.meta.url)),
   root = resolve(editorial, "..");
@@ -535,7 +535,7 @@ test(
         /&lt;script&gt;/,
       );
       assert.ok(!publicText.includes(env.PAYLOAD_SECRET));
-      mkdirSync(join(root, "output/payload"), { recursive: true });
+      mkdirSync(join(root, "agente/output/payload"), { recursive: true });
       const ui = verifyNativePanel({
         root,
         folder,
@@ -758,9 +758,9 @@ test(
         retryDelay: 250,
       });
     }
-    mkdirSync(join(root, "output/payload"), { recursive: true });
+    mkdirSync(join(root, "agente/output/payload"), { recursive: true });
     writeFileSync(
-      join(root, "output/payload/integration.json"),
+      join(root, "agente/output/payload/integration.json"),
       JSON.stringify(evidence, null, 2) + "\n",
     );
   },

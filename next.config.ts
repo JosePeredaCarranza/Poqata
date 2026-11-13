@@ -7,10 +7,9 @@ if (
   process.env.NODE_ENV === "production" &&
   !process.argv.includes("typegen") &&
   !process.env.POQATA_LOCAL_OUTPUT_DIR &&
-  (existsSync(
+  existsSync(
     resolve(process.cwd(), "editorial/.data/publication/active.json"),
-  ) ||
-    existsSync(resolve(process.cwd(), "cms/.data/publication/active.json")))
+  )
 ) {
   throw new Error(
     "La salida local aprobada se actualiza con npm run site:build:local.",
@@ -18,6 +17,7 @@ if (
 }
 
 const nextConfig: NextConfig = {
+  agentRules: false,
   output: "export",
   distDir: process.env.POQATA_LOCAL_OUTPUT_DIR || undefined,
   trailingSlash: true,

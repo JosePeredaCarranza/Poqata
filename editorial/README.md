@@ -86,17 +86,13 @@ npm run cms:typecheck
 npm run cms:test
 npm run cms:test:worker
 npm run site:test
-npm run legacy:cms:typecheck
-npm run legacy:cms:test
-npm run legacy:cms:test:d1
-npm run legacy:cms:test:publication
 ```
 
 `cms:test` usa Payload real con D1/R2 de Wrangler local: registro y login nativos, contraseñas incorrectas, acceso anónimo, roles, validación, claves inmutables, borradores, versiones, reinicios, publicación de siete textos, artículos/proyectos y subida de imágenes. Playwright comprueba el panel y Lexical. También verifica snapshots, HTML escapado, reproducibilidad, rechazo de un build y preservación de bytes, y la web con el CMS detenido.
 
-`cms:test:worker` recompila OpenNext y repite la integración, añadiendo las operaciones contra el ejecutable workerd. La evidencia concreta se escribe en `output/payload/integration.json`; `worker.verified` distingue una suite con Worker real de la prueba de bindings en Node. Capturas: `output/playwright/payload-native-pages.png` y `payload-native-article.png`.
+`cms:test:worker` recompila OpenNext y repite la integración, añadiendo las operaciones contra el ejecutable workerd. La evidencia concreta se escribe en `agente/output/payload/integration.json`; `worker.verified` distingue una suite con Worker real de la prueba de bindings en Node. Capturas: `agente/output/playwright/payload-native-pages.png` y `payload-native-article.png`.
 
-Las regresiones históricas usan su propio estado aislado; no arrancan el CMS anterior como sistema editorial normal. Su código y evidencia se conservan en `cms/`.
+El CMS propio anterior y sus comandos se eliminaron. Sus capturas y reportes históricos se conservan en `agente/output/cms-historico/`; la aplicación editorial activa es únicamente Payload. Las herramientas de navegador están en `agente/scripts/` y los datos reales de Payload permanecen en `editorial/.data/`.
 
 ## Límites concretos
 

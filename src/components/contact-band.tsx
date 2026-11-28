@@ -16,7 +16,7 @@ export function ContactBand({
         <h2>{title}</h2>
         <p>{text}</p>
       </div>
-      <Action light>{actionLabel}</Action>
+      <Action variant="secondary">{actionLabel}</Action>
     </aside>
   );
 }

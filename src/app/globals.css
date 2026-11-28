@@ -1,24 +1,105 @@
+/* Rediseño 2026 · tokens de la guía 00 de Figma (2158:1208). */
 :root {
   color-scheme: light;
+
+  /* Color */
+  --navy: #101d32;
+  --navy-deep: #0a2242;
+  --orange: #c65c38;
+  --orange-hover: #b04f2e;
+  --peach: #faab90;
   --paper: #f6f8fa;
-  --ink: #101d32;
-  --body: #24364a;
-  --muted: #4d6273;
-  --accent: #a94424;
-  --line: #dce3e7;
+  --panel: #e9edf2;
   --white: #fff;
-  --soft: #edf2f5;
-  --gutter: clamp(20px, 5.2vw, 75px);
-  --motion-fast: 180ms;
+  --error: #b03a2e;
+  --success: #2e7d5a;
+  --text: var(--navy);
+  --text-body: rgb(16 29 50 / 0.75);
+  --text-muted: rgb(16 29 50 / 0.65);
+  --on-dark: var(--white);
+  --on-dark-body: rgb(255 255 255 / 0.75);
+  --border-soft: rgb(16 29 50 / 0.08);
+  --border: rgb(16 29 50 / 0.16);
+  --border-on-dark: rgb(255 255 255 / 0.28);
+  --secondary-hover: #ecf0f5;
+
+  /* Tipografía · escala escritorio; se redefine en tablet y móvil */
+  --font-sans: var(--font-geist), "Geist", system-ui, sans-serif;
+  --fs-display: 96px;
+  --fs-page: 80px;
+  --fs-section: 64px;
+  --fs-subtitle: 48px;
+  --fs-card: 32px;
+  --fs-lead: 22px;
+  --fs-body: 18px;
+  --fs-small: 15px;
+  --lh-title: 1.04;
+  --lh-body: 1.5;
+
+  /* Retícula y espaciado */
+  --container: 1440px;
+  --gutter: 40px;
+  --section-y: 160px;
+  --grid-gap: 24px;
+
+  /* Forma */
+  --radius-pill: 999px;
+  --radius-block: 32px;
+  --radius-card: 24px;
+  --radius-field: 16px;
+  --radius-icon: 14px;
+
+  /* Movimiento (docs/animaciones.md) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-press: 160ms;
+  --dur-hover: 150ms;
+  --dur-enter: 400ms;
+
+  /* Alias del diseño anterior: se retiran cuando cada componente migra. */
+  --ink: var(--navy);
+  --body: var(--text-body);
+  --muted: var(--text-muted);
+  --accent: var(--orange);
+  --line: var(--border);
+  --soft: var(--panel);
+  --motion-fast: var(--dur-hover);
   --motion-base: 280ms;
-  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-ease: var(--ease-out);
+
   background: var(--paper);
-  color: var(--ink);
-  font-family: var(--font-dm-sans), sans-serif;
+  color: var(--text);
+  font-family: var(--font-sans);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   scrollbar-color: #708391 var(--paper);
+}
+@media (max-width: 1199px) {
+  :root {
+    --fs-display: 64px;
+    --fs-page: 56px;
+    --fs-section: 46px;
+    --fs-subtitle: 38px;
+    --fs-card: 28px;
+    --fs-lead: 20px;
+    --section-y: 116px;
+  }
+}
+@media (max-width: 699px) {
+  :root {
+    --fs-display: 42px;
+    --fs-page: 32px;
+    --fs-section: 32px;
+    --fs-subtitle: 30px;
+    --fs-card: 24px;
+    --fs-lead: 18px;
+    --fs-body: 17px;
+    --gutter: 20px;
+    --section-y: 88px;
+    --grid-gap: 16px;
+  }
 }
 * {
   box-sizing: border-box;
@@ -29,16 +110,16 @@ body {
   min-height: 100%;
 }
 body {
-  font-size: 17px;
-  line-height: 1.4;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
 }
 ::selection {
-  background: #efd9cf;
-  color: var(--ink);
+  background: var(--peach);
+  color: var(--navy);
 }
 input,
 textarea {
-  caret-color: var(--accent);
+  caret-color: var(--orange);
 }
 a {
   color: inherit;
@@ -64,13 +145,9 @@ button {
 button:disabled {
   cursor: not-allowed;
 }
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-textarea:focus-visible,
-select:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 5px;
+:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 4px;
 }
 p,
 h1,
@@ -84,58 +161,86 @@ dd {
 }
 h1,
 h2,
-h3 {
-  font-weight: 700;
-  letter-spacing: -0.03em;
+h3,
+.t-display,
+.t-page,
+.t-section,
+.t-subtitle,
+.t-card {
+  /* Hereda el color del contenedor (marino o blanco sobre oscuro), no el gris del cuerpo. */
+  color: inherit;
+  font-weight: 600;
+  line-height: var(--lh-title);
   text-wrap: balance;
 }
-h1 {
-  font-size: 60px;
-  line-height: 1.12;
+/* Seguimiento negativo solo en títulos: −3,5 % (96, 80) · −3 % (64) · −2,5 % (48) · −2 % (tarjeta). */
+.t-display {
+  font-size: var(--fs-display);
+  letter-spacing: -0.035em;
 }
-h2 {
-  font-size: 36px;
-  line-height: 1.15;
+h1,
+.t-page {
+  font-size: var(--fs-page);
+  letter-spacing: -0.035em;
 }
-h3 {
-  font-size: 27px;
-  line-height: 1.35;
-  font-weight: 600;
+h2,
+.t-section {
+  font-size: var(--fs-section);
+  letter-spacing: -0.03em;
+}
+.t-subtitle {
+  font-size: var(--fs-subtitle);
+  letter-spacing: -0.025em;
+}
+h3,
+.t-card {
+  font-size: var(--fs-card);
+  letter-spacing: -0.02em;
 }
 p {
-  color: var(--body);
+  color: var(--text-body);
+}
+.lead {
+  font-size: var(--fs-lead);
+  line-height: var(--lh-body);
 }
 .container {
-  max-width: 1440px;
+  max-width: calc(var(--container) + 2 * var(--gutter));
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
+.section {
+  padding-block: var(--section-y);
+}
+.section--dark {
+  background: var(--navy);
+  color: var(--on-dark);
+}
+.section--dark p {
+  color: var(--on-dark-body);
+}
+/* Heredado del diseño anterior; se retira al migrar las páginas. */
 .label {
   font-size: 14px;
   line-height: 1.36;
-  font-weight: 700;
-  letter-spacing: 0;
-  color: var(--accent);
-}
-.lead {
-  font-size: 21px;
-  line-height: 1.43;
+  font-weight: 600;
+  color: var(--orange);
 }
 .panel {
   background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: 12px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-card);
 }
-@media (max-width: 699px) {
-  :root {
-    --gutter: clamp(16px, 5.4vw, 28px);
-  }
-  body {
-    font-size: 15px;
-  }
-  .label {
-    font-size: 12px;
-  }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -145,4 +250,18 @@ p {
     transition: none !important;
     scroll-behavior: auto !important;
   }
+}
+.skip-link {
+  position: fixed;
+  z-index: 50;
+  top: 8px;
+  left: 8px;
+  padding: 12px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--navy);
+  color: var(--white);
+  transform: translateY(-150%);
+}
+.skip-link:focus {
+  transform: none;
 }

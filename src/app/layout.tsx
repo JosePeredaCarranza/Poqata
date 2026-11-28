@@ -7,11 +7,11 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { siteDescription, siteName, siteUrl } from "@/lib/site";
 
-const dmSans = localFont({
-  src: "../assets/fonts/DM-Sans.ttf",
+const geist = localFont({
+  src: "../assets/fonts/Geist-Variable.woff2",
   display: "swap",
-  weight: "100 1000",
-  variable: "--font-dm-sans",
+  weight: "100 900",
+  variable: "--font-geist",
 });
 
 export const metadata: Metadata = {
@@ -48,7 +48,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="es" className={dmSans.variable}>
+    <html lang="es" className={geist.variable}>
       <body>
         <a href="#contenido" className="skip-link">
           Saltar al contenido

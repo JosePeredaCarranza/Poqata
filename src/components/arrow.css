@@ -1,4 +1,6 @@
 .arrow {
+  display: block;
   flex: none;
-  font-size: 1.1em;
+  width: 18px;
+  height: 18px;
 }

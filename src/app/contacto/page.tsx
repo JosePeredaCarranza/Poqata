@@ -1,7 +1,7 @@
 import { PageHero } from "@/components/page-hero";
 import { ContactForm } from "@/components/contact-form";
 import { contact } from "@/lib/commercial-content";
-import { pageMetadata } from "@/lib/site";
+import { pageMetadata, whatsappUrl } from "@/lib/site";
 import { publishedPage } from "@/lib/published-content";
 import "@/components/action.css";
 import "@/components/field-hint.css";
@@ -21,7 +21,7 @@ export default function ContactPage() {
         intro={publishedPage("contacto", contact.intro)}
       />
       <div className="contact-grid">
-        <ContactForm />
+        <ContactForm whatsappUrl={whatsappUrl} />
         <aside className="contact-aside">
           <section className="panel whatsapp">
             <p className="label">OTRO CANAL</p>

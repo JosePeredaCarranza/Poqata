@@ -47,10 +47,7 @@ export default function ServicesPage() {
           </section>
         ))}
       </div>
-      <ContactBand
-        title="¿No sabes cuál corresponde?"
-        text="Puedes describir el problema sin elegir una tecnología."
-      />
+      <ContactBand />
     </main>
   );
 }

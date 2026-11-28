@@ -66,11 +66,7 @@ export default function HomePage() {
       </div>
       <div className="home-mobile-contact">
         <div className="container">
-          <ContactBand
-            title="¿Tienes una necesidad que quieres resolver?"
-            text="No necesitas tener definida la solución técnica."
-            actionLabel={shared.cta}
-          />
+          <ContactBand />
         </div>
       </div>
     </main>

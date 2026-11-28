@@ -1,22 +1,30 @@
-import { Action } from "./action";
+import { whatsappUrl } from "@/lib/site";
+import { Action, WhatsAppAction } from "./action";
 import "./contact-band.css";
 
+// Cierre · Figma 2115:850. El título termina en una palabra destacada en
+// píldora; algunas páginas agregan una bajada.
 export function ContactBand({
-  title = "Cuéntanos la necesidad que quieres resolver.",
-  text = "La conversación permite evaluar alcance y posibilidades.",
-  actionLabel = "Cuéntanos tu necesidad",
+  before = "¿Tienes una necesidad que quieres",
+  highlight = "resolver?",
+  text,
 }: {
-  title?: string;
+  before?: string;
+  highlight?: string;
   text?: string;
-  actionLabel?: string;
 }) {
   return (
-    <aside className="contact-band">
-      <div>
-        <h2>{title}</h2>
-        <p>{text}</p>
+    <section className="contact-band container" aria-labelledby="cierre-titulo">
+      <div className="contact-band-inner">
+        <h2 id="cierre-titulo" className="t-page">
+          {before} <span className="contact-band-pill">{highlight}</span>
+        </h2>
+        {text && <p className="lead">{text}</p>}
+        <div className="contact-band-actions">
+          <Action />
+          <WhatsAppAction url={whatsappUrl} variant="on-dark" />
+        </div>
       </div>
-      <Action variant="secondary">{actionLabel}</Action>
-    </aside>
+    </section>
   );
 }

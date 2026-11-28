@@ -1,0 +1,111 @@
+/* Acordeón: altura animada + fundido del texto (200 ms ease-out); + gira a −. */
+.faq {
+  display: grid;
+  grid-template-columns: 520px 1fr;
+  gap: 80px;
+  align-items: start;
+}
+.faq-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.faq-heading .lead {
+  font-size: 20px;
+  color: rgb(16 29 50 / 0.7);
+}
+.faq-list {
+  interpolate-size: allow-keywords;
+}
+.faq-item {
+  border-top: 1px solid rgb(16 29 50 / 0.12);
+}
+.faq-item summary {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding-block: 32px;
+  cursor: pointer;
+  list-style: none;
+  border-radius: var(--radius-icon);
+}
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+.faq-item h3 {
+  flex: 1;
+  font-size: 26px;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.faq-icon {
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgb(16 29 50 / 0.14);
+  border-radius: var(--radius-pill);
+  background: var(--white);
+  transition: transform var(--dur-press) var(--ease-out);
+}
+.faq-icon::before,
+.faq-icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 1.8px;
+  margin: -0.9px 0 0 -7px;
+  border-radius: 2px;
+  background: var(--navy);
+  transition: transform 200ms var(--ease-out);
+}
+.faq-icon::after {
+  transform: rotate(90deg);
+}
+.faq-item[open] .faq-icon::after {
+  transform: rotate(180deg);
+}
+.faq-item summary:active .faq-icon {
+  transform: scale(0.97);
+}
+.faq-item p {
+  padding-bottom: 32px;
+  margin-top: -18px;
+  color: rgb(16 29 50 / 0.72);
+  font-size: 19px;
+}
+.faq-item::details-content {
+  height: 0;
+  overflow: clip;
+  opacity: 0;
+  transition:
+    height 200ms var(--ease-out),
+    opacity 200ms var(--ease-out),
+    content-visibility 200ms allow-discrete;
+}
+.faq-item[open]::details-content {
+  height: auto;
+  opacity: 1;
+}
+@media (max-width: 1199px) {
+  .faq {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+}
+@media (max-width: 699px) {
+  .faq-item summary {
+    gap: 16px;
+    padding-block: 24px;
+  }
+  .faq-item h3 {
+    font-size: 21px;
+  }
+  .faq-item p {
+    padding-bottom: 24px;
+    margin-top: -10px;
+    font-size: 17px;
+  }
+}

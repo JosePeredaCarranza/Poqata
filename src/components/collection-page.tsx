@@ -58,10 +58,7 @@ export function CollectionPage({
         <p className="label">{content.noteLabel}</p>
         <p>{content.note}</p>
       </section>
-      <ContactBand
-        title="Conversemos sobre lo que necesitas."
-        text="El alcance y presupuesto se determinan para cada caso."
-      />
+      <ContactBand />
     </main>
   );
 }

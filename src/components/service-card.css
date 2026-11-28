@@ -1,0 +1,82 @@
+/* Hover: flecha translate(2px,-2px) 160 ms; tarjeta sin escala; :active 0.98. */
+.service-card {
+  --media-skeleton: rgb(255 255 255 / 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 580px;
+  padding: 36px;
+  border-radius: var(--radius-block);
+  background: var(--navy-deep);
+  color: var(--white);
+  transition: transform var(--dur-press) var(--ease-out);
+}
+.service-card--orange {
+  --media-skeleton: rgb(255 255 255 / 0.14);
+  background: var(--orange);
+}
+.service-card:active {
+  transform: scale(0.98);
+}
+.service-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.service-card-title {
+  font-size: var(--fs-card);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.service-card-arrow {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-pill);
+  background: var(--white);
+  color: var(--navy);
+  transition: transform var(--dur-press) var(--ease-out);
+}
+.service-card-text {
+  color: rgb(255 255 255 / 0.76);
+  font-size: 18px;
+  line-height: 1.5;
+}
+.service-card-visual {
+  display: block;
+  height: 272px;
+  margin-top: 10px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--media-skeleton);
+}
+.service-card-visual .media {
+  width: 100%;
+  height: 100%;
+}
+@media (hover: hover) and (pointer: fine) {
+  .service-card:hover .service-card-arrow {
+    transform: translate(2px, -2px);
+  }
+}
+@media (max-width: 1199px) {
+  .service-card {
+    min-height: 520px;
+  }
+}
+@media (max-width: 699px) {
+  .service-card {
+    min-height: 0;
+    padding: 24px;
+  }
+  .service-card-arrow {
+    width: 48px;
+    height: 48px;
+  }
+  .service-card-visual {
+    height: 220px;
+  }
+}

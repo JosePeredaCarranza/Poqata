@@ -1,0 +1,72 @@
+/* Hover: borde a marino 16 % y flecha translate(2px,-2px) 160 ms. */
+.article-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 32px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-card);
+  background: var(--white);
+  transition:
+    border-color var(--dur-hover) ease,
+    transform var(--dur-press) var(--ease-out);
+}
+.article-card:active {
+  transform: scale(0.98);
+}
+.article-card-title {
+  margin-top: 28px;
+  font-size: 26px;
+  letter-spacing: -0.012em;
+  line-height: 1.2;
+}
+.article-card-title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-card);
+}
+.article-card-title a:focus-visible {
+  outline: none;
+}
+.article-card-title a:focus-visible::after {
+  outline: 3px solid var(--orange);
+  outline-offset: 4px;
+}
+.article-card-summary {
+  margin-top: 12px;
+  color: rgb(16 29 50 / 0.7);
+  font-size: 17px;
+}
+.article-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid rgb(16 29 50 / 0.1);
+  color: rgb(16 29 50 / 0.6);
+  font-size: 15px;
+  font-weight: 500;
+}
+.article-card-meta .arrow {
+  color: var(--orange);
+  transition: transform var(--dur-press) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .article-card:hover {
+    border-color: var(--border);
+  }
+  .article-card:hover .arrow {
+    transform: translate(2px, -2px);
+  }
+}
+@media (max-width: 699px) {
+  .article-card {
+    padding: 24px;
+  }
+  .article-card-title {
+    margin-top: 20px;
+    font-size: 22px;
+  }
+}

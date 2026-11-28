@@ -32,10 +32,7 @@ export default function AboutPage() {
         <p className="label">COLABORACIÓN Y ALCANCE</p>
         <p>{about.collaboration}</p>
       </section>
-      <ContactBand
-        title="Conversemos sobre lo que necesitas."
-        text="El alcance y presupuesto se determinan para cada caso."
-      />
+      <ContactBand />
     </main>
   );
 }

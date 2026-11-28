@@ -1,13 +1,13 @@
 import "./arrow.css";
 
-// Icono "icono/flecha" del componente R / Botón (Figma 2114:794).
-// El trazo usa currentColor para servir a las tres variantes.
-export function Arrow() {
+// Icono "icono/flecha" de Figma (botón 18, tarjetas 20–24). El trazo escala con
+// el tamaño y usa currentColor.
+export function Arrow({ size = 18 }: { size?: number }) {
   return (
     <svg
       className="arrow"
-      width="18"
-      height="18"
+      width={size}
+      height={size}
       viewBox="0 0 18 18"
       fill="none"
       aria-hidden="true"

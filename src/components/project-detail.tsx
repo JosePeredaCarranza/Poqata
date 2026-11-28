@@ -43,10 +43,7 @@ export function ProjectDetail({ project }: { project: Project }) {
           )}
         </section>
       ))}
-      <ContactBand
-        title="¿Buscas una solución con necesidades similares?"
-        text="El alcance y presupuesto se determinan para cada caso."
-      />
+      <ContactBand />
     </main>
   );
 }

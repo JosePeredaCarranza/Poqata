@@ -7,6 +7,11 @@ export type Project = {
   nature: "Cliente" | "Propio" | "Demostración";
   relatedServiceSlug?: string;
   industry?: string;
+  siteUrl?: string;
+  facts?: { label: string; value: string }[];
+  mobileImage?: { src: string; alt: string; width: number; height: number };
+  developedTitle?: string;
+  features?: string[];
   image: { src: string; alt: string; width: number; height: number };
   context: string;
   developed: string;

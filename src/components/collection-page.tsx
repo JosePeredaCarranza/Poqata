@@ -1,63 +1,69 @@
-import Link from "next/link";
-import { collections } from "@/lib/commercial-content";
-import { PageHero } from "./page-hero";
-import { TextLink } from "./text-link";
+import type { ReactNode } from "react";
+import { collections, serviceShortNames } from "@/lib/commercial-content";
+import { CollectionFilter } from "./collection-filter";
 import { ContactBand } from "./contact-band";
-import { Arrow } from "./arrow";
-import "./collection-note.css";
+import { PageHero } from "./page-hero";
 import "./collection-page.css";
 
+type Kind = "proyectos" | "articulos";
+
+// Plantilla de Proyectos y Artículos: encabezado dividido, filtro por servicio
+// (solo con dos o más servicios publicados), lista y cierre propio.
 export function CollectionPage({
   kind,
-  entries = [],
+  services,
+  children,
 }: {
-  kind: keyof typeof collections;
-  entries?: { slug: string; title: string; summary: string }[];
+  kind: Kind;
+  services: readonly (string | undefined)[];
+  children: ReactNode;
 }) {
   const content = collections[kind];
+  const listId = `${kind}-lista`;
+  const options = [...new Set(services.filter(Boolean) as string[])]
+    .filter((slug) => serviceShortNames[slug])
+    .map((slug) => ({ value: slug, label: serviceShortNames[slug] }));
   return (
-    <main id="contenido" className={`container collection collection--${kind}`}>
+    <main id="contenido" className={`collection collection--${kind}`}>
       <PageHero
         name={content.name}
         title={content.title}
         intro={content.intro}
+        split
       />
-      {entries.length ? (
-        <section className="publication-index" aria-label={content.name}>
-          {entries.map((entry) => (
-            <article key={entry.slug}>
-              <h2>
-                <Link href={`/${kind}/${entry.slug}/`}>
-                  {entry.title}
-                  <Arrow />
-                </Link>
-              </h2>
-              <p>{entry.summary}</p>
-            </article>
-          ))}
-        </section>
-      ) : (
-        <section className="panel empty-state">
-          <p className="label">{content.name.toUpperCase()}</p>
-          <h2>{content.empty}</h2>
-          <p>{content.detail}</p>
-          <div className="empty-actions">
-            <TextLink href="/servicios/">
-              {kind === "proyectos"
-                ? "Explorar nuestros servicios"
-                : "Ver servicios"}
-            </TextLink>
-            {kind === "proyectos" && (
-              <TextLink href="/contacto/">Hablar con Poqata</TextLink>
-            )}
-          </div>
-        </section>
-      )}
-      <section className="collection-note">
-        <p className="label">{content.noteLabel}</p>
-        <p>{content.note}</p>
+      <section className="container collection-body" aria-label={content.name}>
+        {options.length > 1 && (
+          <CollectionFilter
+            target={listId}
+            label={`Filtrar ${content.name.toLowerCase()} por servicio`}
+            allLabel={collections.filterAll}
+            options={options}
+          />
+        )}
+        <div id={listId} className="collection-list">
+          {children}
+        </div>
       </section>
-      <ContactBand />
+      <ContactBand
+        before={content.closing.before}
+        highlight={content.closing.highlight}
+        text={content.closing.text}
+      />
     </main>
+  );
+}
+
+export function CollectionEmpty({
+  title,
+  text,
+}: {
+  title: string;
+  text: string;
+}) {
+  return (
+    <div className="collection-empty">
+      <h2>{title}</h2>
+      <p>{text}</p>
+    </div>
   );
 }

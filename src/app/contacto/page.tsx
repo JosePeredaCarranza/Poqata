@@ -1,63 +1,51 @@
-import { PageHero } from "@/components/page-hero";
+import { WhatsAppAction } from "@/components/action";
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ContactForm } from "@/components/contact-form";
 import { contact } from "@/lib/commercial-content";
-import { pageMetadata, whatsappUrl } from "@/lib/site";
 import { publishedPage } from "@/lib/published-content";
-import "@/components/action.css";
-import "@/components/field-hint.css";
+import { pageMetadata, whatsappUrl } from "@/lib/site";
 import "./contacto.css";
+
 export const metadata = pageMetadata(
   "Contacto",
   "Cuéntanos la necesidad de software de tu negocio. No necesitas una especificación técnica.",
   "/contacto/",
 );
+
+// Contacto · Figma 2142:1152. Sin cierre: la página ya es la conversación.
 export default function ContactPage() {
   return (
     <main id="contenido" className="container contact-page">
-      <PageHero
-        name="Contacto"
-        title={contact.title}
-        intro={publishedPage("contacto", contact.intro)}
-      />
+      <Breadcrumbs items={[{ label: "Contacto" }]} />
       <div className="contact-grid">
-        <ContactForm whatsappUrl={whatsappUrl} />
-        <aside className="contact-aside">
-          <section className="panel whatsapp">
-            <p className="label">OTRO CANAL</p>
-            <h2>
-              También puedes escribir
-              <br />
-              por WhatsApp.
-            </h2>
-            <p>
-              Abre una conversación desde tu aplicación. Esto no significa que
-              el mensaje haya sido enviado.
-            </p>
-            <button
-              className="button"
-              disabled
-              aria-describedby="whatsapp-pending"
-            >
-              WhatsApp no disponible
-            </button>
-            <p id="whatsapp-pending" className="field-hint">
-              El canal estará disponible cuando se confirme el número de
-              contacto.
-            </p>
-          </section>
-          <section className="panel after-contact">
-            <p className="label">DESPUÉS DE ESCRIBIR</p>
+        <div className="contact-intro">
+          <h1>{contact.title}</h1>
+          <p className="contact-lead" data-editorial-field="intro">
+            {publishedPage("contacto", contact.intro)}
+          </p>
+          {whatsappUrl && (
+            <section className="contact-whatsapp" aria-labelledby="whatsapp-titulo">
+              <p>{contact.whatsappLabel}</p>
+              <h2 id="whatsapp-titulo">{contact.whatsappTitle}</h2>
+              <p className="contact-whatsapp-text">{contact.whatsappText}</p>
+              <WhatsAppAction url={whatsappUrl} variant="primary">
+                {contact.whatsappAction}
+              </WhatsAppAction>
+            </section>
+          )}
+          <section className="contact-after" aria-labelledby="despues-titulo">
+            <h2 id="despues-titulo">{contact.afterTitle}</h2>
             <ol>
-              {contact.after.map((text) => (
-                <li key={text}>{text}</li>
+              {contact.after.map((step, index) => (
+                <li key={step}>
+                  <span aria-hidden="true">{index + 1}</span>
+                  {step}
+                </li>
               ))}
             </ol>
-            <p className="field-hint">
-              No se publica un plazo de respuesta hasta que esté confirmado
-              operativamente.
-            </p>
           </section>
-        </aside>
+        </div>
+        <ContactForm whatsappUrl={whatsappUrl} />
       </div>
     </main>
   );

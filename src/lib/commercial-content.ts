@@ -283,35 +283,84 @@ export const about = {
     "Los equipos y responsabilidades se organizan según las necesidades de cada encargo. No se presenta una nómina o trayectoria individual sin información pública aprobada.",
 } as const;
 
+// Proyectos y Artículos · Figma 2138:1214 y 2139:1135.
 export const collections = {
   proyectos: {
     name: "Proyectos",
-    label: "PROYECTOS",
-    title: "Proyectos que podamos mostrar con contexto y autorización.",
+    title: "Proyectos que podemos mostrar con contexto y autorización.",
     intro:
-      "Esta sección permanece disponible aunque todavía no haya fichas publicadas. Aquí se incorporarán trabajos que podamos describir con precisión.",
-    empty: "Aún no hay proyectos publicados.",
-    detail:
-      "Los contenidos se incorporarán progresivamente cuando cuenten con contexto, evidencias y permisos adecuados. No mostramos trabajos sin autorización ni demostraciones como encargos reales.",
-    noteLabel: "CÓMO LEER FUTUROS PROYECTOS",
-    note: "Cada proyecto publicado indicará qué se desarrolló, su naturaleza y las evidencias disponibles; nunca se atribuirán resultados no comprobados.",
+      "Cada proyecto indica qué se desarrolló, su naturaleza y la evidencia disponible; nunca atribuimos resultados no comprobados.",
+    emptyTitle: "Próximamente más proyectos",
+    emptyText:
+      "Publicamos proyectos cuando cuentan con contexto, evidencia y autorización.",
+    closing: {
+      before: "¿Tienes una necesidad que quieres",
+      highlight: "resolver?",
+      text: "El alcance y presupuesto se determinan para cada caso.",
+    },
   },
   articulos: {
     name: "Artículos técnicos",
-    label: "CONTENIDO TÉCNICO",
     title: "Ideas y explicaciones para tomar decisiones informadas.",
     intro:
-      "Esta sección reúne contenidos técnicos cuando estén publicados y revisados. No compite con la orientación comercial del sitio.",
-    empty: "Los contenidos aparecerán aquí cuando estén listos.",
-    detail:
-      "Mientras tanto, puedes revisar los servicios disponibles o contarnos una necesidad. No se muestran títulos ni fechas ficticias.",
-    noteLabel: "REGLA EDITORIAL",
-    note: "Cada artículo publicado podrá incluir problema, explicación, fuentes pertinentes y relación con un servicio. Su autoría y fecha deben ser verificables.",
+      "Cada artículo explica un problema, sus alternativas y las fuentes pertinentes, con autoría y fecha verificables.",
+    featured: "Destacado",
+    readAction: "Leer artículo",
+    emptyTitle: "Próximamente más artículos",
+    emptyText: "Publicamos cuando el contenido está revisado y con fuentes.",
+    closing: {
+      before: "¿Necesitas orientación para un",
+      highlight: "proyecto?",
+      text: undefined,
+    },
+  },
+  filterAll: "Todos",
+} as const;
+
+// Detalle de proyecto · Figma 2138:1302.
+export const projectDetail = {
+  visit: "Visitar el sitio",
+  context: "Contexto y objetivo",
+  developed: "Qué se desarrolló",
+  evidence: "Evidencia y límites",
+  evidenceStatement: "Solo publicamos resultados que el cliente pueda respaldar.",
+  service: "Servicio",
+  site: "Sitio",
+  otherOne: "Otro proyecto",
+  otherMany: "Otros proyectos",
+  allProjects: "Ver todos los proyectos",
+  closing: {
+    before: "¿Buscas una solución con necesidades",
+    highlight: "similares?",
+    text: "El alcance y presupuesto se determinan para cada caso.",
   },
 } as const;
 
+// Detalle de artículo · Figma 2139:1280.
+export const articleDetail = {
+  reviewed: "Revisado con fuentes",
+  sources: "Fuentes y revisión",
+  back: "Volver a artículos técnicos",
+  relatedLabel: "Servicio relacionado",
+  relatedAction: "Explorar servicio",
+  others: "Otros artículos",
+} as const;
+
+// Etiquetas cortas de los filtros (Figma).
+export const serviceShortNames: Record<string, string> = {
+  "desarrollo-web": "Desarrollo web",
+  "sistemas-empresariales-personalizados": "Sistemas empresariales",
+  "aplicaciones-moviles": "Aplicaciones móviles",
+};
+
 export const contact = {
   title: "Cuéntanos qué necesitas.",
+  whatsappLabel: "Otro canal",
+  whatsappTitle: "También puedes escribir por WhatsApp.",
+  whatsappText:
+    "Abre una conversación desde tu aplicación. Esto no significa que el mensaje haya sido enviado.",
+  whatsappAction: "Escribir por WhatsApp",
+  afterTitle: "Después de escribir",
   intro:
     "No necesitas una especificación técnica. Describe tu necesidad y elige formulario o WhatsApp.",
   after: [

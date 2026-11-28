@@ -38,9 +38,37 @@ export const shared = {
   ],
 } as const;
 
+// Inicio · Figma 2114:795 (rediseño 2026).
+export const stages = [
+  ["Necesidad", "¿Qué necesita funcionar mejor?"],
+  ["Criterios", "Recursos, procesos y contexto de uso"],
+  ["Posibilidades", "Solución ajustada a tus necesidades"],
+] as const;
+
+export const home = {
+  title: ["Software a medida", "para las necesidades", "de tu negocio."],
+  support:
+    "Desarrollamos software a medida para resolver necesidades empresariales. Primero escuchamos; después proponemos.",
+  mosaic: {
+    web: ["Desarrollo web", "Plataformas y presencia digital", "Sitio corporativo"],
+    app: ["Aplicaciones móviles", "Cuando la movilidad aporta valor", "Pedidos"],
+  },
+  services: {
+    title: "Tres servicios para necesidades distintas",
+    text: "Cada proyecto parte de una conversación sobre cómo funciona tu operación. Elige por dónde empezar.",
+  },
+  method: {
+    title: "De una conversación a un alcance concreto",
+    text: "Antes de hablar de precios, entendemos tu operación. La propuesta económica se prepara de forma personalizada, sin precios automáticos.",
+    action: "Empecemos por conversar",
+  },
+  projects: { title: "Proyectos recientes", action: "Ver todos los proyectos" },
+} as const;
+
 export const services = [
   {
     key: "desarrollo-web",
+    card: "Sitios corporativos y plataformas digitales.",
     name: "Desarrollo web",
     slug: "desarrollo-web",
     number: "01",
@@ -79,6 +107,7 @@ export const services = [
   },
   {
     key: "sistemas-empresariales",
+    card: "Herramientas adaptadas a procesos y datos.",
     name: "Sistemas empresariales personalizados",
     slug: "sistemas-empresariales-personalizados",
     number: "02",
@@ -118,6 +147,7 @@ export const services = [
   },
   {
     key: "aplicaciones-moviles",
+    card: "Cuando la movilidad aporta valor.",
     name: "Aplicaciones móviles",
     slug: "aplicaciones-moviles",
     number: "03",

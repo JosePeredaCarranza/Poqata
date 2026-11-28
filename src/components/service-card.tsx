@@ -9,14 +9,14 @@ export function ServiceCard({
   title,
   description,
   image,
-  tone = "navy",
+  tone = "deep",
   headingLevel = "h3",
 }: {
   href: string;
   title: string;
   description: string;
   image?: MediaSource;
-  tone?: "navy" | "orange";
+  tone?: "deep" | "orange" | "navy";
   headingLevel?: "h2" | "h3";
 }) {
   const Heading = headingLevel;
@@ -30,7 +30,7 @@ export function ServiceCard({
       </span>
       <span className="service-card-text">{description}</span>
       <span className="service-card-visual">
-        {image && <Media image={image} fit="contain" />}
+        {image && <Media image={image} />}
       </span>
     </Link>
   );

@@ -11,6 +11,9 @@
   color: var(--white);
   transition: transform var(--dur-press) var(--ease-out);
 }
+.service-card--navy {
+  background: var(--navy);
+}
 .service-card--orange {
   --media-skeleton: rgb(255 255 255 / 0.14);
   background: var(--orange);

@@ -5,6 +5,8 @@ export type Project = {
   title: string;
   summary: string;
   nature: "Cliente" | "Propio" | "Demostración";
+  relatedServiceSlug?: string;
+  industry?: string;
   image: { src: string; alt: string; width: number; height: number };
   context: string;
   developed: string;

@@ -1,124 +1,76 @@
-.service-rows > a {
+/* Inicio · secciones bajo el hero (Figma 2114:795). */
+.home-services {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+  padding-block: 176px var(--section-y);
+}
+@media (min-width: 1200px) {
+  .home-services .section-header-aside {
+    width: 440px;
+  }
+}
+.home-service-cards {
   display: grid;
-  grid-template-columns: 76px minmax(0, 1fr) minmax(0, 1fr) 42px;
-  gap: 25px;
-  align-items: start;
-  min-height: 120px;
-  padding: 30px 3px;
-  border-bottom: 1px solid var(--line);
-  transition: background-color var(--motion-base) var(--motion-ease);
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
 }
-.service-rows > a:hover {
-  background: #edf2f5;
-}
-.service-rows h3 {
-  font-size: 27px;
-}
-.service-rows p {
-  padding-top: 5px;
-}
-.service-rows .arrow {
-  color: var(--accent);
-  font-size: 25px;
-}
-.home-process {
-  margin-top: 110px;
+.home-method {
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
 }
 .home-projects {
-  margin-top: 115px;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
 }
-.home-projects > div:last-child {
-  padding: 24px 25px 13px;
+.home-projects .section-header {
+  align-items: center;
 }
-.home-projects > div:last-child > p {
-  font-size: 19px;
-  margin-bottom: 30px;
-}
-.home-mobile-contact {
-  display: none;
-}
-@media (max-width: 1199px) and (min-width: 1000px) {
-  .service-rows > a {
-    grid-template-columns: 45px 1fr 1fr 25px;
-    gap: 20px;
-  }
-  .service-rows h3 {
-    font-size: 24px;
+@media (min-width: 700px) {
+  .home-projects .section-header-aside {
+    width: auto;
   }
 }
-@media (max-width: 999px) {
-  .service-rows > a {
-    grid-template-columns: 30px 1fr 25px;
-    gap: 18px;
-    min-height: 130px;
-    padding-block: 26px;
+/* Sin proyectos publicados, el cierre conserva el aire superior. */
+.home-method + .contact-band,
+.section--dark + .contact-band {
+  padding-top: var(--section-y);
+}
+@media (max-width: 1199px) {
+  .home-services {
+    gap: 48px;
+    padding-top: 112px;
   }
-  .service-rows h3 {
-    font-size: 22px;
+  .home-service-cards {
+    grid-template-columns: 1fr;
+    gap: 16px;
   }
-  .service-rows p {
-    grid-column: 2;
-    grid-row: 2;
-    padding: 0;
-    margin-top: -12px;
-    font-size: 16px;
-  }
-  .service-rows .arrow {
-    grid-column: 3;
-    grid-row: 1;
-  }
-  .home-process {
-    margin-top: 80px;
+  .home-method {
+    gap: 56px;
   }
   .home-projects {
-    margin-top: 85px;
+    gap: 40px;
+  }
+  .home-projects .section-header {
+    flex-direction: row;
+    align-items: center;
   }
 }
 @media (max-width: 699px) {
-  .service-rows > a {
-    grid-template-columns: 25px minmax(0, 1fr) 18px;
-    gap: 15px;
-    min-height: 125px;
-    padding: 26px 0;
+  .home-services {
+    gap: 32px;
+    padding-top: 88px;
   }
-  .service-rows h3 {
-    font-size: 20px;
-    line-height: 1.33;
-    letter-spacing: -0.02em;
-  }
-  .service-rows p {
-    font-size: 14px;
-    line-height: 1.4;
-    margin-top: -8px;
-  }
-  .service-rows .arrow {
-    font-size: 20px;
-  }
-  .home-process {
-    margin-top: 70px;
+  .home-method {
+    gap: 36px;
   }
   .home-projects {
-    margin-top: 70px;
+    gap: 28px;
   }
-  .home-projects > div:last-child {
-    padding: 20px 0 25px;
-  }
-  .home-projects > div:last-child > p {
-    font-size: 15px;
-    margin-bottom: 16px;
-  }
-  .home-mobile-contact {
-    display: block;
-    background: var(--ink);
-    margin-top: 30px;
-  }
-}
-@media (max-width: 359px) {
-  .service-rows > a {
-    gap: 12px;
-    grid-template-columns: 22px minmax(0, 1fr) 18px;
-  }
-  .service-rows h3 {
-    font-size: 18px;
+  .home-projects .section-header {
+    flex-direction: column;
+    align-items: stretch;
   }
 }

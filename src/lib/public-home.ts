@@ -1,8 +1,9 @@
 import { createHash } from "node:crypto";
 import { publishedContent } from "./published-content";
+import { home } from "./commercial-content";
 
 type PublicHome = { content: string; approvalId: string; contentHash: string };
-const initialContent = "Tus procesos automatizados con software";
+const initialContent = home.support;
 const hash = (content: string) =>
   createHash("sha256").update(content, "utf8").digest("hex");
 

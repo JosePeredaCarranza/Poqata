@@ -1,0 +1,136 @@
+.process {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+/* Centros de columna con 24 px de separación: (100% − 48px) / 6 × (2i + 1) + 24px × i. */
+.process-track {
+  --col: calc((100% - 48px) / 3);
+  --track-start: calc(var(--col) / 2);
+  position: relative;
+  height: 20px;
+}
+.process-line,
+.process-progress {
+  position: absolute;
+  top: 9px;
+  left: var(--track-start);
+  height: 2px;
+}
+.process-line {
+  right: var(--track-start);
+  background: rgb(255 255 255 / 0.14);
+}
+/* Avance hasta el nodo 02, como en Figma; la animación lo llena al entrar. */
+.process-progress {
+  width: calc(var(--col) + 24px);
+  background: var(--orange);
+  transform-origin: left;
+}
+.process-node {
+  position: absolute;
+  top: 0;
+  left: calc(var(--track-start) + (var(--col) + 24px) * var(--i));
+  width: 20px;
+  height: 20px;
+  margin-left: -10px;
+  border: 2px solid rgb(255 255 255 / 0.4);
+  border-radius: 50%;
+  background: var(--navy);
+}
+.process-node--active {
+  border-color: rgb(198 92 56 / 0.35);
+  background: var(--orange);
+  box-shadow: 0 0 0 4px rgb(198 92 56 / 0.2);
+}
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.process-step {
+  display: flex;
+  flex-direction: column;
+  padding: 40px;
+  border: 1px solid rgb(255 255 255 / 0.09);
+  border-radius: var(--radius-card);
+  background: rgb(255 255 255 / 0.04);
+}
+.process-number {
+  color: var(--peach);
+  font-size: 72px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.process-step h3 {
+  margin-top: 40px;
+  color: var(--white);
+  font-size: 36px;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.process-step > p {
+  margin-top: 14px;
+  color: rgb(255 255 255 / 0.74);
+  font-size: 18px;
+}
+.process-focus {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 36px;
+  padding-top: 20px;
+  border-top: 1px solid rgb(255 255 255 / 0.1);
+}
+.process-focus p {
+  color: rgb(255 255 255 / 0.62);
+  font-size: 16px;
+  line-height: 1.45;
+}
+.process-focus .process-focus-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgb(255 255 255 / 0.5);
+  font-size: 14px;
+  font-weight: 500;
+}
+.process-focus-label span {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgb(250 171 144 / 0.14);
+  color: var(--peach);
+}
+@media (max-width: 1199px) {
+  .process-track {
+    display: none;
+  }
+  .process-steps {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .process-number {
+    font-size: 56px;
+  }
+  .process-step h3 {
+    font-size: 30px;
+  }
+}
+@media (max-width: 699px) {
+  .process-step {
+    padding: 28px;
+  }
+  .process-number {
+    font-size: 48px;
+  }
+  .process-step h3 {
+    font-size: 24px;
+  }
+  .process-step > p {
+    font-size: 16px;
+  }
+}

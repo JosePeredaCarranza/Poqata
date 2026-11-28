@@ -1,0 +1,16 @@
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 56px 24px;
+}
+@media (max-width: 1199px) {
+  .project-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+@media (max-width: 699px) {
+  .project-grid {
+    gap: 32px;
+  }
+}

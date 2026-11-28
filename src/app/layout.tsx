@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import localFont from "next/font/local";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { siteDescription, siteName, siteUrl } from "@/lib/site";
+import { siteDescription, siteName, siteUrl, whatsappUrl } from "@/lib/site";
 
 const geist = localFont({
   src: "../assets/fonts/Geist-Variable.woff2",
@@ -53,7 +53,7 @@ export default function RootLayout({
         <a href="#contenido" className="skip-link">
           Saltar al contenido
         </a>
-        <SiteHeader />
+        <SiteHeader whatsappUrl={whatsappUrl} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

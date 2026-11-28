@@ -30,3 +30,23 @@ export function Action({
     </Link>
   );
 }
+
+// WhatsApp solo se muestra cuando hay un número operativo configurado.
+export function WhatsAppAction({
+  url,
+  variant = "secondary",
+  children = shared.whatsappCta,
+}: {
+  url: string | null;
+  variant?: ButtonVariant;
+  children?: ReactNode;
+}) {
+  if (!url) return null;
+  return (
+    <a className={buttonClass(variant)} href={url} target="_blank" rel="noopener noreferrer">
+      {children}
+      <Arrow />
+      <span className="visually-hidden"> (se abre en una pestaña nueva)</span>
+    </a>
+  );
+}

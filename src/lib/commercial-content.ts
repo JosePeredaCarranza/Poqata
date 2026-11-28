@@ -1,15 +1,24 @@
 // Copy transcribed from the approved Hito 2 masters (Figma 28, 29 and 31).
 // Keep editorial keys independent of layout to allow progressive CMS integration.
+// Rediseño 2026 (Figma 2114:796, 2142:1509, 2115:868).
 export const navigation = [
   { href: "/", label: "Inicio" },
   { href: "/servicios/", label: "Servicios" },
   { href: "/proyectos/", label: "Proyectos" },
   { href: "/nosotros/", label: "Nosotros" },
+  { href: "/articulos/", label: "Artículos" },
   { href: "/contacto/", label: "Contacto" },
 ] as const;
+// Escritorio: el logo lleva a Inicio y Contacto va junto al botón principal.
+export const headerLinks = navigation.filter(
+  (item) => item.href !== "/" && item.href !== "/contacto/",
+);
+export const footerSiteLinks = navigation.slice(0, 4);
 
 export const shared = {
   cta: "Cuéntanos qué necesitas",
+  whatsappCta: "Escríbenos por WhatsApp",
+  menuNote: "No necesitas tener definida la solución técnica.",
   description: "Software a medida para resolver necesidades empresariales.",
   scope: [
     ["Entender la necesidad", "Objetivos, usuarios y problemas concretos."],

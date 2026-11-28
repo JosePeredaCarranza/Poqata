@@ -18,3 +18,10 @@ export function pageMetadata(title: string, description: string, path: string) {
     },
   };
 }
+
+// Número operativo pendiente: sin WHATSAPP_NUMBER (solo dígitos, con código de
+// país) los botones y enlaces de WhatsApp no se muestran.
+const whatsappNumber = (process.env.WHATSAPP_NUMBER || "").replace(/\D/g, "");
+export const whatsappUrl = whatsappNumber
+  ? `https://wa.me/${whatsappNumber}`
+  : null;

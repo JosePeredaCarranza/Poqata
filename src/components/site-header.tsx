@@ -2,30 +2,37 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { navigation } from "@/lib/commercial-content";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { headerLinks, navigation, shared } from "@/lib/commercial-content";
 import { basePath } from "@/lib/site";
+import { Action, WhatsAppAction } from "./action";
 import "./site-header.css";
 
-export function SiteHeader() {
+// Navegación del rediseño (Figma 2114:796 escritorio, 2121:804 tablet,
+// 2142:1509 menú móvil abierto). Por debajo de 1200 px se usa el menú.
+export function SiteHeader({ whatsappUrl }: { whatsappUrl: string | null }) {
   const path = usePathname();
-  const home = path === "/";
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
-  const panel = useRef<HTMLElement>(null);
-  const close = () => {
+  const panel = useRef<HTMLDivElement>(null);
+  const close = (returnFocus = true) => {
     setOpen(false);
-    button.current?.focus();
+    if (returnFocus) button.current?.focus();
   };
+
+  // Cualquier navegación (incluido el botón principal del menú) lo cierra.
+  useEffect(() => setOpen(false), [path]);
 
   useEffect(() => {
     if (!open) return;
     panel.current?.querySelector<HTMLAnchorElement>("a")?.focus();
+    const root = document.documentElement;
+    root.style.overflow = "hidden";
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
-        setOpen(false);
-        button.current?.focus();
+        close();
+        return;
       }
       if (event.key !== "Tab") return;
       const items = [
@@ -44,12 +51,13 @@ export function SiteHeader() {
       }
     };
     document.addEventListener("keydown", onKey);
-    const media = window.matchMedia("(min-width: 1000px)");
+    const media = window.matchMedia("(min-width: 1200px)");
     const onResize = () => {
       if (media.matches) setOpen(false);
     };
     media.addEventListener("change", onResize);
     return () => {
+      root.style.overflow = "";
       document.removeEventListener("keydown", onKey);
       media.removeEventListener("change", onResize);
     };
@@ -60,112 +68,108 @@ export function SiteHeader() {
       ? path === "/"
       : path.startsWith(href.replace(/\/$/, ""));
   }
+
   return (
-    <header className={`site-header${home ? " site-header--home" : ""}`}>
+    <header className={`site-header${open ? " site-header--open" : ""}`}>
       <div className="header-inner container">
         <Link
           href="/"
           className="brand"
           aria-label="Poqata, Inicio"
-          onClick={() => setOpen(false)}
+          onClick={() => close(false)}
         >
-          {home ? (
-            <span className="home-brand-lockup" aria-hidden="true">
-              <span className="home-brand-symbol" />
-              <span className="home-brand-wordmark" />
-            </span>
-          ) : (
-            <img
-              src={`${basePath}/brand/horizontal-color-on-light.svg`}
-              alt="Poqata"
-              width="220"
-              height="89"
-              fetchPriority="high"
-            />
-          )}
+          <img
+            src={`${basePath}/brand/horizontal-color-on-light.svg`}
+            alt=""
+            width="159"
+            height="64"
+            fetchPriority="high"
+          />
         </Link>
         <nav className="desktop-nav" aria-label="Navegación principal">
-          {home
-            ? [navigation.slice(0, 3), navigation.slice(3)].map(
-                (items, index) => (
-                  <div className="desktop-nav-group" key={index}>
-                    {items.map((item) => (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        aria-current={active(item.href) ? "page" : undefined}
-                      >
-                        {item.label}
-                      </Link>
-                    ))}
-                  </div>
-                ),
-              )
-            : navigation.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  aria-current={active(item.href) ? "page" : undefined}
-                >
-                  {item.label}
-                </Link>
-              ))}
+          {headerLinks.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={active(item.href) ? "page" : undefined}
+            >
+              {item.label}
+            </Link>
+          ))}
         </nav>
+        <div className="header-actions">
+          <Link
+            href="/contacto/"
+            className="header-contact"
+            aria-current={active("/contacto/") ? "page" : undefined}
+          >
+            Contacto
+          </Link>
+          <Action />
+        </div>
         <button
           ref={button}
+          type="button"
           className="menu-toggle"
           aria-label={open ? "Cerrar menú" : "Abrir menú"}
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => (open ? close() : setOpen(true))}
         >
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.7"
-            aria-hidden="true"
-          >
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
             {open ? (
-              <path d="m6 6 12 12M18 6 6 18" />
+              <path
+                d="M5.5 5.5L16.5 16.5M16.5 5.5L5.5 16.5"
+                stroke="currentColor"
+                strokeWidth="1.83333"
+                strokeLinecap="round"
+              />
             ) : (
-              <path d="M5 7h14M5 12h14M5 17h14" />
+              <path
+                d="M3.66667 6.41667H18.3333M3.66667 11H18.3333M3.66667 15.5833H18.3333"
+                stroke="currentColor"
+                strokeWidth="1.83333"
+                strokeLinecap="round"
+              />
             )}
           </svg>
         </button>
       </div>
-      <nav
+      <div
         ref={panel}
         id="mobile-menu"
-        className="mobile-nav container"
-        aria-label="Navegación móvil"
+        className="mobile-menu"
         hidden={!open}
-        aria-hidden={!open}
         inert={!open}
       >
-        <p className="label">NAVEGACIÓN</p>
-        {navigation.map((item) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            aria-current={active(item.href) ? "page" : undefined}
-            onClick={() => setOpen(false)}
-          >
-            {item.label}
-            <span aria-hidden="true">↗</span>
-          </Link>
-        ))}
-      </nav>
-      {open && (
-        <button
-          tabIndex={-1}
-          className="menu-backdrop"
-          aria-label="Cerrar menú"
-          onClick={close}
-        />
-      )}
+        <nav className="mobile-menu-links container" aria-label="Navegación móvil">
+          {navigation.map((item, index) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              style={{ "--i": index } as CSSProperties}
+              aria-current={active(item.href) ? "page" : undefined}
+              onClick={() => close(false)}
+            >
+              {item.label}
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M7 17L17 7M17 16V7H8"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </Link>
+          ))}
+        </nav>
+        <div className="mobile-menu-actions container">
+          <Action />
+          <WhatsAppAction url={whatsappUrl} variant="secondary" />
+          <p>{shared.menuNote}</p>
+        </div>
+      </div>
     </header>
   );
 }

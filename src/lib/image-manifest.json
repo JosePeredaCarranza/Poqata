@@ -1,0 +1,151 @@
+{
+  "articulos-destacado-web-o-app": {
+    "path": "images/rediseno",
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "estado-404": {
+    "path": "images/rediseno",
+    "width": 1254,
+    "height": 1254,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "estado-contenido-retirado": {
+    "path": "images/rediseno",
+    "width": 1254,
+    "height": 1254,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "estado-error-temporal": {
+    "path": "images/rediseno",
+    "width": 1254,
+    "height": 1254,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "inicio-hero-persona-laptop": {
+    "path": "images/rediseno",
+    "width": 1122,
+    "height": 1402,
+    "widths": [
+      480,
+      800,
+      1122
+    ]
+  },
+  "inicio-mosaico-necesidad": {
+    "path": "images/rediseno",
+    "width": 1254,
+    "height": 1254,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "inicio-mosaico-posibilidades": {
+    "path": "images/rediseno",
+    "width": 1254,
+    "height": 1254,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "nosotros-enfoque": {
+    "path": "images/rediseno",
+    "width": 1254,
+    "height": 1254,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "servicio-apps-encabezado": {
+    "path": "images/rediseno",
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "servicio-apps-tarjeta": {
+    "path": "images/rediseno",
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "servicio-sistemas-encabezado": {
+    "path": "images/rediseno",
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "servicio-sistemas-tarjeta": {
+    "path": "images/rediseno",
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "servicio-web-encabezado": {
+    "path": "images/rediseno",
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "servicio-web-tarjeta": {
+    "path": "images/rediseno",
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "libro-reclamaciones": {
+    "path": "images/legal",
+    "width": 1097,
+    "height": 800,
+    "widths": [
+      206,
+      412
+    ]
+  }
+}

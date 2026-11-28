@@ -15,7 +15,8 @@
     "cms:snapshot": "node scripts/payload-snapshot.mjs",
     "site:build:local": "node scripts/build-public-local.mjs",
     "site:serve:local": "node scripts/static-server.mjs",
-    "site:test": "node agente/scripts/verify-public.mjs"
+    "site:test": "node agente/scripts/verify-public.mjs",
+    "images:build": "node scripts/optimize-images.mjs"
   },
   "dependencies": {
     "next": "^16.4.6",
@@ -26,6 +27,7 @@
     "@types/node": "^24.0.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
+    "sharp": "^0.35.5",
     "typescript": "^5.9.0"
   }
 }

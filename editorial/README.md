@@ -17,7 +17,7 @@ Abre [http://127.0.0.1:3200/admin](http://127.0.0.1:3200/admin). Crea tu primer 
 
 Si ya habías creado una cuenta con la disposición inicial sin `v3`, el arranque recupera sus registros nativos únicamente cuando la base actual no tiene usuarios. Conserva contraseña y rol, hace respaldo consistente de ambas bases y mantiene el contenido y las migraciones actuales. Las sesiones anteriores no se trasladan: entra de nuevo en `/admin/login`. Los respaldos privados quedan en `.data/cloudflare/recovery/`, fuera de Git. También puedes ejecutar `npm --prefix editorial run users:recover:local`; si ya existen usuarios actuales no sobrescribe nada.
 
-Versiones fijadas: Payload y adaptadores **3.93.0**, Next editorial **16.4.5**, React **19.3.1**, OpenNext **1.20.17**, Wrangler **4.157.0** y Node local del paquete **24.22.1**. Los scripts npm de `editorial` usan este Node; instalar con el Node global 24.18 puede emitir avisos de motor. La web conserva su propio Next **16.4.2**. No se actualizan sus dependencias para acomodar el CMS.
+Versiones fijadas: Payload y adaptadores **3.93.0**, Next editorial **16.4.5**, React **19.3.1**, OpenNext **1.20.17**, Wrangler **4.157.0** y Node local del paquete **24.22.1**. Los scripts npm de `editorial` usan este Node; instalar con el Node global 24.18 puede emitir avisos de motor. La web conserva su propio Next **16.4.6**. No se actualizan sus dependencias para acomodar el CMS.
 
 La migración inicial versionada se aplica a una base nueva. No ejecutar migraciones destructivas sobre una base que ya recibió cambios automáticos de esquema en desarrollo; Payload advierte y requiere revisión. No se importa ni modifica la base del CMS anterior.
 

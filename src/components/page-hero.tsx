@@ -13,6 +13,7 @@ export function PageHero({
   visual,
   className = "",
   editorialField,
+  split = false,
 }: {
   name: string;
   parent?: { label: string; href: string };
@@ -22,10 +23,11 @@ export function PageHero({
   visual?: ReactNode;
   className?: string;
   editorialField?: string;
+  split?: boolean;
 }) {
   return (
     <section
-      className={`page-hero container${visual ? " page-hero--visual" : ""} ${className}`}
+      className={`page-hero container${visual ? " page-hero--visual" : ""}${split ? " page-hero--split" : ""} ${className}`}
     >
       <Breadcrumbs items={[...(parent ? [parent] : []), { label: name }]} />
       <div className="page-hero-row">

@@ -268,6 +268,17 @@ export const about = {
       "Soporte y mantenimiento se evalúan según el proyecto y su operación.",
     ],
   ],
+  approachLabel: "Nuestro enfoque",
+  approach: "Claridad sobre el problema, el alcance y la propuesta.",
+  approachImageAlt:
+    "Ilustración de dos personas conversando sobre un proyecto frente a planos y una laptop",
+  principlesTitle: "Cómo trabajamos",
+  collaborationTitle: "Colaboración y alcance",
+  closing: {
+    before: "¿Conversamos sobre lo que",
+    highlight: "necesitas?",
+    text: "El alcance y presupuesto se determinan para cada caso.",
+  },
   collaboration:
     "Los equipos y responsabilidades se organizan según las necesidades de cada encargo. No se presenta una nómina o trayectoria individual sin información pública aprobada.",
 } as const;

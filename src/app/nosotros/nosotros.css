@@ -1,79 +1,109 @@
-.about-page h1 {
-  max-width: 1150px;
+/* Nosotros · Figma 2138:1100. */
+.about-approach-wrap {
+  padding-bottom: 144px;
 }
-.about-page .page-hero {
-  padding-bottom: 104px;
+.about-approach {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  align-items: center;
+  gap: 80px;
+  padding: 88px 80px;
+  border-radius: var(--radius-block);
+  background: var(--navy-deep);
+  color: var(--white);
 }
-.approach {
+.about-approach-text {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.about-approach-text p {
+  color: var(--peach);
+  font-size: 16px;
+  font-weight: 500;
+}
+.about-approach-text h2 {
+  font-size: calc(var(--fs-section) * 0.875);
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+}
+.about-approach-visual {
+  --media-skeleton: rgb(255 255 255 / 0.14);
+  aspect-ratio: 1;
+  padding: 20px;
+  overflow: hidden;
+  border-radius: 28px;
+  background: var(--orange);
+}
+.about-approach-visual .media {
+  width: 100%;
+  height: 100%;
   border-radius: 12px;
-  background: var(--ink);
-  padding: 35px 30px 55px;
-  min-height: 260px;
-  color: white;
-}
-.approach .label {
-  color: #da8160;
-}
-.approach h2 {
-  margin-top: 38px;
-  font-size: 36px;
 }
 .about-principles {
-  margin-top: 90px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  padding-bottom: var(--section-y);
 }
-.collaboration {
-  margin-top: 95px;
-  margin-bottom: 140px;
+.about-collaboration-wrap {
+  padding-bottom: var(--section-y);
 }
-.collaboration > p:last-child {
+.about-collaboration {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  padding-top: 56px;
+  border-top: 1px solid rgb(16 29 50 / 0.12);
+}
+.about-collaboration h2 {
+  line-height: 1.08;
+}
+.about-collaboration p {
+  color: rgb(16 29 50 / 0.75);
   font-size: 22px;
-  margin-top: 36px;
-  max-width: 1150px;
 }
-.about-page .contact-band {
-  margin-bottom: 85px;
-}
-@media (max-width: 999px) {
-  .about-page .page-hero {
-    padding-bottom: 90px;
+@media (max-width: 1199px) {
+  .about-approach-wrap {
+    padding-bottom: 112px;
+  }
+  .about-approach {
+    grid-template-columns: 1fr;
+    gap: 48px;
+    padding: 56px 48px;
+  }
+  .about-approach-visual {
+    width: min(420px, 100%);
+  }
+  .about-principles {
+    gap: 36px;
+  }
+  .about-collaboration {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-top: 40px;
+  }
+  .about-collaboration p {
+    font-size: 20px;
   }
 }
 @media (max-width: 699px) {
-  .about-page .page-hero {
-    padding-bottom: 85px;
+  .about-approach-wrap {
+    padding-bottom: 88px;
   }
-  .about-page h1 {
-    font-size: 36px;
+  .about-approach {
+    gap: 32px;
+    padding: 36px 24px;
+    border-radius: var(--radius-card);
   }
-  .about-page .page-hero .lead {
-    margin-top: 48px;
-  }
-  .approach {
-    padding: 25px 18px 40px;
-    min-height: 240px;
-  }
-  .approach h2 {
-    font-size: 28px;
-    line-height: 1.3;
-    margin-top: 35px;
+  .about-approach-visual {
+    padding: 12px;
+    border-radius: 20px;
   }
   .about-principles {
-    margin-top: 65px;
+    gap: 28px;
   }
-  .collaboration {
-    margin-top: 70px;
-    margin-bottom: 70px;
-  }
-  .collaboration > p:last-child {
+  .about-collaboration p {
     font-size: 18px;
-    margin-top: 28px;
-  }
-  .about-page .contact-band {
-    margin-bottom: 40px;
-  }
-}
-@media (max-width: 359px) {
-  .about-page h1 {
-    font-size: 32px;
   }
 }

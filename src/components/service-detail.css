@@ -65,46 +65,6 @@
   font-size: 15px;
   font-weight: 500;
 }
-.situation-cards {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.situation-card {
-  display: flex;
-  flex-direction: column;
-  padding: 36px;
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius-card);
-  background: var(--white);
-}
-.situation-index {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: var(--radius-icon);
-  background: var(--navy-deep);
-  color: var(--white);
-  font-size: 16px;
-  font-weight: 600;
-}
-.situation-index--accent {
-  background: var(--orange);
-}
-.situation-card h3 {
-  margin-top: 40px;
-  font-size: 28px;
-  letter-spacing: -0.015em;
-  line-height: 1.15;
-}
-.situation-card p {
-  margin-top: 12px;
-  color: rgb(16 29 50 / 0.72);
-}
 
 .service-scope {
   display: flex;
@@ -139,10 +99,6 @@
     flex-direction: row;
     align-items: flex-end;
   }
-  .situation-cards {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
   .service-scope {
     gap: 56px;
   }
@@ -168,13 +124,6 @@
   .service-situations .section-header {
     flex-direction: column;
     align-items: flex-start;
-  }
-  .situation-card {
-    padding: 28px;
-  }
-  .situation-card h3 {
-    margin-top: 28px;
-    font-size: 24px;
   }
   .service-scope {
     gap: 36px;

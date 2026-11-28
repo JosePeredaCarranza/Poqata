@@ -6,6 +6,7 @@ import { Action, WhatsAppAction } from "./action";
 import { ContactBand } from "./contact-band";
 import { Faq } from "./faq";
 import { Media } from "./media";
+import { NumberedCards } from "./numbered-cards";
 import { PageHero } from "./page-hero";
 import { Process } from "./process";
 import { ProjectGrid } from "./project-grid";
@@ -66,20 +67,7 @@ export function ServiceDetail({ service }: { service: Service }) {
           <h2 id="situaciones">{serviceDetail.situationsTitle}</h2>
           <p className="service-note">{serviceDetail.situationsNote}</p>
         </div>
-        <ol className="situation-cards">
-          {service.examples.map(([title, text], index) => (
-            <li key={title} className="situation-card">
-              <span
-                className={`situation-index${index === 1 ? " situation-index--accent" : ""}`}
-                aria-hidden="true"
-              >
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </li>
-          ))}
-        </ol>
+        <NumberedCards items={service.examples} />
       </section>
 
       <section className="section section--dark" aria-labelledby="alcance">

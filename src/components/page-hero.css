@@ -45,6 +45,26 @@
 .page-hero-visual {
   height: 480px;
 }
+/* Dividido: título (1000) a la izquierda y bajada (420) abajo a la derecha. */
+@media (min-width: 1200px) {
+  .page-hero--split .page-hero-text {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .page-hero--split h1 {
+    flex: 1 1 1000px;
+    max-width: 1000px;
+    line-height: 1.02;
+  }
+  .page-hero--split .page-hero-intro {
+    flex: none;
+    width: 420px;
+    font-size: 20px;
+    line-height: 1.5;
+  }
+}
 @media (max-width: 1199px) {
   .page-hero {
     padding-top: 64px;

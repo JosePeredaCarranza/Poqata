@@ -19,9 +19,12 @@ export function pageMetadata(title: string, description: string, path: string) {
   };
 }
 
-// Número operativo pendiente: sin WHATSAPP_NUMBER (solo dígitos, con código de
-// país) los botones y enlaces de WhatsApp no se muestran.
-const whatsappNumber = (process.env.WHATSAPP_NUMBER || "").replace(/\D/g, "");
+// WhatsApp operativo de Poqata (+51 932 316 704). WHATSAPP_NUMBER permite
+// reemplazarlo en el build; vacío desactiva los botones de WhatsApp.
+const whatsappNumber = (process.env.WHATSAPP_NUMBER ?? "51932316704").replace(
+  /\D/g,
+  "",
+);
 export const whatsappUrl = whatsappNumber
   ? `https://wa.me/${whatsappNumber}`
   : null;

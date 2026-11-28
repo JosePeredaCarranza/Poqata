@@ -1,0 +1,21 @@
+.publication-figure {
+  margin: 0 0 80px;
+}
+.publication-figure img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.publication-section {
+  border-top: 1px solid var(--line);
+  padding-block: 40px 65px;
+}
+.publication-section > p:last-child {
+  font-size: 20px;
+  margin-top: 30px;
+}
+@media (max-width: 699px) {
+  .publication-section > p:last-child {
+    font-size: 17px;
+  }
+}

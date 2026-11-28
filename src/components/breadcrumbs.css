@@ -1,0 +1,30 @@
+.breadcrumbs {
+  padding-top: 33px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.breadcrumbs ol {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+}
+.breadcrumbs li + li:before {
+  content: "/";
+  margin-right: 8px;
+}
+.breadcrumbs a {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  transition: text-decoration-color var(--motion-fast) var(--motion-ease);
+}
+.breadcrumbs a:hover {
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+}
+@media (max-width: 699px) {
+  .breadcrumbs {
+    display: none;
+  }
+}

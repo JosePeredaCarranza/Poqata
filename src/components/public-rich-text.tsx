@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { PublicRichText } from "@/lib/publications";
+import "./public-rich-text.css";
 export function PublicRichTextView({ nodes }: { nodes: PublicRichText[] }) {
   return nodes.map((node, index) => {
     const children = node.children ? (

@@ -1,0 +1,89 @@
+.contact-band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+  background: var(--ink);
+  color: white;
+  border-radius: 10px;
+  padding: 28px;
+  margin-top: 50px;
+  margin-bottom: 28px;
+  min-height: 149px;
+}
+.contact-band h2 {
+  font-size: 27px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.contact-band p {
+  font-size: 17px;
+  color: #d8e1e7;
+  margin-top: 22px;
+}
+.contact-band .button {
+  flex: none;
+  max-width: 100%;
+}
+@media (max-width: 999px) {
+  .contact-band {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .contact-band h2 {
+    font-size: 26px;
+  }
+}
+@media (max-width: 699px) {
+  .home-mobile-contact .contact-band {
+    padding: 28px 0;
+    margin: 0;
+    border-radius: 0;
+  }
+  .home-mobile-contact .contact-band h2 {
+    font-size: 22px;
+  }
+  .home-mobile-contact .contact-band p {
+    display: none;
+  }
+  .home-mobile-contact .button--light {
+    background: none;
+    color: white;
+    padding: 0;
+    font-size: 17px;
+    min-height: 44px;
+  }
+  .home-mobile-contact .contact-band {
+    gap: 18px;
+    min-height: 170px;
+  }
+  .contact-band {
+    padding: 27px 20px;
+    margin-top: 65px;
+    margin-bottom: 35px;
+    min-height: 175px;
+    gap: 25px;
+  }
+  .contact-band h2 {
+    font-size: 22px;
+    line-height: 1.33;
+  }
+  .contact-band p {
+    font-size: 15px;
+    line-height: 1.4;
+    margin-top: 16px;
+  }
+  .contact-band .button--light {
+    font-size: 15px;
+    min-height: 50px;
+    padding: 14px;
+    gap: 16px;
+  }
+}
+@media (max-width: 359px) {
+  .contact-band .button--light {
+    font-size: 14px;
+    gap: 10px;
+  }
+}

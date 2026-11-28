@@ -1,0 +1,45 @@
+.article-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  gap: 45px;
+}
+.article-body {
+  padding: 30px;
+}
+.article-body section {
+  margin-top: 60px;
+}
+.article-body h2 {
+  font-size: 27px;
+  margin-bottom: 25px;
+}
+.article-body p {
+  font-size: 19px;
+  line-height: 1.6;
+}
+.article-related {
+  align-self: start;
+  padding: 25px;
+  background: var(--soft);
+}
+@media (max-width: 699px) {
+  .article-layout {
+    grid-template-columns: 1fr;
+  }
+  .article-body {
+    padding: 24px 18px;
+  }
+  .article-body h2 {
+    font-size: 25px;
+  }
+  .article-body p {
+    font-size: 17px;
+  }
+}
+.article-related h2 {
+  font-size: 25px;
+  margin-top: 25px;
+}
+.article-related .text-link {
+  margin-top: 45px;
+}

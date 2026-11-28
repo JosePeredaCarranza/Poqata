@@ -1,7 +1,10 @@
-import { ContactBand, PageHero, Steps } from "@/components/commercial";
+import { ContactBand } from "@/components/contact-band";
+import { PageHero } from "@/components/page-hero";
+import { Steps } from "@/components/steps";
 import { about } from "@/lib/commercial-content";
 import { pageMetadata } from "@/lib/site";
 import { publishedPage } from "@/lib/published-content";
+import "./nosotros.css";
 
 export const metadata = pageMetadata("Nosotros", about.intro, "/nosotros/");
 export default function AboutPage() {

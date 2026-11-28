@@ -1,0 +1,107 @@
+{
+  "scope": "Cabecera y hero de Inicio; demás secciones y páginas conservadas",
+  "figma": {
+    "file": "8gkf3mtsNehFI6mpu5FZck",
+    "frame": "28:2",
+    "viewport": {
+      "width": 1920,
+      "height": 993
+    },
+    "heading": "Software para las necesidades de tu negocio."
+  },
+  "assets": [
+    {
+      "path": "public/images/home-hero/journey-background.png",
+      "node": "2035:930",
+      "slot": "HomeHero / .home-hero-visual",
+      "bytes": 1875273,
+      "sha256": "363e5e36ce4b002414f7969afcff1bfa1f58a90b2609e82b4ad010ba3998bc09"
+    },
+    {
+      "path": "public/images/home-hero/brand-symbol.svg",
+      "node": "2032:906",
+      "slot": "SiteHeader / .home-brand-symbol",
+      "bytes": 1460,
+      "sha256": "e564156dddb70dc49513efd059c5f1e698493d88d0e81663ef6c0a8c90a8bf77"
+    },
+    {
+      "path": "public/images/home-hero/brand-wordmark.svg",
+      "node": "2032:916",
+      "slot": "SiteHeader / .home-brand-wordmark",
+      "bytes": 3386,
+      "sha256": "70bb77a0f43e9ca0db671de5ac5fc98718aedcc95012ee6d6ae0d4a450a070a2"
+    },
+    {
+      "path": "public/images/home-hero/contact-plane.svg",
+      "node": "2054:955",
+      "slot": "HomeHero / .home-hero-contact-icon",
+      "bytes": 720,
+      "sha256": "cf6c508de03a72dc0353cd7b9464ef2e030a21ea7d168f62e8e96986c0069568"
+    }
+  ],
+  "browser": {
+    "viewports": [
+      {
+        "width": 1920,
+        "height": 1080,
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "width": 1264,
+        "height": 652,
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "width": 834,
+        "height": 1112,
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "width": 320,
+        "height": 844,
+        "overflow": false,
+        "brokenImages": []
+      }
+    ],
+    "errors": [],
+    "cta": "/contacto/",
+    "mobileMenu": true,
+    "clientNavigation": true,
+    "originalHeaderPreserved": true
+  },
+  "motion": {
+    "smoothOpen": true,
+    "smoothClose": true,
+    "closedMenuInert": true,
+    "keyboardFocusCycle": true,
+    "focusReturn": true,
+    "reducedMotion": true
+  },
+  "preservation": {
+    "lowerSectionsMarkupUnchanged": true,
+    "lowerCssRulesUnchanged": 29
+  },
+  "build": {
+    "result": "passed",
+    "typecheck": "passed",
+    "staticRoutes": 10,
+    "missingRoutes": 4,
+    "approvedSnapshot": "payload-5bab6f70b17fc4abd1b2b9ec3c64a6d3f01f308db84a044e5f0d781398624766",
+    "editorialSnapshotUnchanged": true
+  },
+  "detectorFindings": 0,
+  "notes": [
+    "Los maestros tablet y móvil todavía muestran el diseño previo; las adaptaciones de este hero no modifican Figma.",
+    "El texto del snapshot aprobado prevalece sobre el texto por defecto del nuevo diseño."
+  ],
+  "remoteActions": false
+}

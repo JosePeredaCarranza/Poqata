@@ -1,5 +1,7 @@
 "use client";
-import { StatusPage } from "@/components/commercial";
+import { StatusPage } from "@/components/status-page";
+import "@/components/action.css";
+import "./error.css";
 export default function ErrorPage({ retry }: { retry: () => void }) {
   return (
     <>

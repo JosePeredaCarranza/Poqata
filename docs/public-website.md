@@ -1,6 +1,6 @@
 # Sitio comercial local
 
-Base: `f70fd20`. Rama: `codex/public-website`. Diseño: **A — Editorial clara con interacción puntual**, pantallas maestras Hito 2 del [archivo aprobado](https://www.figma.com/design/cK2oJv376tIFV8OISuuSPr?node-id=47-3).
+Base: `f70fd20`. Rama: `feature/public-website`. Diseño: **A — Editorial clara con interacción puntual**, pantallas maestras Hito 2 del [archivo aprobado](https://www.figma.com/design/cK2oJv376tIFV8OISuuSPr?node-id=47-3).
 
 ## Abrir
 
@@ -29,7 +29,7 @@ La integración vigente utiliza [Payload](../editorial/README.md). `npm run cms:
 | `/contacto`                                        | Formulario visual, validación y estados; entrega pendiente                                                               | 31:431; 32:588               |
 | `/proyectos`                                       | Índice visible y vacío real                                                                                              | 31:273                       |
 | `/articulos`                                       | Índice técnico vacío real                                                                                                | 31:501                       |
-| Detalle de proyecto/artículo                       | Componentes tipados preparados en `publication-detail.tsx`; no se emiten URLs de detalle mientras no haya contenido real | 31:322; 31:545               |
+| Detalle de proyecto/artículo                       | Componentes tipados en `project-detail.tsx` y `article-detail.tsx`; no se emiten URLs de detalle mientras no haya contenido real | 31:322; 31:545               |
 | URL inexistente o retirada                         | HTTP 404 con documento diseñado; tampoco aparecen en índices o sitemap                                                   | 40:597; 40:673               |
 | Error temporal                                     | Límite de error de Next con reintento; no representa un servidor remoto ni un estado 503 del hosting                     | 40:749                       |
 | Menú móvil                                         | Navegación funcional, cierre, Escape y ciclo/devolución de foco                                                          | 40:825                       |

@@ -1,8 +1,11 @@
-import { PageHero } from "@/components/commercial";
+import { PageHero } from "@/components/page-hero";
 import { ContactForm } from "@/components/contact-form";
 import { contact } from "@/lib/commercial-content";
 import { pageMetadata } from "@/lib/site";
 import { publishedPage } from "@/lib/published-content";
+import "@/components/action.css";
+import "@/components/field-hint.css";
+import "./contacto.css";
 export const metadata = pageMetadata(
   "Contacto",
   "Cuéntanos la necesidad de software de tu negocio. No necesitas una especificación técnica.",

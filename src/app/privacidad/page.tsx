@@ -1,5 +1,6 @@
-import { PageHero } from "@/components/commercial";
+import { PageHero } from "@/components/page-hero";
 import { pageMetadata } from "@/lib/site";
+import "./privacidad.css";
 export const metadata = pageMetadata(
   "Privacidad",
   "Información sobre el uso del formulario de consulta de Poqata.",

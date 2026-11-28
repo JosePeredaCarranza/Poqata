@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { ServiceDetail } from "@/components/commercial";
+import { ServiceDetail } from "@/components/service-detail";
 import { services } from "@/lib/commercial-content";
 import { pageMetadata } from "@/lib/site";
 import { publishedPage } from "@/lib/published-content";

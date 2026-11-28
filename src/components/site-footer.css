@@ -1,0 +1,119 @@
+.site-footer {
+  background: var(--ink);
+  color: white;
+  padding-block: 38px 22px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 45% 55%;
+  row-gap: 40px;
+}
+.footer-brand {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.footer-grid > div:first-child p {
+  max-width: 415px;
+  margin-top: 10px;
+  font-size: 17px;
+  color: #d8e1e7;
+}
+.site-footer .label {
+  color: #da8160;
+  font-size: 13px;
+  margin: 4px 0 20px;
+}
+.site-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 25px;
+  max-width: 440px;
+}
+.site-footer a {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  transition: text-decoration-color var(--motion-fast) var(--motion-ease);
+}
+.site-footer a:hover {
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+}
+.footer-secondary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: 22px;
+  color: #d8e1e7;
+  font-size: 15px;
+}
+.footer-grid > small {
+  grid-column: 1/-1;
+  display: block;
+  border-top: 1px solid #405468;
+  padding-top: 12px;
+  color: #d8e1e7;
+  font-size: 13px;
+}
+@media (max-width: 999px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    row-gap: 30px;
+  }
+  .footer-grid > small {
+    grid-column: 1;
+  }
+  .footer-grid > div:first-child p {
+    max-width: 440px;
+  }
+  .site-footer nav {
+    max-width: none;
+  }
+  .site-footer .label {
+    display: none;
+  }
+}
+@media (max-width: 699px) {
+  .site-footer {
+    padding-block: 35px 20px;
+  }
+  .footer-brand {
+    font-size: 28px;
+  }
+  .footer-grid {
+    row-gap: 30px;
+  }
+  .footer-grid > div:first-child p {
+    font-size: 15px;
+    max-width: 330px;
+  }
+  .site-footer nav {
+    font-size: 15px;
+    gap: 10px 18px;
+  }
+  .footer-secondary {
+    font-size: 13px;
+    gap: 16px;
+    margin-top: 18px;
+  }
+  .footer-grid > small {
+    font-size: 11px;
+  }
+}
+@media (max-width: 359px) {
+  .footer-secondary {
+    font-size: 12px;
+  }
+}
+@media (min-width: 1000px) {
+  .site-footer nav {
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+  }
+}
+@media (max-width: 699px) {
+  .site-footer nav {
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+  }
+}

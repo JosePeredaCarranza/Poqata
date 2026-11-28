@@ -1,10 +1,11 @@
+import "./globals.css";
+import "./layout.css";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import localFont from "next/font/local";
 import { SiteHeader } from "@/components/site-header";
-import { SiteFooter } from "@/components/commercial";
+import { SiteFooter } from "@/components/site-footer";
 import { siteDescription, siteName, siteUrl } from "@/lib/site";
-import "./globals.css";
 
 const dmSans = localFont({
   src: "../assets/fonts/DM-Sans.ttf",

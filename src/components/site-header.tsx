@@ -5,9 +5,11 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { navigation } from "@/lib/commercial-content";
 import { basePath } from "@/lib/site";
+import "./site-header.css";
 
 export function SiteHeader() {
   const path = usePathname();
+  const home = path === "/";
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLElement>(null);
@@ -59,7 +61,7 @@ export function SiteHeader() {
       : path.startsWith(href.replace(/\/$/, ""));
   }
   return (
-    <header className="site-header">
+    <header className={`site-header${home ? " site-header--home" : ""}`}>
       <div className="header-inner container">
         <Link
           href="/"
@@ -67,24 +69,47 @@ export function SiteHeader() {
           aria-label="Poqata, Inicio"
           onClick={() => setOpen(false)}
         >
-          <img
-            src={`${basePath}/brand/horizontal-color-on-light.svg`}
-            alt="Poqata"
-            width="220"
-            height="89"
-            fetchPriority="high"
-          />
+          {home ? (
+            <span className="home-brand-lockup" aria-hidden="true">
+              <span className="home-brand-symbol" />
+              <span className="home-brand-wordmark" />
+            </span>
+          ) : (
+            <img
+              src={`${basePath}/brand/horizontal-color-on-light.svg`}
+              alt="Poqata"
+              width="220"
+              height="89"
+              fetchPriority="high"
+            />
+          )}
         </Link>
         <nav className="desktop-nav" aria-label="Navegación principal">
-          {navigation.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={active(item.href) ? "page" : undefined}
-            >
-              {item.label}
-            </Link>
-          ))}
+          {home
+            ? [navigation.slice(0, 3), navigation.slice(3)].map(
+                (items, index) => (
+                  <div className="desktop-nav-group" key={index}>
+                    {items.map((item) => (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        aria-current={active(item.href) ? "page" : undefined}
+                      >
+                        {item.label}
+                      </Link>
+                    ))}
+                  </div>
+                ),
+              )
+            : navigation.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={active(item.href) ? "page" : undefined}
+                >
+                  {item.label}
+                </Link>
+              ))}
         </nav>
         <button
           ref={button}
@@ -117,6 +142,8 @@ export function SiteHeader() {
         className="mobile-nav container"
         aria-label="Navegación móvil"
         hidden={!open}
+        aria-hidden={!open}
+        inert={!open}
       >
         <p className="label">NAVEGACIÓN</p>
         {navigation.map((item) => (

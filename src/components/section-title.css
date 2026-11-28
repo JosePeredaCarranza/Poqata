@@ -1,0 +1,31 @@
+.section-heading {
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 32px;
+}
+.section-heading .label {
+  margin-bottom: 24px;
+}
+@media (max-width: 999px) {
+  .section-heading h2 {
+    font-size: 32px;
+  }
+}
+@media (max-width: 699px) {
+  .section-heading {
+    padding-bottom: 27px;
+    margin-bottom: 0;
+  }
+  .section-heading .label {
+    margin-bottom: 22px;
+  }
+  .section-heading h2 {
+    font-size: 26px;
+    line-height: 1.17;
+  }
+}
+@media (max-width: 359px) {
+  .section-heading h2 {
+    font-size: 24px;
+  }
+}

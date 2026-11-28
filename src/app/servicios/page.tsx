@@ -1,7 +1,11 @@
-import { ContactBand, PageHero, TextLink } from "@/components/commercial";
+import { ContactBand } from "@/components/contact-band";
+import { PageHero } from "@/components/page-hero";
+import { TextLink } from "@/components/text-link";
 import { services } from "@/lib/commercial-content";
 import { pageMetadata } from "@/lib/site";
 import { publishedPage } from "@/lib/published-content";
+import "@/components/step-number.css";
+import "./servicios.css";
 
 export const metadata = pageMetadata(
   "Servicios",

@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { ArticleDetail } from "@/components/publication-detail";
+import { ArticleDetail } from "@/components/article-detail";
 import { publishedContent } from "@/lib/published-content";
 import { pageMetadata } from "@/lib/site";
 export const dynamicParams = false;

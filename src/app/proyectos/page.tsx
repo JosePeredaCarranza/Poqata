@@ -1,4 +1,4 @@
-import { CollectionPage } from "@/components/commercial";
+import { CollectionPage } from "@/components/collection-page";
 import { collections } from "@/lib/commercial-content";
 import { pageMetadata } from "@/lib/site";
 import { publishedContent } from "@/lib/published-content";

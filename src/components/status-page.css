@@ -1,0 +1,56 @@
+.status-page {
+  padding-top: 75px;
+}
+.status-page h1 {
+  font-size: 52px;
+  max-width: 1130px;
+  margin-top: 45px;
+}
+.status-page > .lead {
+  font-size: 22px;
+  margin-top: 55px;
+}
+.status-page > section {
+  margin-top: 155px;
+  padding: 35px 30px 65px;
+}
+.status-page > section > p {
+  font-size: 21px;
+}
+.status-actions {
+  display: flex;
+  align-items: center;
+  gap: 70px;
+  margin-top: 90px;
+}
+@media (max-width: 999px) {
+  .status-page h1 {
+    font-size: 46px;
+  }
+}
+@media (max-width: 699px) {
+  .status-page {
+    padding-top: 55px;
+  }
+  .status-page h1 {
+    font-size: 36px;
+    margin-top: 35px;
+  }
+  .status-page > .lead {
+    font-size: 18px;
+    margin-top: 40px;
+  }
+  .status-page > section {
+    margin-top: 80px;
+    padding: 25px 18px 40px;
+  }
+  .status-page > section > p {
+    font-size: 18px;
+  }
+  .status-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    margin-top: 45px;
+  }
+}

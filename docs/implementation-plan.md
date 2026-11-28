@@ -1,6 +1,6 @@
 # Implementación vigente
 
-Base funcional: `d4b83b8`. Rama nueva: `codex/payload-editorial`.
+Base funcional: `d4b83b8`. Rama nueva: `feature/payload-editorial`.
 
 1. **Web comercial primero.** Se conserva la implementación de las pantallas maestras Hito 2: siete páginas, índices de proyectos y artículos, detalles, navegación responsive, contacto, 404 y SEO. Su desarrollo y ejecución no requieren Payload. La cobertura visual está en [public-website.md](public-website.md).
 2. **Payload definitivo.** Aplicación aislada en `editorial/`, con panel nativo en español, autenticación, roles, borradores, versiones, Lexical e imágenes. El contrato funcional de Figma orienta campos y permisos; no se reconstruye el panel. Siete destinos fijos con claves protegidas; sin editor libre de páginas.

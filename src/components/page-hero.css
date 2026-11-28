@@ -1,0 +1,49 @@
+.page-hero {
+  padding-top: 55px;
+  padding-bottom: 140px;
+}
+.page-hero .label {
+  margin-bottom: 36px;
+}
+.page-hero h1 {
+  max-width: 1190px;
+}
+.page-hero .lead {
+  margin-top: 65px;
+  max-width: 1200px;
+}
+@media (max-width: 999px) {
+  .page-hero h1 {
+    font-size: 48px;
+  }
+  .page-hero {
+    padding-bottom: 95px;
+  }
+  .page-hero .lead {
+    margin-top: 55px;
+    font-size: 20px;
+  }
+}
+@media (max-width: 699px) {
+  .page-hero {
+    padding-top: 50px;
+    padding-bottom: 95px;
+  }
+  .page-hero .label {
+    margin-bottom: 25px;
+  }
+  .page-hero h1 {
+    font-size: 38px;
+    line-height: 1.12;
+  }
+  .page-hero .lead {
+    font-size: 17px;
+    line-height: 1.43;
+    margin-top: 60px;
+  }
+}
+@media (max-width: 359px) {
+  .page-hero h1 {
+    font-size: 32px;
+  }
+}

@@ -27,3 +27,7 @@ src/app/(published)/
 agente/output/payload/*.log
 !agente/output/playwright/payload-native-pages.png
 !agente/output/playwright/payload-native-article.png
+agente/output/css-refactor/*
+!agente/output/css-refactor/verification.json
+agente/output/home-hero/*
+!agente/output/home-hero/verification.json

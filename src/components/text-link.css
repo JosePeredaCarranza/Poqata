@@ -1,0 +1,17 @@
+.text-link {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  transition:
+    color var(--motion-fast) var(--motion-ease),
+    text-decoration-color var(--motion-fast) var(--motion-ease);
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 44px;
+  color: var(--accent);
+  font-weight: 600;
+}
+.text-link:hover {
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+}

@@ -12,3 +12,5 @@ La raíz del producto es la carpeta padre de `agente/`. El trabajo auxiliar del 
 - Las pruebas funcionales de Payload pertenecen a `../editorial/tests/`. Los scripts de compilación, snapshots y servidor del producto permanecen en `../scripts/`.
 - El CMS propio anterior se eliminó por decisión del propietario. No restaurar sus comandos, esquema o compatibilidad editorial.
 - No crear recursos remotos, cambiar DNS, desplegar producción ni hacer push sin autorización.
+- Antes de editar, revisar el contenido y el diff actuales. Conservar los cambios del propietario; si un archivo cambia durante el trabajo, integrar sus cambios sin sobrescribirlos. Informar de los errores detectados y proponer una alternativa mejor, sin deshacer su trabajo.
+- Las animaciones y transiciones de la UI existente y de los cambios futuros deben ser suaves. Usar los tiempos y curvas compartidos de movimiento y respetar `prefers-reduced-motion`.

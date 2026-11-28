@@ -1,0 +1,286 @@
+.site-header {
+  position: relative;
+  z-index: 20;
+  background: var(--paper);
+}
+.header-inner {
+  height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  gap: 40px;
+}
+.header-inner:after {
+  position: absolute;
+  content: "";
+  height: 1px;
+  background: var(--line);
+  bottom: 0;
+  left: var(--gutter);
+  right: var(--gutter);
+}
+.brand {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+.brand img {
+  display: block;
+  width: 190px;
+  height: auto;
+}
+.desktop-nav {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+}
+.desktop-nav a {
+  font-size: 17px;
+  font-weight: 500;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+.desktop-nav a:hover,
+.desktop-nav a[aria-current] {
+  color: var(--accent);
+}
+.desktop-nav a {
+  transition: color var(--motion-base) var(--motion-ease);
+}
+.desktop-nav a:after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--motion-base) var(--motion-ease);
+}
+.desktop-nav a[aria-current]:after {
+  transform: scaleX(1);
+}
+.menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: 0;
+  color: var(--ink);
+}
+.mobile-nav {
+  display: block;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--white);
+  padding-block: 25px;
+  z-index: 22;
+  max-width: none;
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity var(--motion-base) var(--motion-ease),
+    transform var(--motion-base) var(--motion-ease),
+    display var(--motion-base) allow-discrete;
+}
+.mobile-nav[hidden] {
+  display: none;
+  opacity: 0;
+  transform: translateY(-8px);
+}
+@starting-style {
+  .mobile-nav {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+.mobile-nav .label {
+  margin-bottom: 16px;
+}
+.mobile-nav a {
+  transition: color var(--motion-base) var(--motion-ease);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  padding: 16px 3px;
+  font-size: 18px;
+}
+.mobile-nav a span {
+  color: var(--accent);
+}
+.mobile-nav a[aria-current] {
+  color: var(--accent);
+}
+.menu-backdrop {
+  position: fixed;
+  inset: 110px 0 0;
+  border: 0;
+  background: transparent;
+  z-index: -1;
+}
+@media (max-width: 1199px) and (min-width: 1000px) {
+  .desktop-nav {
+    gap: 22px;
+  }
+  .brand img {
+    width: 190px;
+  }
+}
+@media (max-width: 999px) {
+  .desktop-nav {
+    display: none;
+  }
+  .menu-toggle {
+    display: flex;
+  }
+  .header-inner {
+    height: 90px;
+  }
+  .brand img {
+    width: 200px;
+  }
+  .menu-backdrop {
+    top: 90px;
+  }
+}
+@media (max-width: 699px) {
+  .header-inner {
+    height: 95px;
+    gap: 20px;
+  }
+  .brand img {
+    width: 200px;
+  }
+  .menu-backdrop {
+    top: 95px;
+  }
+}
+@media (max-width: 359px) {
+  .brand img {
+    width: 180px;
+  }
+}
+
+.site-header--home {
+  --home-unit: min(0.0520833333vw, 1px);
+  position: absolute;
+  inset: 0 0 auto;
+  background: transparent;
+}
+.site-header--home .header-inner {
+  max-width: 1920px;
+  height: calc(147 * var(--home-unit));
+  padding: 0;
+  justify-content: center;
+  align-items: flex-start;
+}
+.site-header--home .header-inner:after {
+  content: none;
+}
+.site-header--home .brand {
+  position: relative;
+  z-index: 1;
+  margin-top: calc(25 * var(--home-unit));
+}
+.home-brand-lockup {
+  position: relative;
+  display: block;
+  width: calc(149 * var(--home-unit));
+  height: calc(113 * var(--home-unit));
+  border-radius: calc(15 * var(--home-unit));
+  background: var(--paper);
+  filter: drop-shadow(0 1px 2.65px rgb(0 0 0 / 10%));
+}
+.home-brand-symbol,
+.home-brand-wordmark {
+  position: absolute;
+  display: block;
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+.home-brand-symbol {
+  left: calc(54 * var(--home-unit));
+  top: calc(10 * var(--home-unit));
+  width: calc(42.0002 * var(--home-unit));
+  height: calc(58.4163 * var(--home-unit));
+  background-image: url("/images/home-hero/brand-symbol.svg");
+}
+.home-brand-wordmark {
+  left: calc(11 * var(--home-unit));
+  top: calc(68 * var(--home-unit));
+  width: calc(129 * var(--home-unit));
+  height: calc(35.287 * var(--home-unit));
+  background-image: url("/images/home-hero/brand-wordmark.svg");
+}
+@media (min-width: 1000px) {
+  .site-header--home .desktop-nav {
+    position: absolute;
+    top: calc(49 * var(--home-unit));
+    left: calc(188 * var(--home-unit));
+    right: calc(132 * var(--home-unit));
+    justify-content: space-between;
+    gap: 0;
+  }
+  .site-header--home .desktop-nav-group {
+    display: flex;
+    align-items: center;
+    gap: calc(26 * var(--home-unit));
+    width: calc(512 * var(--home-unit));
+    height: calc(50 * var(--home-unit));
+    padding-inline: calc(32 * var(--home-unit));
+    border-radius: calc(25 * var(--home-unit));
+    background: var(--paper);
+    box-shadow: 0 calc(4 * var(--home-unit)) calc(4 * var(--home-unit))
+      rgb(0 0 0 / 25%);
+  }
+  .site-header--home .desktop-nav-group:last-child {
+    padding-inline: calc(37 * var(--home-unit));
+  }
+  .site-header--home .desktop-nav a {
+    font-size: calc(16 * var(--home-unit));
+    line-height: 1.35;
+    font-weight: 400;
+    font-variation-settings: "opsz" 9;
+  }
+  .site-header--home .desktop-nav a[aria-current] {
+    color: var(--ink);
+  }
+  .site-header--home .desktop-nav a:hover {
+    color: var(--accent);
+  }
+  .site-header--home .desktop-nav a:after {
+    content: none;
+  }
+}
+@media (max-width: 999px) {
+  .site-header--home {
+    --home-unit: 0.6px;
+  }
+  .site-header--home .header-inner {
+    height: 96px;
+    align-items: flex-start;
+  }
+  .site-header--home .brand {
+    margin-top: 12px;
+  }
+  .site-header--home .menu-toggle {
+    position: absolute;
+    right: var(--gutter);
+    top: 25px;
+    color: var(--paper);
+  }
+  .site-header--home .menu-backdrop {
+    top: 96px;
+  }
+}

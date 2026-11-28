@@ -1,0 +1,137 @@
+.contact-form {
+  padding: 30px;
+  min-width: 0;
+}
+.contact-form h2 {
+  font-size: 28px;
+  font-weight: 600;
+}
+.contact-form > p:first-of-type {
+  margin-top: 18px;
+  font-size: 17px;
+}
+.form-availability {
+  margin-top: 24px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.form-field {
+  margin-top: 34px;
+}
+.form-field label {
+  display: block;
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 14px;
+}
+.form-field input,
+.form-field select,
+.form-field textarea {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--paper);
+  padding: 15px;
+  color: var(--ink);
+  font-size: 16px;
+  min-height: 59px;
+}
+.form-field textarea {
+  resize: vertical;
+  min-height: 205px;
+  line-height: 1.5;
+}
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.form-field select {
+  white-space: normal;
+  text-overflow: ellipsis;
+  padding-right: 30px;
+}
+.form-field [aria-invalid="true"] {
+  border-color: var(--accent);
+}
+.field-error {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: 10px;
+}
+.contact-form > .button {
+  width: 100%;
+  margin-top: 70px;
+}
+.contact-form > .field-hint:last-of-type {
+  margin-bottom: 65px;
+}
+.form-message {
+  margin-top: 22px;
+  padding: 18px;
+  background: #fff3ed;
+  border: 1px solid #d19d87;
+  border-radius: 5px;
+  color: #83311a;
+  font-size: 16px;
+}
+.form-message--confirmed {
+  background: #edf4ed;
+  color: #23492e;
+  border-color: #708e70;
+}
+@media (max-width: 999px) {
+  .contact-form {
+    padding: 25px 20px;
+  }
+  .contact-form .button {
+    font-size: 16px;
+  }
+}
+@media (max-width: 699px) {
+  .contact-form {
+    padding: 25px 16px;
+  }
+  .contact-form h2 {
+    font-size: 25px;
+  }
+  .contact-form > p:first-of-type {
+    font-size: 16px;
+    margin-top: 22px;
+  }
+  .form-availability {
+    font-size: 13px;
+  }
+  .form-field {
+    margin-top: 34px;
+  }
+  .form-field label {
+    font-size: 15px;
+    margin-bottom: 15px;
+  }
+  .form-field input,
+  .form-field select,
+  .form-field textarea {
+    font-size: 16px;
+    padding: 14px 12px;
+  }
+  .form-field textarea {
+    min-height: 205px;
+  }
+  .contact-form > .button {
+    margin-top: 65px;
+    justify-content: flex-start;
+    font-size: 17px;
+    gap: 20px;
+  }
+  .contact-form > .field-hint:last-of-type {
+    margin-bottom: 45px;
+  }
+}
+@media (max-width: 359px) {
+  .contact-form h2 {
+    font-size: 23px;
+  }
+}

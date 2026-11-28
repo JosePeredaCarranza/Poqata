@@ -1,165 +1,185 @@
-.service-hero {
-  padding-bottom: 92px;
+/* Página de servicio (Figma 2134:977). */
+.service-visual {
+  height: 100%;
+  padding: 20px;
+  overflow: hidden;
+  border-radius: var(--radius-block);
+  background: var(--navy-deep);
+  --media-skeleton: rgb(255 255 255 / 0.08);
 }
-.service-hero h1 {
-  max-width: 960px;
-  min-height: 134px;
+.service-visual--orange {
+  --media-skeleton: rgb(255 255 255 / 0.14);
+  background: var(--orange);
 }
-.service-hero .lead {
-  margin-top: 32px;
-  font-size: 23px;
+.service-visual--navy {
+  background: var(--navy);
 }
-.evaluation {
-  padding: 30px 28px 32px;
-  min-height: 211px;
+.service-visual .media {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
 }
-.evaluation .label {
-  font-size: 13px;
-}
-.evaluation h2 {
-  font-size: 31px;
-  font-weight: 600;
-  margin-top: 28px;
-}
-.evaluation > p:last-child {
-  font-size: 19px;
-  margin-top: 20px;
-}
-.commercial-section {
-  margin-top: 52px;
-}
-.example-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px;
-}
-.example-grid > article {
-  padding: 26px;
-  min-height: 272px;
-}
-.example-grid .label {
-  font-size: 13px;
-}
-.example-grid h3 {
-  margin-top: 27px;
-  margin-bottom: 18px;
-}
-.commercial-section .steps {
-  min-height: 205px;
-}
-.questions > div {
-  border-top: 1px solid var(--line);
+
+.service-evaluation {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 45px;
-  padding: 20px 5px;
-  min-height: 104px;
+  gap: 80px;
+  padding: 64px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-block);
+  background: var(--white);
 }
-.questions dt {
-  font-size: 21px;
+.service-evaluation-wrap {
+  padding-bottom: 144px;
+}
+.service-evaluation-title {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.service-evaluation-title p {
+  color: var(--orange);
+  font-size: 16px;
+  font-weight: 500;
+}
+.service-evaluation-title h2 {
+  line-height: 1.08;
+}
+.service-evaluation-text {
+  color: rgb(16 29 50 / 0.75);
+  font-size: 22px;
+}
+
+.service-situations {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  padding-bottom: var(--section-y);
+}
+.service-note {
+  flex: none;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  background: rgb(250 171 144 / 0.25);
+  color: var(--orange);
+  font-size: 15px;
+  font-weight: 500;
+}
+.situation-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.situation-card {
+  display: flex;
+  flex-direction: column;
+  padding: 36px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-card);
+  background: var(--white);
+}
+.situation-index {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-icon);
+  background: var(--navy-deep);
+  color: var(--white);
+  font-size: 16px;
   font-weight: 600;
 }
-.questions dd {
-  font-size: 17px;
-  line-height: 1.4;
-  color: var(--body);
+.situation-index--accent {
+  background: var(--orange);
 }
-.service-detail > .contact-band {
-  margin-top: 42px;
+.situation-card h3 {
+  margin-top: 40px;
+  font-size: 28px;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
 }
-@media (max-width: 999px) {
-  .service-hero .lead {
-    margin-top: 55px;
+.situation-card p {
+  margin-top: 12px;
+  color: rgb(16 29 50 / 0.72);
+}
+
+.service-scope {
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+}
+.service-projects {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+.service-projects .section-header {
+  align-items: center;
+}
+.service-projects + .faq {
+  padding-top: 0;
+}
+
+@media (max-width: 1199px) {
+  .service-evaluation {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 48px;
+  }
+  .service-evaluation-wrap {
+    padding-bottom: 112px;
+  }
+  .service-evaluation-text {
     font-size: 20px;
   }
-  .example-grid {
-    gap: 18px;
+  .service-situations .section-header {
+    flex-direction: row;
+    align-items: flex-end;
   }
-  .example-grid > article {
-    padding: 22px 18px;
+  .situation-cards {
+    grid-template-columns: 1fr;
+    gap: 16px;
   }
-  .example-grid h3 {
-    font-size: 24px;
-  }
-  .service-hero h1 {
-    font-size: 48px;
-  }
-  .service-hero {
-    padding-bottom: 75px;
+  .service-scope {
+    gap: 56px;
   }
 }
 @media (max-width: 699px) {
-  .service-hero {
-    padding-bottom: 95px;
+  .service-visual {
+    padding: 12px;
+    border-radius: var(--radius-card);
   }
-  .service-hero h1 {
-    min-height: 85px;
-    font-size: 38px;
-    overflow-wrap: normal;
+  .service-evaluation {
+    padding: 28px 24px;
+    border-radius: var(--radius-card);
   }
-  .service-hero .lead {
-    font-size: 17px;
-    margin-top: 35px;
-    min-height: 74px;
+  .service-evaluation-wrap {
+    padding-bottom: 88px;
   }
-  .evaluation {
-    padding: 22px 16px;
-    min-height: 200px;
-  }
-  .evaluation h2 {
-    font-size: 25px;
-    margin-top: 25px;
-  }
-  .evaluation > p:last-child {
-    font-size: 17px;
-    margin-top: 18px;
-  }
-  .commercial-section {
-    margin-top: 65px;
-  }
-  .example-grid {
-    grid-template-columns: 1fr;
-    gap: 24px;
-    margin-top: 28px;
-  }
-  .example-grid > article {
-    padding: 22px 16px;
-    min-height: 180px;
-  }
-  .example-grid .label {
-    font-size: 12px;
-  }
-  .example-grid h3 {
-    font-size: 22px;
-    margin-top: 24px;
-    margin-bottom: 14px;
-  }
-  .example-grid p:not(.label) {
-    font-size: 15px;
-  }
-  .commercial-section .steps {
-    min-height: 0;
-  }
-  .questions > div {
-    grid-template-columns: 1fr;
-    gap: 12px;
-    padding: 24px 2px;
-    border-top: 0;
-    border-bottom: 1px solid var(--line);
-    min-height: 110px;
-  }
-  .questions dt {
+  .service-evaluation-text {
     font-size: 18px;
   }
-  .questions dd {
-    font-size: 15px;
+  .service-situations {
+    gap: 28px;
   }
-  .service-detail > .contact-band {
-    margin-top: 60px;
+  .service-situations .section-header {
+    flex-direction: column;
+    align-items: flex-start;
   }
-}
-@media (max-width: 359px) {
-  .service-hero h1 {
-    font-size: 32px;
+  .situation-card {
+    padding: 28px;
+  }
+  .situation-card h3 {
+    margin-top: 28px;
+    font-size: 24px;
+  }
+  .service-scope {
+    gap: 36px;
+  }
+  .service-projects .section-header {
+    align-items: stretch;
   }
 }

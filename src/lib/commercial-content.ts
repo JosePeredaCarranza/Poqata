@@ -65,9 +65,48 @@ export const home = {
   projects: { title: "Proyectos recientes", action: "Ver todos los proyectos" },
 } as const;
 
+// Servicios · Figma 2130:992.
+export const servicesPage = {
+  title: "Tres tipos de soluciones digitales.",
+  intro: "Cada solución la definimos contigo, según lo que tu negocio necesita.",
+  when: "Cuándo considerarlo",
+  possibilities: "Posibilidades",
+  action: "Explorar este servicio",
+  closing: {
+    before: "¿No sabes cuál te",
+    highlight: "corresponde?",
+    text: "Puedes describir el problema sin elegir una tecnología.",
+  },
+} as const;
+
+// Páginas de servicio · Figma 2134:977, 2134:1194, 2134:1400.
+export const serviceDetail = {
+  heroAction: "Cuéntanos tu necesidad",
+  evaluationLabel: "Qué evaluamos",
+  situationsTitle: "Situaciones que podemos evaluar",
+  situationsNote: "Ejemplos orientativos",
+  projectsTitle: "Proyectos de este servicio",
+  projectsAction: "Ver todos los proyectos",
+  faqTitle: "Dudas antes de comenzar",
+  faqIntro: "Si tu pregunta no está aquí, escríbenos y la conversamos.",
+  closingText: "La conversación permite evaluar alcance y posibilidades.",
+} as const;
+
 export const services = [
   {
     key: "desarrollo-web",
+    tone: "deep",
+    heroImage: ["servicio-web-encabezado", "Ilustración de una persona construyendo un sitio web con imágenes y secciones"],
+    scope: {
+      title: "Tu web se diseña para lo que debe lograr",
+      text: "Antes de proponer, conversamos sobre quién visita tu web, qué contenido necesitas mostrar y qué esperas que haga cada visitante.",
+      action: "Cuéntanos sobre tu web",
+      steps: [
+        ["Entender a tus visitantes", "Quiénes llegan, qué buscan y qué quieres que hagan."],
+        ["Ordenar el contenido", "Secciones, textos, imágenes y quién los actualizará."],
+        ["Proponer tu sitio", "Funciones, alcance y una propuesta a tu medida."],
+      ],
+    },
     card: "Sitios corporativos y plataformas digitales.",
     name: "Desarrollo web",
     slug: "desarrollo-web",
@@ -107,6 +146,18 @@ export const services = [
   },
   {
     key: "sistemas-empresariales",
+    tone: "orange",
+    heroImage: ["servicio-sistemas-encabezado", "Ilustración de un sistema con tablas, inventario y lista de tareas"],
+    scope: {
+      title: "Primero entendemos cómo trabaja tu equipo",
+      text: "Revisamos contigo cómo circula hoy la información para proponer solo lo que de verdad simplifica tu operación.",
+      action: "Cuéntanos cómo trabajan",
+      steps: [
+        ["Conocer tu operación", "Quién registra qué, dónde y con qué herramientas."],
+        ["Priorizar", "Qué conviene ordenar primero y qué puede esperar."],
+        ["Proponer por etapas", "Un alcance claro, empezando por lo esencial."],
+      ],
+    },
     card: "Herramientas adaptadas a procesos y datos.",
     name: "Sistemas empresariales personalizados",
     slug: "sistemas-empresariales-personalizados",
@@ -147,6 +198,18 @@ export const services = [
   },
   {
     key: "aplicaciones-moviles",
+    tone: "navy",
+    heroImage: ["servicio-apps-encabezado", "Ilustración de una mano con un celular que muestra una aplicación de pedidos y entregas"],
+    scope: {
+      title: "Vemos contigo si una app es lo que necesitas",
+      text: "Te ayudamos a decidir entre una app y una web adaptable según quién la usará, dónde y con qué frecuencia.",
+      action: "Cuéntanos tu idea",
+      steps: [
+        ["Conocer a quien la usará", "Su rutina, su dispositivo y dónde trabaja."],
+        ["Definir funciones", "Acceso, sincronización y qué debe funcionar sin conexión."],
+        ["Elegir el camino", "App, web adaptable o ambas, con su propuesta."],
+      ],
+    },
     card: "Cuando la movilidad aporta valor.",
     name: "Aplicaciones móviles",
     slug: "aplicaciones-moviles",

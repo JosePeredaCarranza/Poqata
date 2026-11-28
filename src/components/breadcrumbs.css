@@ -1,30 +1,31 @@
+/* Migas · 15 px marino al 55 %, separadas por " / ". */
 .breadcrumbs {
-  padding-top: 33px;
-  font-size: 14px;
-  color: var(--muted);
+  color: rgb(16 29 50 / 0.55);
+  font-size: 15px;
+  font-weight: 500;
 }
 .breadcrumbs ol {
-  list-style: none;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  margin: 0;
   padding: 0;
+  list-style: none;
 }
-.breadcrumbs li + li:before {
+.breadcrumbs li + li::before {
   content: "/";
   margin-right: 8px;
 }
 .breadcrumbs a {
-  text-decoration: underline;
+  text-decoration-line: underline;
   text-decoration-color: transparent;
-  transition: text-decoration-color var(--motion-fast) var(--motion-ease);
+  transition:
+    color var(--dur-hover) ease,
+    text-decoration-color var(--dur-hover) ease;
 }
-.breadcrumbs a:hover {
-  text-decoration: underline;
-  text-decoration-color: currentColor;
-}
-@media (max-width: 699px) {
-  .breadcrumbs {
-    display: none;
+@media (hover: hover) and (pointer: fine) {
+  .breadcrumbs a:hover {
+    color: var(--navy);
+    text-decoration-color: currentColor;
   }
 }

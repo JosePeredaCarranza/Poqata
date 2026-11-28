@@ -11,7 +11,6 @@ export default function PrivacyPage() {
     <main id="contenido" className="container privacy-page">
       <PageHero
         name="Privacidad"
-        label="PRIVACIDAD"
         title="Tu consulta y tus datos."
         intro="El formulario de contacto todavía no envía información a Poqata."
       />

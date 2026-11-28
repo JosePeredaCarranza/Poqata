@@ -12,7 +12,6 @@ export default function AboutPage() {
     <main id="contenido" className="container about-page">
       <PageHero
         name="Nosotros"
-        label="NOSOTROS"
         title={about.title}
         intro={publishedPage("nosotros", about.intro)}
       />

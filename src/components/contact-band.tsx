@@ -8,10 +8,12 @@ export function ContactBand({
   before = "¿Tienes una necesidad que quieres",
   highlight = "resolver?",
   text,
+  whatsapp = true,
 }: {
   before?: string;
   highlight?: string;
   text?: string;
+  whatsapp?: boolean;
 }) {
   return (
     <section className="contact-band container" aria-labelledby="cierre-titulo">
@@ -22,7 +24,7 @@ export function ContactBand({
         {text && <p className="lead">{text}</p>}
         <div className="contact-band-actions">
           <Action />
-          <WhatsAppAction url={whatsappUrl} variant="on-dark" />
+          {whatsapp && <WhatsAppAction url={whatsappUrl} variant="on-dark" />}
         </div>
       </div>
     </section>

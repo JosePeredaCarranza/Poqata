@@ -18,7 +18,6 @@ export function CollectionPage({
   return (
     <main id="contenido" className={`container collection collection--${kind}`}>
       <PageHero
-        label={content.label}
         name={content.name}
         title={content.title}
         intro={content.intro}

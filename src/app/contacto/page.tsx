@@ -16,7 +16,6 @@ export default function ContactPage() {
     <main id="contenido" className="container contact-page">
       <PageHero
         name="Contacto"
-        label="CONTACTO"
         title={contact.title}
         intro={publishedPage("contacto", contact.intro)}
       />

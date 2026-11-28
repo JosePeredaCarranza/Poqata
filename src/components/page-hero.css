@@ -1,49 +1,89 @@
 .page-hero {
-  padding-top: 55px;
-  padding-bottom: 140px;
+  padding-top: 96px;
+  padding-bottom: 104px;
 }
-.page-hero .label {
-  margin-bottom: 36px;
+.page-hero-row {
+  margin-top: 32px;
+}
+.page-hero-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
 }
 .page-hero h1 {
-  max-width: 1190px;
+  max-width: 880px;
+  line-height: 1;
 }
-.page-hero .lead {
-  margin-top: 65px;
-  max-width: 1200px;
+.page-hero-intro {
+  max-width: 640px;
+  color: rgb(16 29 50 / 0.72);
+  font-size: 24px;
+  line-height: 1.45;
 }
-@media (max-width: 999px) {
-  .page-hero h1 {
-    font-size: 48px;
-  }
+.page-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 16px;
+}
+/* Con visual: texto (680) e ilustración (680 × 480) en dos columnas. */
+.page-hero--visual {
+  padding-top: 88px;
+  padding-bottom: 120px;
+}
+.page-hero--visual .page-hero-row {
+  display: grid;
+  grid-template-columns: 1fr 680px;
+  align-items: center;
+  gap: 80px;
+  margin-top: 40px;
+}
+.page-hero--visual .page-hero-intro {
+  font-size: 22px;
+}
+.page-hero-visual {
+  height: 480px;
+}
+@media (max-width: 1199px) {
   .page-hero {
-    padding-bottom: 95px;
+    padding-top: 64px;
+    padding-bottom: 80px;
   }
-  .page-hero .lead {
-    margin-top: 55px;
+  .page-hero-intro {
     font-size: 20px;
+  }
+  .page-hero--visual .page-hero-row {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .page-hero-visual {
+    height: auto;
+    aspect-ratio: 680 / 480;
   }
 }
 @media (max-width: 699px) {
   .page-hero {
-    padding-top: 50px;
-    padding-bottom: 95px;
+    padding-top: 40px;
+    padding-bottom: 64px;
   }
-  .page-hero .label {
-    margin-bottom: 25px;
+  .page-hero-row {
+    margin-top: 24px;
   }
-  .page-hero h1 {
-    font-size: 38px;
-    line-height: 1.12;
+  .page-hero-text {
+    gap: 20px;
   }
-  .page-hero .lead {
-    font-size: 17px;
-    line-height: 1.43;
-    margin-top: 60px;
+  .page-hero-intro,
+  .page-hero--visual .page-hero-intro {
+    font-size: 18px;
   }
-}
-@media (max-width: 359px) {
-  .page-hero h1 {
-    font-size: 32px;
+  .page-hero-actions {
+    flex-direction: column;
+    align-self: stretch;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .page-hero-actions .button {
+    width: 100%;
   }
 }

@@ -41,8 +41,20 @@ async function media(file: string, title: string, alt: string) {
     limit: 1,
     overrideAccess: true,
   });
-  if (found.docs[0]) return found.docs[0].id;
   const data = readFileSync(resolve(folder, file));
+  const current = found.docs[0];
+  if (current) {
+    // Reemplaza el archivo en el mismo registro (queda en el historial) solo si cambió.
+    if (current.filesize !== data.length || current.alt !== alt)
+      await payload.update({
+        collection: "media",
+        id: current.id,
+        overrideAccess: true,
+        data: { alt, rights, approved: true },
+        file: { data, mimetype: "image/webp", name: basename(file), size: data.length },
+      });
+    return current.id;
+  }
   const doc = await payload.create({
     collection: "media",
     overrideAccess: true,
@@ -104,7 +116,7 @@ await project({
   mobileImage: await media(
     "mannucci-movil.webp",
     "Mannucci · móvil",
-    "Vista móvil del sitio de Mannucci con la sección de mantenimiento de vehículos",
+    "Vista móvil del sitio de Mannucci con la Volkswagen Amarok 2.0 MEC en la portada",
   ),
   facts: [
     { label: "Cliente", value: "Mannucci" },
@@ -129,6 +141,7 @@ await project({
   evidence: waiting,
 });
 
+// Figma 08b · Detalle de proyecto · Paula Pereda (2186:1783).
 await project({
   slug: "paula-pereda",
   title: "Paula Pereda",
@@ -137,20 +150,37 @@ await project({
   nature: "Cliente",
   relatedServiceSlug: "desarrollo-web",
   industry: "Marca personal",
+  siteUrl: "https://joseperedacarranza.github.io/Paula-Pereda/",
   image: await media(
     "paula-pereda-escritorio.webp",
     "Paula Pereda · escritorio",
     "Página de inicio del portafolio de Paula Pereda, creadora de contenido freelance",
   ),
+  mobileImage: await media(
+    "paula-pereda-movil.webp",
+    "Paula Pereda · móvil",
+    "Vista móvil del portafolio de Paula Pereda con el botón para cotizar contenido",
+  ),
   facts: [
     { label: "Cliente", value: "Paula Pereda" },
-    { label: "Rubro", value: "Creadora de contenido freelance" },
+    { label: "Rubro", value: "Marketing de contenidos" },
+    { label: "Tipo", value: "Marca personal" },
+    { label: "Trabajos con", value: "Audi · Volkswagen · Mecauto" },
   ],
   context:
-    "Portafolio para una creadora de contenido freelance: servicios, proyectos por industria, recursos descargables y formulario de cotización.",
+    "Creadora de contenido freelance que necesitaba mostrar sus servicios y sus trabajos con marcas, y recibir pedidos de cotización en un solo lugar.",
+  developedTitle: "Un portafolio que convierte visitas en pedidos de cotización.",
   developed: paragraph(
-    "Servicios, proyectos por industria, recursos descargables y formulario de cotización.",
+    "Servicios con llamados a cotizar, proyectos filtrados por rubro, recursos descargables como filtros y plantillas, una sección sobre ella, preguntas frecuentes y un formulario de cotización con presupuesto y autorización para comunicaciones.",
   ),
+  features: [
+    "Servicios con cotización",
+    "Proyectos por rubro",
+    "Recursos descargables",
+    "Preguntas frecuentes",
+    "Formulario de cotización",
+    "Libro de Reclamaciones",
+  ].map((text) => ({ text })),
   evidence: waiting,
 });
 

@@ -130,6 +130,9 @@
   font-size: 16px;
   font-weight: 600;
   text-align: right;
+  /* Direcciones largas (p. ej. usuario.github.io/proyecto) parten sin desbordar. */
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .case-facts a {
   color: var(--orange-text);

@@ -10,7 +10,7 @@ import {
 import { r2Storage } from "@payloadcms/storage-r2";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { es } from "@payloadcms/translations/languages/es";
-import { Articles, Media, Pages, Projects, Users } from "./collections";
+import { Articles, LegalInfo, Media, Pages, Projects, Users } from "./collections";
 import destinations from "../../content/editorial-destinations.json";
 
 const directory = path.dirname(fileURLToPath(import.meta.url));
@@ -57,6 +57,7 @@ export default buildConfig({
     importMap: { baseDir: directory },
   },
   collections: [Users, Pages, Articles, Projects, Media],
+  globals: [LegalInfo],
   editor: lexicalEditor({
     features: ({ defaultFeatures }) => [
       ...defaultFeatures.filter(

@@ -21,19 +21,22 @@ Versiones fijadas: Payload y adaptadores **3.93.0**, Next editorial **16.4.5**, 
 
 La migración inicial versionada se aplica a una base nueva. No ejecutar migraciones destructivas sobre una base que ya recibió cambios automáticos de esquema en desarrollo; Payload advierte y requiere revisión. No se importa ni modifica la base del CMS anterior.
 
+Rediseño 2026: `20261129_000526_rediseno_projects_legal` solo agrega columnas y tablas (campos nuevos de Proyectos y el global `legal-info`); no borra ni recrea datos. Antes de aplicarla, detén `cms:dev` y respalda `.data/cloudflare/v3/d1` y `r2`. Si la base tiene la marca de esquema de desarrollo (`dev`), `db:migrate:local` pregunta si continuar; para esta migración aditiva la respuesta es sí. Se comprobó primero sobre una copia y luego sobre la base local (respaldo en `.data/cloudflare/recovery/pre-rediseno-*`).
+
 ## Contenido y permisos
 
 | Colección | Alcance |
 | --- | --- |
 | Textos de las siete páginas | Inicio, Servicios, tres servicios, Nosotros y Contacto. Un campo estable por destino; clave, ruta, nombre oficial y estructura protegidos. Texto plano de 1–280 caracteres. |
 | Artículos | Título, slug, resumen, tema, autoría pública, fecha, Lexical, fuentes y servicio relacionado. |
-| Proyectos | Título, slug, resumen, naturaleza real, imagen autorizada, contexto, desarrollo y evidencia. |
+| Proyectos | Título, slug, resumen, naturaleza real, imagen autorizada, contexto, desarrollo y evidencia. Opcionales del rediseño: servicio relacionado e industria (etiquetas, filtro y "Proyectos de este servicio"), enlace al sitio, ficha (dato/valor), captura móvil, título de "Qué se desarrolló" y funciones destacadas. |
+| Datos legales del titular | Global `legal-info`: razón social, RUC, domicilio fiscal, correo de privacidad e inscripción ANPD. Alimenta el pie, el Libro de Reclamaciones y la Política de privacidad; lo vacío se muestra como pendiente. |
 | Imágenes | PNG/JPEG/WebP hasta 8 MB; nombre, texto alternativo, procedencia y aprobación explícita. Archivos en R2 local. |
 | Usuarios | Autenticación nativa de Payload; administrador, publicador y editor de borradores. |
 
 Administradores gestionan usuarios y permisos. Publicadores y administradores aprueban contenido. Editores guardan borradores y no pueden elevar su rol ni publicar. Las siete páginas no se crean/eliminan desde el panel. Payload aporta autosave, historial y versiones; Lexical ofrece formatos de texto, listas, citas, enlaces y encabezados h2/h3 compatibles con el renderizador estático. Los medios no aprobados tienen acceso privado, incluido el binario.
 
-Se inicializan únicamente los siete textos aprobados del diseño. Proyectos y artículos quedan vacíos hasta contar con contenido real. Las cuentas y publicaciones de las pruebas viven en bases desechables.
+Se inicializan únicamente los siete textos aprobados del diseño. `npm --prefix editorial run content:rediseno -- <carpeta con capturas .webp>` carga y publica, de forma repetible, Mannucci y Paula Pereda (capturas autorizadas por los clientes) y los textos de Inicio y Servicios aprobados en Figma. Los artículos siguen vacíos hasta contar con contenido real. Las cuentas y publicaciones de las pruebas viven en bases desechables.
 
 ## Recorrido hasta la web estática
 

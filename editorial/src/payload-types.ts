@@ -93,8 +93,12 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    'legal-info': LegalInfo;
+  };
+  globalsSelect: {
+    'legal-info': LegalInfoSelect<false> | LegalInfoSelect<true>;
+  };
   locale: null;
   widgets: {
     collections: CollectionsWidget;
@@ -238,6 +242,34 @@ export interface Project {
     [k: string]: unknown;
   };
   evidence: string;
+  /**
+   * Etiqueta, filtro de /proyectos y sección en la página del servicio.
+   */
+  relatedServiceSlug?:
+    ('' | 'desarrollo-web' | 'sistemas-empresariales-personalizados' | 'aplicaciones-moviles') | null;
+  /**
+   * Etiqueta corta, por ejemplo: Automotriz.
+   */
+  industry?: string | null;
+  siteUrl?: string | null;
+  /**
+   * Datos breves: Cliente, Rubro, Ciudad, Marcas…
+   */
+  facts?:
+    | {
+        label: string;
+        value: string;
+        id?: string | null;
+      }[]
+    | null;
+  mobileImage?: (number | null) | Media;
+  developedTitle?: string | null;
+  features?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -429,6 +461,24 @@ export interface ProjectsSelect<T extends boolean = true> {
   context?: T;
   developed?: T;
   evidence?: T;
+  relatedServiceSlug?: T;
+  industry?: T;
+  siteUrl?: T;
+  facts?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        id?: T;
+      };
+  mobileImage?: T;
+  developedTitle?: T;
+  features?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -494,6 +544,34 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "legal-info".
+ */
+export interface LegalInfo {
+  id: number;
+  businessName?: string | null;
+  ruc?: string | null;
+  fiscalAddress?: string | null;
+  privacyEmail?: string | null;
+  dataBankRegistration?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "legal-info_select".
+ */
+export interface LegalInfoSelect<T extends boolean = true> {
+  businessName?: T;
+  ruc?: T;
+  fiscalAddress?: T;
+  privacyEmail?: T;
+  dataBankRegistration?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

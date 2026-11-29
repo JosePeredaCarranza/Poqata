@@ -2,6 +2,7 @@ import {
   APIError,
   type Access,
   type CollectionConfig,
+  type GlobalConfig,
   type FieldAccess,
   type CollectionBeforeOperationHook,
 } from "payload";
@@ -171,6 +172,10 @@ export const Pages: CollectionConfig = {
   ],
 };
 
+const serviceOptions = destinations
+  .filter((item) => item.route.startsWith("/servicios/"))
+  .map((item) => ({ label: item.name, value: item.route.split("/")[2] }));
+
 const slugField = {
   name: "slug",
   type: "text",
@@ -258,9 +263,7 @@ export const Articles: CollectionConfig = {
       name: "relatedServiceSlug",
       label: "Servicio relacionado",
       type: "select",
-      options: destinations
-        .filter((item) => item.route.startsWith("/servicios/"))
-        .map((item) => ({ label: item.name, value: item.route.split("/")[2] })),
+      options: serviceOptions,
     },
     ...publishingFields,
   ],
@@ -311,7 +314,124 @@ export const Projects: CollectionConfig = {
       type: "textarea",
       required: true,
     },
+    // Rediseño 2026: etiquetas, filtros y "Proyectos de este servicio".
+    // Todos opcionales para no invalidar proyectos existentes.
+    {
+      name: "relatedServiceSlug",
+      label: "Servicio relacionado",
+      type: "select",
+      options: serviceOptions,
+      admin: {
+        description:
+          "Etiqueta, filtro de /proyectos y sección en la página del servicio.",
+      },
+    },
+    {
+      name: "industry",
+      label: "Industria",
+      type: "text",
+      maxLength: 60,
+      admin: { description: "Etiqueta corta, por ejemplo: Automotriz." },
+    },
+    {
+      name: "siteUrl",
+      label: "Sitio publicado (enlace)",
+      type: "text",
+      validate: (value: unknown) =>
+        !value ||
+        (typeof value === "string" && /^https:\/\/[^\s]+$/.test(value)) ||
+        "Usa un enlace HTTPS completo.",
+    },
+    {
+      name: "facts",
+      label: "Ficha del proyecto",
+      type: "array",
+      maxRows: 8,
+      admin: { description: "Datos breves: Cliente, Rubro, Ciudad, Marcas…" },
+      fields: [
+        {
+          name: "label",
+          label: "Dato",
+          type: "text",
+          required: true,
+          maxLength: 40,
+        },
+        {
+          name: "value",
+          label: "Valor",
+          type: "text",
+          required: true,
+          maxLength: 80,
+        },
+      ],
+    },
+    {
+      name: "mobileImage",
+      label: "Captura móvil autorizada",
+      type: "upload",
+      relationTo: "media",
+    },
+    {
+      name: "developedTitle",
+      label: "Título de “Qué se desarrolló”",
+      type: "text",
+      maxLength: 120,
+    },
+    {
+      name: "features",
+      label: "Funciones destacadas",
+      type: "array",
+      maxRows: 9,
+      fields: [
+        {
+          name: "text",
+          label: "Función",
+          type: "text",
+          required: true,
+          maxLength: 60,
+        },
+      ],
+    },
     ...publishingFields,
+  ],
+};
+
+// Datos del titular para el pie, el Libro de Reclamaciones y la Política de
+// privacidad. Lectura pública; solo publicadores y administradores editan.
+export const LegalInfo: GlobalConfig = {
+  slug: "legal-info",
+  label: "Datos legales del titular",
+  admin: { group: "Sitio comercial" },
+  access: { read: () => true, update: publisher },
+  fields: [
+    {
+      name: "businessName",
+      label: "Razón social",
+      type: "text",
+      maxLength: 160,
+    },
+    {
+      name: "ruc",
+      label: "RUC",
+      type: "text",
+      validate: (value: unknown) =>
+        !value ||
+        (typeof value === "string" && /^\d{11}$/.test(value)) ||
+        "El RUC tiene 11 dígitos.",
+    },
+    {
+      name: "fiscalAddress",
+      label: "Domicilio fiscal",
+      type: "text",
+      maxLength: 240,
+    },
+    { name: "privacyEmail", label: "Correo de privacidad", type: "email" },
+    {
+      name: "dataBankRegistration",
+      label: "Banco de datos inscrito ante la ANPD",
+      type: "text",
+      maxLength: 160,
+    },
   ],
 };
 export const Media: CollectionConfig = {

@@ -18,7 +18,8 @@
     "worker:build": "opennextjs-cloudflare build",
     "worker:preview": "node scripts/worker-preview.mjs",
     "test": "node tests/editorial.test.mjs",
-    "test:worker": "node scripts/test-worker.mjs"
+    "test:worker": "node scripts/test-worker.mjs",
+    "content:rediseno": "node scripts/run-local.mjs scripts/load-rediseno-content.ts"
   },
   "dependencies": {
     "@opennextjs/cloudflare": "1.20.17",

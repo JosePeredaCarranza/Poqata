@@ -166,6 +166,55 @@ export async function captureSnapshot(
     media.push(result);
     return result;
   }
+  // Campos del rediseño 2026: solo se exportan cuando tienen contenido.
+  const clean = (value, max) =>
+    typeof value === "string" && value.trim()
+      ? value.trim().slice(0, max)
+      : undefined;
+  async function projectExtras(doc) {
+    const extras = {};
+    const service = clean(doc.relatedServiceSlug, 80);
+    if (service) {
+      if (!destinations.some((item) => item.route === `/servicios/${service}/`))
+        throw new Error("Servicio relacionado no válido.");
+      extras.relatedServiceSlug = service;
+    }
+    const industry = clean(doc.industry, 60);
+    if (industry) extras.industry = industry;
+    const siteUrl = clean(doc.siteUrl, 300);
+    if (siteUrl) {
+      if (!/^https:\/\/[^\s]+$/.test(siteUrl))
+        throw new Error("El enlace del proyecto debe ser HTTPS.");
+      extras.siteUrl = siteUrl;
+    }
+    const facts = (doc.facts || [])
+      .map((fact) => ({
+        label: clean(fact.label, 40),
+        value: clean(fact.value, 80),
+      }))
+      .filter((fact) => fact.label && fact.value);
+    if (facts.length) extras.facts = facts;
+    if (doc.mobileImage) {
+      const asset = await image(
+        typeof doc.mobileImage === "object"
+          ? doc.mobileImage.id
+          : doc.mobileImage,
+      );
+      extras.mobileImage = {
+        src: asset.src,
+        alt: asset.alt,
+        width: asset.width,
+        height: asset.height,
+      };
+    }
+    const developedTitle = clean(doc.developedTitle, 120);
+    if (developedTitle) extras.developedTitle = developedTitle;
+    const features = (doc.features || [])
+      .map((feature) => clean(feature.text, 60))
+      .filter(Boolean);
+    if (features.length) extras.features = features;
+    return extras;
+  }
   const projects = [];
   for (const doc of await published("projects")) {
     if (!doc.approvedForPublication)
@@ -188,6 +237,7 @@ export async function captureSnapshot(
       developed: "",
       developedBody: normalizeRichText(doc.developed),
       evidence: doc.evidence,
+      ...(await projectExtras(doc)),
       updatedAt: doc.updatedAt,
     });
   }
@@ -218,6 +268,21 @@ export async function captureSnapshot(
   articles.sort((a, b) => a.slug.localeCompare(b.slug));
   projects.sort((a, b) => a.slug.localeCompare(b.slug));
   media.sort((a, b) => a.filename.localeCompare(b.filename));
+  // Datos del titular (global legal-info, lectura pública).
+  const legalRecord = await (
+    await request("/api/globals/legal-info?depth=0")
+  ).json();
+  const legal = Object.fromEntries(
+    [
+      ["businessName", 160],
+      ["ruc", 11],
+      ["fiscalAddress", 240],
+      ["privacyEmail", 254],
+      ["dataBankRegistration", 160],
+    ]
+      .map(([key, max]) => [key, clean(legalRecord?.[key], max)])
+      .filter(([, value]) => value),
+  );
   const content = {
     schemaVersion: 2,
     source: "payload",
@@ -225,6 +290,7 @@ export async function captureSnapshot(
     articles,
     projects,
     media,
+    ...(Object.keys(legal).length ? { legal } : {}),
   };
   const contentHash = digest(JSON.stringify(content));
   const snapshot = {

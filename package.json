@@ -16,7 +16,9 @@
     "site:build:local": "node scripts/build-public-local.mjs",
     "site:serve:local": "node scripts/static-server.mjs",
     "site:test": "node agente/scripts/verify-public.mjs",
-    "images:build": "node scripts/optimize-images.mjs"
+    "images:build": "node scripts/optimize-images.mjs",
+    "publication:export": "node scripts/export-publication.mjs",
+    "publication:restore": "node scripts/restore-publication.mjs"
   },
   "dependencies": {
     "next": "^16.4.6",

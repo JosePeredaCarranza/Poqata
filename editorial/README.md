@@ -57,6 +57,16 @@ npm run site:serve:local
 
 Abre [http://127.0.0.1:3180](http://127.0.0.1:3180). Detén Payload y recarga páginas, detalles e imágenes: la web sigue funcionando. Publicar dentro de Payload no sustituye la web automáticamente.
 
+5. Para publicarla en el dominio, versiona esa publicación y súbela a `main`:
+
+```powershell
+npm run publication:export
+git add content/publication
+git commit -m "content: publicar revisión payload-HASH"
+```
+
+GitHub Actions restaura `content/publication/`, compila con `site:build:local`, ejecuta `site:test` y despliega en GitHub Pages. Solo viaja el contenido público aprobado del snapshot (sin usuarios, borradores ni secretos).
+
 La exportación no envía credenciales y solo puede leer la vista pública aprobada. Selecciona campos explícitos, convierte Lexical a una representación delimitada y copia imágenes verificadas por hash. No exporta usuarios, sesiones, secretos, borradores ni metadatos privados. Rechaza HTML libre, bloques no soportados y enlaces ejecutables.
 
 Snapshots inmutables: `editorial/.data/publication/snapshots/`. El build valida integridad, compila en una carpeta temporal y comprueba HTML, rutas y medios antes de reemplazar `out/`. Una falla real conserva los bytes anteriores. El manifiesto activo y la salida previa se conservan en `.data/publication/`. Una salida editorial activa protege `out/` frente a un build directo accidental. Para pruebas: `--output editorial/.data/mi-salida`.

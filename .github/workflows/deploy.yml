@@ -1,10 +1,11 @@
 name: Deploy to GitHub Pages
 
+# Publica el sitio estático con la publicación aprobada versionada en
+# content/publication/ (exportada desde Payload con npm run publication:export).
+# La web no consulta Payload: compila y verifica el snapshot inmutable.
 on:
   push:
     branches: [main]
-  repository_dispatch:
-    types: [sanity-content-update]
   workflow_dispatch:
 
 permissions:
@@ -27,10 +28,16 @@ jobs:
         uses: actions/configure-pages@v5
       - run: npm ci
       - run: npm run typecheck
-      - run: npm run build
+      - name: Restaurar la publicación aprobada
+        id: publication
+        run: echo "revision=$(node scripts/restore-publication.mjs)" >> "$GITHUB_OUTPUT"
+      - name: Compilar y verificar el sitio
+        run: npm run site:build:local -- --snapshot "${{ steps.publication.outputs.revision }}"
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          GA_MEASUREMENT_ID: ${{ vars.GA_MEASUREMENT_ID }}
+      - run: npm run site:test
       - uses: actions/upload-pages-artifact@v4
         with:
           path: out

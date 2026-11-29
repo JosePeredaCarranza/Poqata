@@ -119,3 +119,57 @@ Plazos de conservación:
 - Google Analytics: configurar la retención de datos en 14 meses (Admin › Recopilación y modificación de datos › Retención de datos); por defecto viene en 2 meses.
 
 Los textos legales deben revisarse con un abogado antes de publicar.
+
+## Detalle de proyecto · Paula Pereda
+
+Sección 08b (2186:1782): escritorio 2186:1783, tablet 2186:2025, móvil 2186:2267. Mismo esquema que Mannucci; "Otro proyecto" apunta a Mannucci. Las capturas de ambos proyectos se rehicieron en alta resolución (ver `design/rediseno-2026/recursos/README.md`).
+
+## Escala real en la web (desde el 28-11-2026)
+
+El Figma actual está dibujado a 1920 px, pero en la web el escritorio escala de forma proporcional al ancho de la ventana: a 1920 px se ve al 74 % del Figma y desde 1557 px hacia abajo queda en 60 %. Tablet y móvil no cambian. El contenedor de 1440 px y los márgenes de 40 px no escalan. El cuerpo de texto nunca baja de ~15,7 px.
+
+| Elemento | Figma | Web a 1920 | Web a 1440 |
+| --- | --- | --- | --- |
+| Título display | 96 | 71 | 58 |
+| Título de página | 80 | 59 | 48 |
+| Título de sección | 64 | 47 | 38 |
+| Subtítulo | 48 | 36 | 29 |
+| Título de tarjeta | 32 | 24 | 21 |
+| Cuerpo | 18 | 15,7 | 15,7 |
+| Espacio entre secciones | 160 | 118 | 96 |
+
+El hero de Inicio tiene 72 de aire superior (en medidas de diseño) en lugar de 104, para entrar completo en 1920×945.
+
+Reglas para los próximos diseños:
+1. Escritorio en frame de 1440 px; revisar también 1366×657 y 1920×945.
+2. Escala fluida definida: mínimo y máximo de cada estilo de texto y espaciado.
+3. Marcar la primera pantalla en el frame: el hero entra completo.
+4. Imágenes con relación de aspecto fija (3:2, 16:10), no alto fijo.
+5. Usar los valores reales de la tabla como base, o actualizar el Figma con ellos para que diseño y web coincidan.
+
+## Escritorio 1440 (frame principal desde el 28-11-2026)
+
+Cada página tiene ahora su escritorio en 1440 px con los valores reales de la web (escala 0,6 sobre el diseño anterior, contenedor de 1360 con márgenes de 40, mínimos de texto: cuerpo 16, títulos según la tabla de arriba, imágenes con su relación de aspecto). Incluye dos líneas de "primera pantalla": 1366×657 y el equivalente de 1920×945 (766 px en el frame). Los frames de 1920 se conservan al final de cada sección como "Referencia 1920 (escala anterior)" y en la tabla de IDs de más arriba corresponden a esa referencia.
+
+| Página | Escritorio 1440 |
+| --- | --- |
+| 01 Inicio | 2190:1976 |
+| 02 Servicios | 2190:2291 |
+| 03 Desarrollo web | 2190:2456 |
+| 04 Sistemas empresariales | 2190:2711 |
+| 05 Aplicaciones móviles | 2190:2911 |
+| 06 Nosotros | 2190:3111 |
+| 07 Proyectos | 2190:3246 |
+| 08 Detalle · Mannucci | 2190:3399 |
+| 08b Detalle · Paula Pereda | 2190:3647 |
+| 09 Artículos | 2190:3895 |
+| 10 Detalle de artículo | 2190:4061 |
+| 11 Contacto | 2190:4231 |
+| 12 404 | 2190:4378 |
+| 13 Contenido retirado | 2190:4469 |
+| 14 Error temporal | 2190:4560 |
+| 16 Libro de Reclamaciones | 2190:4651 |
+| 17 Política de privacidad | 2190:4885 |
+| 18 Política de cookies | 2190:5127 |
+
+Pendiente de pasar a la escala nueva: 11.4 Estados del formulario, 16.4 Hoja registrada y 19 Aviso de cookies (siguen a escala 1920). Inicio 1920 también ajustado a 72 de aire superior en el hero.

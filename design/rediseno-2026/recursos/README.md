@@ -23,13 +23,17 @@ Ilustraciones 3D generadas con ChatGPT en la paleta de marca (marino, naranja, d
 | estado-error-temporal.png | Error temporal |
 
 ## proyectos/
-Capturas reales de los sitios publicados, tomadas el 28-11-2026. Ambos clientes autorizaron su uso en la web.
+Capturas reales de los sitios publicados, tomadas el 28-11-2026 con navegador sin interfaz a densidad 2x (escritorio 1440×900 → 2880×1800) y 3x (móvil 390×844 → 1170×2532). Requieren autorización del cliente antes de publicarse (campo "Imagen autorizada" en Payload).
 
 | Archivo | Proyecto |
 | --- | --- |
-| mannucci-escritorio.png | Mannucci (mannucci.com.pe) · vista escritorio |
-| mannucci-movil.jpg | Mannucci · vista móvil (detalle del caso) |
-| paula-pereda-escritorio.png | Paula Pereda · vista escritorio |
+| mannucci-escritorio.jpg | Mannucci (mannucci.com.pe) · escritorio, 2880×1800 |
+| mannucci-movil.jpg | Mannucci · móvil, 1170×2532 |
+| paula-pereda-escritorio.jpg | Paula Pereda · escritorio, 2880×1800 |
+| paula-pereda-movil.jpg | Paula Pereda · móvil, 1170×2532 |
+
+En Figma se recortan desde arriba (modo recorte) para que la navegación del sitio siempre se vea.
 
 ## descartadas/
+- mannucci-escritorio-800x500.png, paula-pereda-escritorio-800x500.png — capturas anteriores de baja resolución (se veían pixeladas). Reemplazadas por las .jpg de proyectos/.
 - foto-equipo-generada.png — foto de personas generada con IA. No usar: mostraría como equipo a personas que no son de Poqata.

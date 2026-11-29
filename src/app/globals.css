@@ -30,7 +30,7 @@
 
   /* Escala de escritorio. Figma se diseñó a 1920 px: en escritorio todas las
      medidas se expresan como calc(N * var(--sc)) y --sc sigue al ancho de la
-     ventana (0.87px a 1920, 0.65px a 1440, mínimo 0.6px; 1px desde 2200). En tablet y móvil
+     ventana (0.75px a 1920, mínimo 0.6px desde 1536; 1px desde 2560). En tablet y móvil
      vale 1px, así esas escalas propias no cambian. */
   --sc: 1px;
 
@@ -89,7 +89,7 @@
 }
 @media (min-width: 1200px) {
   :root {
-    --sc: clamp(0.6px, calc(100vw / 2200), 1px);
+    --sc: clamp(0.6px, calc(100vw / 2560), 1px);
   }
 }
 @media (max-width: 1199px) {

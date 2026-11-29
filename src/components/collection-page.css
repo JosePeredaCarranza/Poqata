@@ -30,13 +30,13 @@
   border-radius: var(--radius-card);
 }
 .collection-empty h2 {
-  font-size: max(calc(24 * var(--sc)), 19.2px);
+  font-size: max(calc(24 * var(--sc)), 17.8px);
   letter-spacing: -0.01em;
   line-height: 1.2;
 }
 .collection-empty p {
   color: rgb(16 29 50 / 0.65);
-  font-size: max(calc(17 * var(--sc)), 16.4px);
+  font-size: max(calc(17 * var(--sc)), 15.3px);
 }
 .collection--proyectos .collection-empty {
   min-height: calc(240 * var(--sc));

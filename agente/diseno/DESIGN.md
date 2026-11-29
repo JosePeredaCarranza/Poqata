@@ -76,9 +76,9 @@ No se usan etiquetas encima de los títulos. Las únicas excepciones son las de 
 - Contenedor de 1440 px (`.container`) con márgenes de 40 px, que pasan a 20 px en móvil. A 1920 px quedan 240 px por lado, como en Figma.
 - Secciones con padding vertical de 160 / 116 / 88 px (`.section`).
 - Columnas con separación de 24 px: dos o tres en escritorio, una en tablet (salvo filas de dos donde caben) y una en móvil, con botones a todo el ancho.
-- **Escala de escritorio:** Figma está a 1920 px. Desde 1200 px, las medidas se escriben como `calc(N * var(--sc))`, con `--sc: clamp(0.7px, 100vw / 1920, 1px)`. A 1920 px el sitio es idéntico a Figma; a 1440 px todo queda al 75 % y a 1366 px al 71 %, como un escalado proporcional.
+- **Escala de escritorio:** Figma está a 1920 px. Desde 1200 px, las medidas se escriben como `calc(N * var(--sc))`, con `--sc: clamp(0.6px, 100vw / 2200, 1px)`. El sitio es un escalado proporcional de Figma, algo más compacto por decisión de producto (la medida de Figma se veía grande en pantallas reales): 87 % a 1920 px, 70 % a 1536 px y 62 % a 1366 px.
   - El contenedor (1440 px) y los márgenes no escalan.
-  - El texto tiene pisos legibles con `max()`: el cuerpo nunca baja de 16,8 px y los títulos de su versión tablet.
+  - El texto tiene pisos legibles con `max()`: el cuerpo nunca baja de 15,6 px y los títulos de su versión tablet.
   - Por debajo de 1200 px, `--sc` vale `1px`, así que tablet y móvil conservan sus valores propios.
   - Cualquier medida nueva de escritorio debe usar `calc(N * var(--sc))`.
 - Probado a 1920, 1536, 1440, 1366, 1280, 1200, 834, 390 y 360 px, sin desbordes.

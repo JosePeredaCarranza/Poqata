@@ -28,7 +28,7 @@
   max-width: calc(824 * var(--sc));
   margin-top: calc(24 * var(--sc));
   color: rgb(16 29 50 / 0.72);
-  font-size: max(calc(22 * var(--sc)), 18.4px);
+  font-size: max(calc(22 * var(--sc)), 17.1px);
 }
 .status-actions {
   display: flex;

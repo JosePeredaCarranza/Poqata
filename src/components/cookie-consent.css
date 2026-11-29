@@ -18,7 +18,7 @@
   animation: cookie-in 400ms var(--ease-out) both;
 }
 .cookie-banner h2 {
-  font-size: max(calc(20 * var(--sc)), 17.6px);
+  font-size: max(calc(20 * var(--sc)), 16.4px);
   letter-spacing: 0;
   line-height: 1.2;
 }
@@ -85,7 +85,7 @@
   gap: calc(16 * var(--sc));
 }
 .cookie-dialog-head h2 {
-  font-size: max(calc(26 * var(--sc)), 20px);
+  font-size: max(calc(26 * var(--sc)), 18.5px);
   letter-spacing: -0.01em;
   line-height: 1.2;
 }
@@ -138,7 +138,7 @@
   align-items: center;
   gap: calc(6 * var(--sc)) calc(10 * var(--sc));
   color: var(--navy);
-  font-size: max(calc(17 * var(--sc)), 16.4px);
+  font-size: max(calc(17 * var(--sc)), 15.3px);
   font-weight: 600;
 }
 .cookie-category-title span {

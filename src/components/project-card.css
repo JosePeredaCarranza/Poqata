@@ -45,7 +45,7 @@
 }
 .project-card-title {
   margin-top: calc(16 * var(--sc));
-  font-size: max(calc(30 * var(--sc)), 21.6px);
+  font-size: max(calc(30 * var(--sc)), 19.9px);
   letter-spacing: -0.02em;
   line-height: 1.15;
 }
@@ -65,7 +65,7 @@
 .project-card-summary {
   margin-top: calc(10 * var(--sc));
   color: rgb(16 29 50 / 0.7);
-  font-size: max(calc(18 * var(--sc)), 16.8px);
+  font-size: max(calc(18 * var(--sc)), 15.7px);
 }
 .project-card-link {
   display: inline-flex;
@@ -73,7 +73,7 @@
   gap: calc(8 * var(--sc));
   margin-top: calc(20 * var(--sc));
   color: var(--orange-text);
-  font-size: max(calc(17 * var(--sc)), 16.4px);
+  font-size: max(calc(17 * var(--sc)), 15.3px);
   font-weight: 500;
 }
 .project-card-link .arrow {

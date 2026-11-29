@@ -17,7 +17,7 @@
 .legal-head > p {
   max-width: calc(720 * var(--sc));
   color: rgb(16 29 50 / 0.78);
-  font-size: max(calc(20 * var(--sc)), 17.6px);
+  font-size: max(calc(20 * var(--sc)), 16.4px);
 }
 .legal-chips {
   display: flex;
@@ -127,7 +127,7 @@
   border-top: 1px solid rgb(16 29 50 / 0.1);
 }
 .legal-section h2 {
-  font-size: max(calc(30 * var(--sc)), 21.6px);
+  font-size: max(calc(30 * var(--sc)), 19.9px);
   letter-spacing: -0.01em;
   line-height: 1.25;
 }
@@ -165,7 +165,7 @@
 .legal-facts dd {
   margin: 0;
   color: var(--navy);
-  font-size: max(calc(17 * var(--sc)), 16.4px);
+  font-size: max(calc(17 * var(--sc)), 15.3px);
   font-weight: 500;
   line-height: 1.45;
 }
@@ -270,7 +270,7 @@
 }
 .legal-rights strong {
   color: var(--navy);
-  font-size: max(calc(18 * var(--sc)), 16.8px);
+  font-size: max(calc(18 * var(--sc)), 15.7px);
   font-weight: 600;
 }
 .legal-rights span {

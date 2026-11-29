@@ -30,7 +30,7 @@
 }
 .numbered-card h3 {
   margin-top: calc(40 * var(--sc));
-  font-size: max(calc(28 * var(--sc)), 20.8px);
+  font-size: max(calc(28 * var(--sc)), 19.2px);
   letter-spacing: -0.015em;
   line-height: 1.15;
 }

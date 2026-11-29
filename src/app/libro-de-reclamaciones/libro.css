@@ -18,7 +18,7 @@
   flex: none;
   width: calc(520 * var(--sc));
   color: rgb(16 29 50 / 0.78);
-  font-size: max(calc(20 * var(--sc)), 17.6px);
+  font-size: max(calc(20 * var(--sc)), 16.4px);
 }
 .complaints-row {
   display: grid;
@@ -50,11 +50,11 @@
   align-items: baseline;
   gap: calc(12 * var(--sc));
   color: var(--navy);
-  font-size: max(calc(22 * var(--sc)), 18.4px);
+  font-size: max(calc(22 * var(--sc)), 17.1px);
   font-weight: 500;
 }
 .complaints-figure strong {
-  font-size: max(calc(64 * var(--sc)), 35.2px);
+  font-size: max(calc(64 * var(--sc)), 31.8px);
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1;
@@ -64,7 +64,7 @@
   font-size: 16px;
 }
 .complaints-card h2 {
-  font-size: max(calc(22 * var(--sc)), 18.4px);
+  font-size: max(calc(22 * var(--sc)), 17.1px);
   letter-spacing: 0;
 }
 .complaints-terms {
@@ -82,7 +82,7 @@
 }
 .complaints-terms dt {
   color: var(--orange-text);
-  font-size: max(calc(17 * var(--sc)), 16.4px);
+  font-size: max(calc(17 * var(--sc)), 15.3px);
   font-weight: 600;
 }
 .complaints-terms dd {

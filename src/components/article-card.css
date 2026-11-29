@@ -16,7 +16,7 @@
 }
 .article-card-title {
   margin-top: calc(28 * var(--sc));
-  font-size: max(calc(26 * var(--sc)), 20px);
+  font-size: max(calc(26 * var(--sc)), 18.5px);
   letter-spacing: -0.012em;
   line-height: 1.2;
 }
@@ -36,7 +36,7 @@
 .article-card-summary {
   margin-top: calc(12 * var(--sc));
   color: rgb(16 29 50 / 0.7);
-  font-size: max(calc(17 * var(--sc)), 16.4px);
+  font-size: max(calc(17 * var(--sc)), 15.3px);
 }
 .article-card-meta {
   display: flex;

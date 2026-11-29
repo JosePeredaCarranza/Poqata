@@ -32,7 +32,7 @@
 }
 .case-hero-aside p {
   color: rgb(16 29 50 / 0.72);
-  font-size: max(calc(20 * var(--sc)), 17.6px);
+  font-size: max(calc(20 * var(--sc)), 16.4px);
 }
 
 .case-figure-wrap {
@@ -85,7 +85,7 @@
   color: var(--peach);
 }
 .case-statement {
-  font-size: max(calc(40 * var(--sc)), 25.6px);
+  font-size: max(calc(40 * var(--sc)), 23.4px);
   letter-spacing: -0.018em;
   line-height: 1.2;
 }
@@ -182,14 +182,14 @@
 }
 .case-developed-text h2 {
   margin-top: calc(20 * var(--sc));
-  font-size: max(calc(44 * var(--sc)), 27.2px);
+  font-size: max(calc(44 * var(--sc)), 24.8px);
   letter-spacing: -0.022em;
   line-height: 1.1;
 }
 .case-developed-body {
   margin-top: calc(16 * var(--sc));
   color: rgb(255 255 255 / 0.62);
-  font-size: max(calc(18 * var(--sc)), 16.8px);
+  font-size: max(calc(18 * var(--sc)), 15.7px);
   line-height: 1.55;
 }
 .case-developed-body p,

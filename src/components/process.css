@@ -63,7 +63,7 @@
 }
 .process-number {
   color: var(--peach);
-  font-size: max(calc(72 * var(--sc)), 38.4px);
+  font-size: max(calc(72 * var(--sc)), 34.6px);
   font-weight: 600;
   letter-spacing: -0.04em;
   line-height: 1;
@@ -71,14 +71,14 @@
 .process-step h3 {
   margin-top: calc(40 * var(--sc));
   color: var(--white);
-  font-size: max(calc(36 * var(--sc)), 24px);
+  font-size: max(calc(36 * var(--sc)), 22px);
   letter-spacing: -0.02em;
   line-height: 1.1;
 }
 .process-step > p {
   margin-top: calc(14 * var(--sc));
   color: rgb(255 255 255 / 0.74);
-  font-size: max(calc(18 * var(--sc)), 16.8px);
+  font-size: max(calc(18 * var(--sc)), 15.7px);
 }
 .process-focus {
   display: flex;

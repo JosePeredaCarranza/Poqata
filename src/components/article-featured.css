@@ -27,20 +27,20 @@
 }
 .article-featured h2 {
   margin-top: calc(24 * var(--sc));
-  font-size: max(calc(44 * var(--sc)), 27.2px);
+  font-size: max(calc(44 * var(--sc)), 24.8px);
   letter-spacing: -0.025em;
   line-height: 1.15;
 }
 .article-featured-content > p {
   margin-top: calc(16 * var(--sc));
-  font-size: max(calc(20 * var(--sc)), 17.6px);
+  font-size: max(calc(20 * var(--sc)), 16.4px);
 }
 .article-featured-content > .article-featured-meta {
   display: flex;
   gap: calc(12 * var(--sc));
   margin-top: calc(32 * var(--sc));
   color: rgb(16 29 50 / 0.66);
-  font-size: max(calc(17 * var(--sc)), 16.4px);
+  font-size: max(calc(17 * var(--sc)), 15.3px);
 }
 .article-featured-meta span + span::before {
   content: "·";

@@ -126,7 +126,7 @@
   padding-block: calc(16 * var(--sc));
   border-bottom: 1px solid rgb(16 29 50 / 0.1);
   color: var(--navy);
-  font-size: max(calc(32 * var(--sc)), 22.4px);
+  font-size: max(calc(32 * var(--sc)), 20.6px);
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.2;

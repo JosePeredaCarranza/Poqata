@@ -18,7 +18,7 @@
 .page-hero-intro {
   max-width: calc(640 * var(--sc));
   color: rgb(16 29 50 / 0.72);
-  font-size: max(calc(24 * var(--sc)), 19.2px);
+  font-size: max(calc(24 * var(--sc)), 17.8px);
   line-height: 1.45;
 }
 .page-hero-actions {
@@ -40,7 +40,7 @@
   margin-top: calc(40 * var(--sc));
 }
 .page-hero--visual .page-hero-intro {
-  font-size: max(calc(22 * var(--sc)), 18.4px);
+  font-size: max(calc(22 * var(--sc)), 17.1px);
 }
 .page-hero-visual {
   height: calc(480 * var(--sc));
@@ -61,7 +61,7 @@
   .page-hero--split .page-hero-intro {
     flex: none;
     width: calc(420 * var(--sc));
-    font-size: max(calc(20 * var(--sc)), 17.6px);
+    font-size: max(calc(20 * var(--sc)), 16.4px);
     line-height: 1.5;
   }
 }

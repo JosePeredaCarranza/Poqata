@@ -11,7 +11,7 @@
   border-radius: var(--radius-pill);
   background: var(--orange-strong);
   color: var(--white);
-  font-size: max(calc(17 * var(--sc)), 16.4px);
+  font-size: max(calc(17 * var(--sc)), 15.3px);
   font-weight: 500;
   line-height: 1.3;
   text-align: center;

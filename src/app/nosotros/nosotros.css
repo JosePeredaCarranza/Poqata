@@ -61,7 +61,7 @@
 }
 .about-collaboration p {
   color: rgb(16 29 50 / 0.75);
-  font-size: max(calc(22 * var(--sc)), 18.4px);
+  font-size: max(calc(22 * var(--sc)), 17.1px);
 }
 @media (max-width: 1199px) {
   .about-approach-wrap {

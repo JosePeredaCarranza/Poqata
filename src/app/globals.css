@@ -30,19 +30,19 @@
 
   /* Escala de escritorio. Figma se diseñó a 1920 px: en escritorio todas las
      medidas se expresan como calc(N * var(--sc)) y --sc sigue al ancho de la
-     ventana (1px a 1920, 0.75px a 1440, mínimo 0.7px). En tablet y móvil
+     ventana (0.87px a 1920, 0.65px a 1440, mínimo 0.6px; 1px desde 2200). En tablet y móvil
      vale 1px, así esas escalas propias no cambian. */
   --sc: 1px;
 
   /* Tipografía · escala escritorio; se redefine en tablet y móvil */
   --font-sans: var(--font-geist), "Geist", system-ui, sans-serif;
-  --fs-display: max(calc(96 * var(--sc)), 48px);
-  --fs-page: max(calc(80 * var(--sc)), 41.6px);
-  --fs-section: max(calc(64 * var(--sc)), 35.2px);
-  --fs-subtitle: max(calc(48 * var(--sc)), 28.8px);
-  --fs-card: max(calc(32 * var(--sc)), 22.4px);
-  --fs-lead: max(calc(22 * var(--sc)), 18.4px);
-  --fs-body: max(calc(18 * var(--sc)), 16.8px);
+  --fs-display: max(calc(96 * var(--sc)), 43px);
+  --fs-page: max(calc(80 * var(--sc)), 37.4px);
+  --fs-section: max(calc(64 * var(--sc)), 31.8px);
+  --fs-subtitle: max(calc(48 * var(--sc)), 26.2px);
+  --fs-card: max(calc(32 * var(--sc)), 20.6px);
+  --fs-lead: max(calc(22 * var(--sc)), 17.1px);
+  --fs-body: max(calc(18 * var(--sc)), 15.7px);
   --fs-small: 15px;
   --lh-title: 1.04;
   --lh-body: 1.5;
@@ -89,7 +89,7 @@
 }
 @media (min-width: 1200px) {
   :root {
-    --sc: clamp(0.7px, calc(100vw / 1920), 1px);
+    --sc: clamp(0.6px, calc(100vw / 2200), 1px);
   }
 }
 @media (max-width: 1199px) {

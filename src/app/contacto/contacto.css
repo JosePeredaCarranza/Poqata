@@ -23,7 +23,7 @@
 .contact-lead {
   margin-top: calc(24 * var(--sc));
   color: rgb(16 29 50 / 0.72);
-  font-size: max(calc(22 * var(--sc)), 18.4px);
+  font-size: max(calc(22 * var(--sc)), 17.1px);
 }
 .contact-whatsapp {
   display: flex;
@@ -42,14 +42,14 @@
 }
 .contact-whatsapp h2 {
   margin-top: calc(14 * var(--sc));
-  font-size: max(calc(30 * var(--sc)), 21.6px);
+  font-size: max(calc(30 * var(--sc)), 19.9px);
   letter-spacing: -0.015em;
   line-height: 1.15;
 }
 .contact-whatsapp-text {
   margin-top: calc(14 * var(--sc));
   color: rgb(255 255 255 / 0.72);
-  font-size: max(calc(17 * var(--sc)), 16.4px);
+  font-size: max(calc(17 * var(--sc)), 15.3px);
 }
 .contact-whatsapp .button {
   margin-top: calc(30 * var(--sc));
@@ -58,7 +58,7 @@
   margin-top: calc(48 * var(--sc));
 }
 .contact-after h2 {
-  font-size: max(calc(24 * var(--sc)), 19.2px);
+  font-size: max(calc(24 * var(--sc)), 17.8px);
   letter-spacing: -0.01em;
   line-height: 1.2;
 }
@@ -74,7 +74,7 @@
   padding-block: calc(14 * var(--sc));
   border-top: 1px solid rgb(16 29 50 / 0.1);
   color: rgb(16 29 50 / 0.82);
-  font-size: max(calc(17 * var(--sc)), 16.4px);
+  font-size: max(calc(17 * var(--sc)), 15.3px);
 }
 .contact-after li span {
   display: grid;

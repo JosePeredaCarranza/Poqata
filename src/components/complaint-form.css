@@ -57,7 +57,7 @@
   margin-bottom: 0;
   padding: 0;
   color: var(--navy);
-  font-size: max(calc(22 * var(--sc)), 18.4px);
+  font-size: max(calc(22 * var(--sc)), 17.1px);
   font-weight: 600;
 }
 .complaint-group-title + * {
@@ -138,7 +138,7 @@
 }
 .choice-title {
   color: var(--navy);
-  font-size: max(calc(17 * var(--sc)), 16.4px);
+  font-size: max(calc(17 * var(--sc)), 15.3px);
   font-weight: 500;
 }
 .choice:has(input:checked) .choice-title {
@@ -216,7 +216,7 @@
   text-align: right;
 }
 .complaint-receipt .complaint-number {
-  font-size: max(calc(24 * var(--sc)), 19.2px);
+  font-size: max(calc(24 * var(--sc)), 17.8px);
 }
 @media (max-width: 699px) {
   .complaint-group,

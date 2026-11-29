@@ -25,14 +25,14 @@
 }
 .footer-wordmark {
   align-self: flex-start;
-  font-size: max(calc(36 * var(--sc)), 24px);
+  font-size: max(calc(36 * var(--sc)), 22px);
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.3;
 }
 .footer-brand p {
   color: rgb(255 255 255 / 0.66);
-  font-size: max(calc(17 * var(--sc)), 16.4px);
+  font-size: max(calc(17 * var(--sc)), 15.3px);
   line-height: 1.5;
 }
 .footer-columns {
@@ -52,7 +52,7 @@
 }
 .footer-columns a {
   color: rgb(255 255 255 / 0.8);
-  font-size: max(calc(17 * var(--sc)), 16.4px);
+  font-size: max(calc(17 * var(--sc)), 15.3px);
   line-height: 1.3;
   transition: color var(--dur-hover) ease;
 }

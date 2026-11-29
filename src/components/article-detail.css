@@ -19,7 +19,7 @@
   max-width: calc(900 * var(--sc));
   margin-top: calc(24 * var(--sc));
   color: rgb(16 29 50 / 0.72);
-  font-size: max(calc(24 * var(--sc)), 19.2px);
+  font-size: max(calc(24 * var(--sc)), 17.8px);
   line-height: 1.45;
 }
 .article-meta {
@@ -52,7 +52,7 @@
   margin-top: calc(48 * var(--sc));
 }
 .article-body h2 {
-  font-size: max(calc(36 * var(--sc)), 24px);
+  font-size: max(calc(36 * var(--sc)), 22px);
   letter-spacing: -0.015em;
   line-height: 1.15;
 }
@@ -61,7 +61,7 @@
 .article-body .public-rich-text li {
   margin-top: calc(18 * var(--sc));
   color: rgb(16 29 50 / 0.82);
-  font-size: max(calc(20 * var(--sc)), 17.6px);
+  font-size: max(calc(20 * var(--sc)), 16.4px);
   line-height: 1.65;
 }
 .article-body .public-rich-text {
@@ -73,7 +73,7 @@
   gap: calc(10 * var(--sc));
   margin-top: calc(18 * var(--sc));
   padding-left: calc(20 * var(--sc));
-  font-size: max(calc(18 * var(--sc)), 16.8px);
+  font-size: max(calc(18 * var(--sc)), 15.7px);
 }
 .article-sources a,
 .article-body .public-rich-text a {
@@ -85,7 +85,7 @@
   gap: calc(10 * var(--sc));
   margin-top: calc(56 * var(--sc));
   color: var(--orange-text);
-  font-size: max(calc(17 * var(--sc)), 16.4px);
+  font-size: max(calc(17 * var(--sc)), 15.3px);
   font-weight: 500;
 }
 .article-back span {
@@ -114,13 +114,13 @@
   font-weight: 500;
 }
 .article-related h2 {
-  font-size: max(calc(30 * var(--sc)), 21.6px);
+  font-size: max(calc(30 * var(--sc)), 19.9px);
   letter-spacing: -0.015em;
   line-height: 1.15;
 }
 .article-related-text {
   color: rgb(16 29 50 / 0.7);
-  font-size: max(calc(17 * var(--sc)), 16.4px);
+  font-size: max(calc(17 * var(--sc)), 15.3px);
 }
 .article-others {
   display: flex;

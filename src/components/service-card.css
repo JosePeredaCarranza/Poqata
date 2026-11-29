@@ -49,7 +49,7 @@
 }
 .service-card-text {
   color: rgb(255 255 255 / 0.76);
-  font-size: max(calc(18 * var(--sc)), 16.8px);
+  font-size: max(calc(18 * var(--sc)), 15.7px);
   line-height: 1.5;
 }
 .service-card-visual {

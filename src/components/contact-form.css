@@ -10,7 +10,7 @@
   box-shadow: 0 calc(24 * var(--sc)) calc(64 * var(--sc)) calc(-24 * var(--sc)) rgb(16 29 50 / 0.06);
 }
 .contact-form h2 {
-  font-size: max(calc(32 * var(--sc)), 22.4px);
+  font-size: max(calc(32 * var(--sc)), 20.6px);
   letter-spacing: -0.015em;
   line-height: 1.15;
 }
@@ -18,7 +18,7 @@
 .contact-form--done > p {
   margin-top: calc(-8 * var(--sc));
   color: var(--text-muted);
-  font-size: max(calc(17 * var(--sc)), 16.4px);
+  font-size: max(calc(17 * var(--sc)), 15.3px);
 }
 .form-pending {
   padding: calc(12 * var(--sc)) calc(16 * var(--sc));
@@ -106,7 +106,7 @@
   border-radius: var(--radius-icon);
   background: var(--paper);
   color: rgb(16 29 50 / 0.9);
-  font-size: max(calc(17 * var(--sc)), 16.4px);
+  font-size: max(calc(17 * var(--sc)), 15.3px);
   transition:
     border-color var(--dur-hover) ease,
     box-shadow var(--dur-hover) ease,

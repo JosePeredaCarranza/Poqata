@@ -64,7 +64,7 @@
   background: rgb(16 29 50 / 0.18);
 }
 .case-screen .media {
-  aspect-ratio: 1296 / 726;
+  aspect-ratio: 8 / 5; /* proporción de las capturas: sin recorte */
 }
 
 .case-label {

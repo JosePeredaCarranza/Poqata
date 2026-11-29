@@ -52,10 +52,12 @@
   font-size: max(calc(18 * var(--sc)), 15.7px);
   line-height: 1.5;
 }
+/* La caja sigue la proporción de las ilustraciones (3:2) para no recortarlas
+   a ningún ancho; margin-top: auto la alinea abajo entre tarjetas. */
 .service-card-visual {
   display: block;
-  height: calc(272 * var(--sc));
-  margin-top: calc(10 * var(--sc));
+  aspect-ratio: 3 / 2;
+  margin-top: auto;
   overflow: hidden;
   border-radius: calc(20 * var(--sc));
   background: var(--media-skeleton);
@@ -82,8 +84,5 @@
   .service-card-arrow {
     width: 48px;
     height: 48px;
-  }
-  .service-card-visual {
-    height: 220px;
   }
 }

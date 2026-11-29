@@ -33,6 +33,41 @@ Fuente de verdad visual: Figma, archivo `8gkf3mtsNehFI6mpu5FZck` (Poqata — Exp
 - **Forma:** botones y píldoras radio 999; bloques 32; tarjetas 24; campos e íconos 14–18; bordes 1 px marino al 8–16 %.
 - **Logo:** el oficial existente (no redibujar).
 
+## Escala en pantalla (ajuste posterior a la implementación)
+
+**Qué pasó.** Figma está diseñado a tamaño de lienzo de 1920 px y la primera implementación lo replicó 1:1, sin definir cómo escalar con el **viewport** (el área útil del navegador, no la resolución del monitor). En pantallas reales se veía grande:
+
+- en laptops (1280–1536 px) y en un viewport de 1920×945, el hero con título de 96 px no entraba en la **primera pantalla** (above the fold);
+- las ilustraciones y capturas estaban en cajas de alto fijo, así que al cambiar el ancho la **relación de aspecto** de la caja dejaba de coincidir con la de la imagen y se recortaban.
+
+**Cómo quedó.**
+
+- El escritorio usa **escala fluida**: las medidas escalan proporcionalmente al ancho de la ventana. A 1920 px el sitio se ve al **74 %** del Figma; desde 1557 px hacia abajo se mantiene en **60 %**.
+- Tablet y móvil no cambian. El contenedor de 1440 px y los márgenes de 40 px no escalan.
+- El texto tiene mínimos legibles: el cuerpo nunca baja de ~15,7 px.
+- El hero de Inicio tiene menos aire arriba (72 en lugar de 104 en medidas de diseño) para entrar completo en 1920×945.
+- Ilustraciones (3:2) y capturas (16:10) siguen su proporción y no se recortan.
+
+Detalle técnico en `agente/diseno/DESIGN.md` (`--sc`).
+
+| Elemento | Figma | Web a 1920 | Web a 1440 |
+|---|---|---|---|
+| Título display | 96 | 71 | 58 |
+| Título de página | 80 | 59 | 48 |
+| Título de sección | 64 | 47 | 38 |
+| Subtítulo | 48 | 36 | 29 |
+| Título de tarjeta | 32 | 24 | 21 |
+| Cuerpo | 18 | 15,7 | 15,7 |
+| Espacio entre secciones | 160 | 118 | 96 |
+
+**Para próximos diseños.**
+
+1. Diseñar el escritorio en un frame de **1440 px** (lo más común en laptops) y revisar también **1366×657** y **1920×945**.
+2. Definir la **escala fluida**: tamaño mínimo y máximo de cada estilo de texto y espaciado.
+3. Marcar la **primera pantalla** en el frame: el hero debe entrar completo.
+4. Dar a cada imagen una **relación de aspecto fija** (3:2, 16:10), no un alto fijo.
+5. Tomar los valores reales de la tabla como base, o actualizar el Figma con ellos para que diseño y web coincidan.
+
 ## Contenido y reglas
 - Textos reales del sitio; frases nuevas aprobadas en Figma. Lenguaje simple, sin jerga.
 - Sin etiquetas encima de los títulos. Nada inventado (cifras, clientes, testimonios).

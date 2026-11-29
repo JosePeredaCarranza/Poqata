@@ -73,4 +73,4 @@ Next 16.4.2 exporta en Windows algunos segmentos RSC como carpetas, pero el nave
 - Revisión visual del propietario y auditoría completa de accesibilidad. Se verificaron controles concretos; no se declara conformidad integral con WCAG 2.2 AA.
 - Configurar URL canónica y hosting autorizado, y comprobar sus códigos/rutas al habilitar un despliegue. No se realizó push ni cambio remoto.
 
-Los SVG de marca son copias de los oficiales existentes. DM Sans se sirve localmente con su licencia OFL. No se generaron imágenes ni testimonios.
+Los SVG de marca son copias de los oficiales existentes. Geist se sirve localmente con su licencia OFL (rediseño 2026; reemplaza a DM Sans). No se generaron imágenes ni testimonios.

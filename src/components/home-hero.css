@@ -1,7 +1,7 @@
 /* Hero de Inicio. El mosaico se dibuja en una retícula lógica (1536 px en
    escritorio, 1008 en tablet, 360 en móvil) escalada con --u = 1 px lógico. */
 .home-hero {
-  padding-top: calc(104 * var(--sc));
+  padding-top: calc(72 * var(--sc));
 }
 .home-hero-copy {
   display: flex;

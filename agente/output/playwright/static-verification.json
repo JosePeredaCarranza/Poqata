@@ -42,6 +42,14 @@
       "status": 200
     },
     {
+      "route": "/cookies/",
+      "status": 200
+    },
+    {
+      "route": "/libro-de-reclamaciones/",
+      "status": 200
+    },
+    {
       "route": "/ruta-inexistente/",
       "status": 404
     },

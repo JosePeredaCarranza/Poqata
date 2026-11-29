@@ -24,9 +24,9 @@
   "buildWithoutCMS": true,
   "previousArtifactPreservedOnFailure": true,
   "reproducibleArtifact": true,
-  "snapshot": "payload-8ec815c5a95ea90abcf804a823c15223663b7030896a126292af28831b2fb27e",
-  "contentHash": "8ec815c5a95ea90abcf804a823c15223663b7030896a126292af28831b2fb27e",
-  "artifactHash": "0f10ed1da2e3107531c63f2aa3110c96fd590e374734f47ff117743e06b36b4e",
+  "snapshot": "payload-54350563e91804846fa7ed820f245ad7371b40db755ada5671b82d9263b6755e",
+  "contentHash": "54350563e91804846fa7ed820f245ad7371b40db755ada5671b82d9263b6755e",
+  "artifactHash": "cc9d7995b3d04e3b5957876f557d500ea131052a443f44e4e6f5cfe91ab87ca8",
   "localRoutes": [
     {
       "path": "/",
@@ -62,6 +62,18 @@
     },
     {
       "path": "/articulos/",
+      "status": 200
+    },
+    {
+      "path": "/privacidad/",
+      "status": 200
+    },
+    {
+      "path": "/cookies/",
+      "status": 200
+    },
+    {
+      "path": "/libro-de-reclamaciones/",
       "status": 200
     },
     {

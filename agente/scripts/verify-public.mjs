@@ -15,6 +15,8 @@ const routes = [
   "/proyectos/",
   "/articulos/",
   "/privacidad/",
+  "/cookies/",
+  "/libro-de-reclamaciones/",
 ];
 const server = await startStaticServer(root);
 const results = [];
@@ -72,6 +74,12 @@ try {
     "PLANTILLA DE ESTRUCTURA",
     "[Título específico del artículo]",
     "[Título de proyecto aprobado]",
+    // Marcadores de diseño del rediseño 2026 que nunca se publican.
+    "Borrador basado en el sitio publicado",
+    "[Completar con resultados",
+    "Pendiente de completar",
+    "Desde Payload",
+    "[Referencias verificables",
   ])
     assert.ok(!text.includes(privateText), privateText);
   mkdirSync("agente/output/playwright", { recursive: true });

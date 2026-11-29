@@ -15,6 +15,8 @@ async (page) => {
     "/proyectos/",
     "/articulos/",
     "/privacidad/",
+    "/cookies/",
+    "/libro-de-reclamaciones/",
   ];
   const results = [];
   for (const width of [1440, 834, 390, 320]) {

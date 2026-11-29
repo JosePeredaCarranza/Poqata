@@ -27,7 +27,7 @@
   flex-wrap: wrap;
   gap: 12px;
   margin-top: 32px;
-  color: rgb(16 29 50 / 0.6);
+  color: rgb(16 29 50 / 0.66);
   font-size: 16px;
   font-weight: 500;
 }
@@ -77,14 +77,14 @@
 }
 .article-sources a,
 .article-body .public-rich-text a {
-  color: var(--orange);
+  color: var(--orange-text);
   text-decoration: underline;
 }
 .article-back {
   display: inline-flex;
   gap: 10px;
   margin-top: 56px;
-  color: var(--orange);
+  color: var(--orange-text);
   font-size: 17px;
   font-weight: 500;
 }
@@ -109,7 +109,7 @@
   background: var(--white);
 }
 .article-related > p:first-child {
-  color: var(--orange);
+  color: var(--orange-text);
   font-size: 15px;
   font-weight: 500;
 }

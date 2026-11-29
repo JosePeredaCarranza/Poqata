@@ -70,12 +70,12 @@
 .case-label {
   display: flex;
   gap: 10px;
-  color: rgb(16 29 50 / 0.6);
+  color: rgb(16 29 50 / 0.66);
   font-size: 16px;
   font-weight: 500;
 }
 .case-label span {
-  color: var(--orange);
+  color: var(--orange-text);
   font-weight: 600;
 }
 .case-label--dark {
@@ -120,7 +120,7 @@
   border-top: 1px solid var(--border-soft);
 }
 .case-facts dt {
-  color: rgb(16 29 50 / 0.55);
+  color: rgb(16 29 50 / 0.66);
   font-size: 16px;
   font-weight: 500;
 }
@@ -132,7 +132,7 @@
   text-align: right;
 }
 .case-facts a {
-  color: var(--orange);
+  color: var(--orange-text);
   text-decoration-line: underline;
   text-decoration-color: transparent;
   transition: text-decoration-color var(--dur-hover) ease;

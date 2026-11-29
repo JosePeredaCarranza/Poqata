@@ -14,9 +14,13 @@
 .service-card--navy {
   background: var(--navy);
 }
+/* Naranja AA para que la descripción blanca cumpla 4,5:1. */
 .service-card--orange {
   --media-skeleton: rgb(255 255 255 / 0.14);
-  background: var(--orange);
+  background: var(--orange-strong);
+}
+.service-card--orange .service-card-text {
+  color: var(--white);
 }
 .service-card:active {
   transform: scale(0.98);

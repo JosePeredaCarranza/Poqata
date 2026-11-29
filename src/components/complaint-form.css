@@ -70,7 +70,7 @@
   height: 32px;
   border-radius: var(--radius-pill);
   background: rgb(250 171 144 / 0.35);
-  color: var(--orange);
+  color: var(--orange-text);
   font-size: 15px;
 }
 .choice-field {

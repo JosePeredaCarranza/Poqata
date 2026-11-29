@@ -45,12 +45,12 @@
   margin-top: 28px;
   padding-top: 18px;
   border-top: 1px solid rgb(16 29 50 / 0.1);
-  color: rgb(16 29 50 / 0.6);
+  color: rgb(16 29 50 / 0.66);
   font-size: 15px;
   font-weight: 500;
 }
 .article-card-meta .arrow {
-  color: var(--orange);
+  color: var(--orange-text);
   transition: transform var(--dur-press) var(--ease-out);
 }
 @media (hover: hover) and (pointer: fine) {

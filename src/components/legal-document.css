@@ -48,7 +48,7 @@
 }
 .legal-chip--pending {
   background: rgb(250 171 144 / 0.3);
-  color: var(--orange);
+  color: var(--orange-text);
 }
 .legal-row {
   display: grid;
@@ -66,7 +66,7 @@
 }
 .legal-toc > p {
   margin-bottom: 10px;
-  color: var(--orange);
+  color: var(--orange-text);
   font-size: 14px;
   font-weight: 500;
 }
@@ -93,7 +93,7 @@
 .legal-toc a span {
   flex: none;
   min-width: 18px;
-  color: rgb(16 29 50 / 0.45);
+  color: rgb(16 29 50 / 0.66);
   font-size: 14px;
   font-weight: 500;
   line-height: 1.6;
@@ -104,7 +104,7 @@
   font-weight: 500;
 }
 .legal-toc a[aria-current] span {
-  color: var(--orange);
+  color: var(--orange-text);
 }
 @media (hover: hover) and (pointer: fine) {
   .legal-toc a:not([aria-current]):hover {
@@ -136,7 +136,7 @@
   line-height: 1.65;
 }
 .legal-section a:not(.button) {
-  color: var(--orange);
+  color: var(--orange-text);
   font-weight: 500;
   text-decoration: underline;
 }
@@ -159,7 +159,7 @@
 .legal-facts dt {
   flex: none;
   width: 240px;
-  color: rgb(16 29 50 / 0.6);
+  color: rgb(16 29 50 / 0.66);
   font-size: 16px;
 }
 .legal-facts dd {
@@ -232,7 +232,7 @@
   border-top: 1px solid rgb(16 29 50 / 0.08);
 }
 .legal-table thead th {
-  color: rgb(16 29 50 / 0.6);
+  color: rgb(16 29 50 / 0.66);
   font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.02em;
@@ -342,7 +342,7 @@
   .legal-table td[data-label]::before {
     content: attr(data-label);
     display: block;
-    color: rgb(16 29 50 / 0.55);
+    color: rgb(16 29 50 / 0.66);
     font-size: 12px;
     font-weight: 500;
     letter-spacing: 0.02em;

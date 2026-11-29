@@ -41,7 +41,7 @@
   background: var(--white);
 }
 .complaints-eyebrow {
-  color: var(--orange);
+  color: var(--orange-text);
   font-size: 14px;
   font-weight: 500;
 }
@@ -81,7 +81,7 @@
   padding-bottom: 0;
 }
 .complaints-terms dt {
-  color: var(--orange);
+  color: var(--orange-text);
   font-size: 17px;
   font-weight: 600;
 }
@@ -124,7 +124,7 @@
   font-size: 14px;
 }
 .complaints-note {
-  color: rgb(16 29 50 / 0.6);
+  color: rgb(16 29 50 / 0.66);
   font-size: 14px;
   line-height: 1.55;
 }

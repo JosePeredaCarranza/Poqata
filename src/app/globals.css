@@ -7,6 +7,11 @@
   --navy-deep: #0a2242;
   --orange: #c65c38;
   --orange-hover: #b04f2e;
+  /* Variantes AA (WCAG 2.2): fondo de botones con texto blanco (4,6:1) y
+     texto naranja chico sobre claro o durazno (≥ 4,7:1). El naranja de marca
+     sigue en superficies grandes. */
+  --orange-strong: #bf5630;
+  --orange-text: #a64c2c;
   --peach: #faab90;
   --paper: #f6f8fa;
   --panel: #e9edf2;
@@ -15,7 +20,7 @@
   --success: #2e7d5a;
   --text: var(--navy);
   --text-body: rgb(16 29 50 / 0.75);
-  --text-muted: rgb(16 29 50 / 0.65);
+  --text-muted: rgb(16 29 50 / 0.66);
   --on-dark: var(--white);
   --on-dark-body: rgb(255 255 255 / 0.75);
   --border-soft: rgb(16 29 50 / 0.08);
@@ -119,7 +124,7 @@ body {
 }
 input,
 textarea {
-  caret-color: var(--orange);
+  caret-color: var(--orange-text);
 }
 a {
   color: inherit;
@@ -224,7 +229,7 @@ p {
   font-size: 14px;
   line-height: 1.36;
   font-weight: 600;
-  color: var(--orange);
+  color: var(--orange-text);
 }
 .panel {
   background: var(--white);

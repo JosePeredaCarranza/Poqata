@@ -16,7 +16,7 @@
   padding: 7px 14px;
   border-radius: var(--radius-pill);
   background: rgb(250 171 144 / 0.25);
-  color: var(--orange);
+  color: var(--orange-text);
   font-size: 15px;
   font-weight: 500;
 }

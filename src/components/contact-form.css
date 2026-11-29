@@ -238,7 +238,7 @@
   outline-offset: 3px;
 }
 .form-check a {
-  color: var(--orange);
+  color: var(--orange-text);
   font-weight: 500;
   text-decoration: underline;
 }
@@ -253,12 +253,12 @@
 }
 /* Enviando: bloqueado al 55 % sin cambiar de tamaño. */
 .form-submit:disabled {
-  background-color: var(--orange);
+  background-color: var(--orange-strong);
   color: var(--white);
   opacity: 0.55;
 }
 .form-footnote {
-  color: rgb(16 29 50 / 0.55);
+  color: rgb(16 29 50 / 0.66);
   font-size: 14px;
 }
 

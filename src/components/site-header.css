@@ -143,10 +143,10 @@
 }
 .mobile-menu-links a svg {
   flex: none;
-  color: var(--orange);
+  color: var(--orange-text);
 }
 .mobile-menu-links a[aria-current] {
-  color: var(--orange);
+  color: var(--orange-text);
 }
 .mobile-menu-actions {
   display: flex;
@@ -160,7 +160,7 @@
   width: 100%;
 }
 .mobile-menu-actions p {
-  color: rgb(16 29 50 / 0.6);
+  color: rgb(16 29 50 / 0.66);
   font-size: 14px;
   line-height: 1.4;
   text-align: center;

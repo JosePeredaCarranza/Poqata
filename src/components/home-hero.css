@@ -267,7 +267,7 @@
 }
 .stage-chip-head b {
   margin-right: calc(4 * var(--u));
-  color: var(--orange);
+  color: var(--orange-text);
   font-size: calc(13 * var(--u));
   font-weight: 600;
 }
@@ -294,7 +294,7 @@
   gap: 14px;
 }
 .home-stage-number {
-  color: var(--orange);
+  color: var(--orange-text);
   font-size: 15px;
   font-weight: 600;
   line-height: 1.4;

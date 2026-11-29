@@ -39,7 +39,7 @@
   display: flex;
   gap: 12px;
   margin-top: 32px;
-  color: rgb(16 29 50 / 0.6);
+  color: rgb(16 29 50 / 0.66);
   font-size: 17px;
 }
 .article-featured-meta span + span::before {

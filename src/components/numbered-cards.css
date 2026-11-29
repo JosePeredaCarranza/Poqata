@@ -26,7 +26,7 @@
   font-weight: 600;
 }
 .numbered-index--accent {
-  background: var(--orange);
+  background: var(--orange-strong);
 }
 .numbered-card h3 {
   margin-top: 40px;

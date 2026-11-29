@@ -5,7 +5,15 @@ import type { ReactNode } from "react";
 import localFont from "next/font/local";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { siteDescription, siteName, siteUrl, whatsappUrl } from "@/lib/site";
+import { legalInfo } from "@/lib/published-content";
+import { CookieConsent } from "@/components/cookie-consent";
+import {
+  gaMeasurementId,
+  siteDescription,
+  siteName,
+  siteUrl,
+  whatsappUrl,
+} from "@/lib/site";
 
 const geist = localFont({
   src: "../assets/fonts/Geist-Variable.woff2",
@@ -61,7 +69,8 @@ export default function RootLayout({
           }}
         />
         {children}
-        <SiteFooter />
+        <SiteFooter legal={legalInfo()} />
+        <CookieConsent gaId={gaMeasurementId} />
       </body>
     </html>
   );

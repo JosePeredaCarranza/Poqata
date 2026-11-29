@@ -18,6 +18,7 @@ export type PublishedContent = {
   pages: Page[];
   projects: Project[];
   articles: TechnicalArticle[];
+  legal?: LegalInfo;
   media: {
     filename: string;
     sha256: string;
@@ -27,6 +28,19 @@ export type PublishedContent = {
     height: number;
   }[];
 };
+// Datos del titular (global legalInfo de Payload). Campos vacíos = pendientes.
+export type LegalInfo = {
+  businessName?: string;
+  ruc?: string;
+  fiscalAddress?: string;
+  privacyEmail?: string;
+  dataBankRegistration?: string;
+};
+
+export function legalInfo(): LegalInfo {
+  return publishedContent()?.legal ?? {};
+}
+
 export function publishedContent(): PublishedContent | null {
   const path = process.env.POQATA_PUBLIC_SNAPSHOT_PATH;
   if (!path) return null;

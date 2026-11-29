@@ -1,0 +1,172 @@
+/* Libro de Reclamaciones · Figma 2170:1281. */
+.complaints-page {
+  padding-top: 96px;
+  padding-bottom: var(--section-y);
+}
+.complaints-hero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 96px;
+  margin-top: 32px;
+}
+.complaints-hero h1 {
+  font-size: calc(var(--fs-page) * 1.1);
+  line-height: 1;
+}
+.complaints-hero p {
+  flex: none;
+  width: 520px;
+  color: rgb(16 29 50 / 0.78);
+  font-size: 20px;
+}
+.complaints-row {
+  display: grid;
+  grid-template-columns: 480px 1fr;
+  align-items: start;
+  gap: 96px;
+  margin-top: 72px;
+}
+.complaints-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.complaints-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 32px;
+  border-radius: var(--radius-card);
+  background: var(--white);
+}
+.complaints-eyebrow {
+  color: var(--orange);
+  font-size: 14px;
+  font-weight: 500;
+}
+.complaints-figure {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  color: var(--navy);
+  font-size: 22px;
+  font-weight: 500;
+}
+.complaints-figure strong {
+  font-size: 64px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.complaints-muted {
+  color: rgb(16 29 50 / 0.72);
+  font-size: 16px;
+}
+.complaints-card h2 {
+  font-size: 22px;
+  letter-spacing: 0;
+}
+.complaints-terms {
+  margin: 0;
+}
+.complaints-terms div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-block: 18px;
+  border-top: 1px solid rgb(16 29 50 / 0.1);
+}
+.complaints-terms div:last-child {
+  padding-bottom: 0;
+}
+.complaints-terms dt {
+  color: var(--orange);
+  font-size: 17px;
+  font-weight: 600;
+}
+.complaints-terms dd {
+  margin: 0;
+  color: rgb(16 29 50 / 0.72);
+  font-size: 16px;
+}
+.complaints-provider {
+  padding: 32px 32px 16px;
+  border-radius: var(--radius-card);
+  background: var(--navy-deep);
+  color: var(--white);
+}
+.complaints-provider .complaints-eyebrow {
+  color: var(--peach);
+}
+.complaints-provider dl {
+  margin: 12px 0 0;
+}
+.complaints-provider div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 14px;
+  border-top: 1px solid rgb(255 255 255 / 0.12);
+}
+.complaints-provider dt {
+  color: rgb(255 255 255 / 0.62);
+  font-size: 15px;
+}
+.complaints-provider dd {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  text-align: right;
+}
+.complaints-provider .complaints-pending {
+  color: var(--peach);
+  font-size: 14px;
+}
+.complaints-note {
+  color: rgb(16 29 50 / 0.6);
+  font-size: 14px;
+  line-height: 1.55;
+}
+@media (max-width: 1439px) {
+  .complaints-row {
+    grid-template-columns: 400px 1fr;
+    gap: 48px;
+  }
+}
+@media (max-width: 1199px) {
+  .complaints-page {
+    padding-top: 64px;
+  }
+  .complaints-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  .complaints-hero h1 {
+    font-size: var(--fs-page);
+  }
+  .complaints-hero p {
+    width: auto;
+  }
+  .complaints-row {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    margin-top: 48px;
+  }
+}
+@media (max-width: 699px) {
+  .complaints-page {
+    padding-top: 40px;
+  }
+  .complaints-hero p {
+    font-size: 18px;
+  }
+  .complaints-card,
+  .complaints-provider {
+    padding: 24px;
+  }
+  .complaints-figure strong {
+    font-size: 52px;
+  }
+}

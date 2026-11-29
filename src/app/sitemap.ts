@@ -15,6 +15,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/contacto/",
     "/articulos/",
     "/privacidad/",
+    "/cookies/",
+    "/libro-de-reclamaciones/",
     ...(publishedContent()?.projects || []).map(
       (item) => `/proyectos/${item.slug}/`,
     ),

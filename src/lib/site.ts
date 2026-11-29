@@ -28,3 +28,6 @@ const whatsappNumber = (process.env.WHATSAPP_NUMBER ?? "51932316704").replace(
 export const whatsappUrl = whatsappNumber
   ? `https://wa.me/${whatsappNumber}`
   : null;
+
+// Google Analytics 4: sin GA_MEASUREMENT_ID no se carga nada, aunque se acepte.
+export const gaMeasurementId = (process.env.GA_MEASUREMENT_ID || "").trim() || null;

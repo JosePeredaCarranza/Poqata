@@ -1,0 +1,240 @@
+/* Hoja de reclamación: reutiliza los campos del formulario de contacto. */
+.complaint-form {
+  gap: 40px;
+}
+.complaint-head {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.complaint-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+.complaint-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.complaint-chips span {
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--panel);
+  color: rgb(16 29 50 / 0.8);
+  font-size: 14px;
+  font-weight: 500;
+}
+.complaint-head .form-intro {
+  margin-top: 0;
+}
+.complaint-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 16px;
+  min-width: 0;
+  margin: 0;
+  padding: 32px 0 0;
+  border: 0;
+  border-top: 1px solid rgb(16 29 50 / 0.1);
+}
+.complaint-group > .form-field,
+.complaint-wide,
+.complaint-group-title {
+  grid-column: 1 / -1;
+}
+.complaint-group > .form-field--half {
+  grid-column: auto;
+}
+.complaint-group-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  float: left;
+  width: 100%;
+  margin-bottom: 0;
+  padding: 0;
+  color: var(--navy);
+  font-size: 22px;
+  font-weight: 600;
+}
+.complaint-group-title + * {
+  clear: both;
+}
+.complaint-group-title span {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-pill);
+  background: rgb(250 171 144 / 0.35);
+  color: var(--orange);
+  font-size: 15px;
+}
+.choice-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.choice-label {
+  color: var(--navy);
+  font-size: 15px;
+  font-weight: 500;
+}
+.choice-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.choice {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 18px;
+  border: 1px solid rgb(16 29 50 / 0.14);
+  border-radius: var(--radius-field);
+  background: var(--paper);
+  cursor: pointer;
+  transition:
+    border-color var(--dur-hover) ease,
+    background-color var(--dur-hover) ease;
+}
+.choice input {
+  position: absolute;
+  opacity: 0;
+}
+.choice-radio {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid rgb(16 29 50 / 0.32);
+  border-radius: 50%;
+  background: var(--white);
+  transition:
+    border-color var(--dur-hover) ease,
+    box-shadow var(--dur-hover) ease;
+}
+.choice:has(input:checked) {
+  border: 1.5px solid rgb(198 92 56 / 0.9);
+  padding: 15.5px 17.5px;
+  background: rgb(250 171 144 / 0.16);
+}
+.choice input:checked + .choice-radio {
+  border-color: var(--orange);
+  box-shadow: inset 0 0 0 5px var(--white);
+  background: var(--orange);
+}
+.choice input:focus-visible + .choice-radio {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+.choice-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.choice-title {
+  color: var(--navy);
+  font-size: 17px;
+  font-weight: 500;
+}
+.choice:has(input:checked) .choice-title {
+  font-weight: 600;
+}
+.choice-help {
+  color: rgb(16 29 50 / 0.66);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.complaint-reply {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px 22px;
+  border: 1px dashed rgb(16 29 50 / 0.22);
+  border-radius: var(--radius-field);
+  background: var(--paper);
+}
+.complaint-reply p:first-child {
+  color: var(--navy);
+  font-weight: 500;
+}
+.complaint-reply p:last-child {
+  color: rgb(16 29 50 / 0.66);
+  font-size: 15px;
+}
+.complaint-submit {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.complaint-submit .button {
+  width: 100%;
+}
+
+.complaint-done {
+  align-items: flex-start;
+}
+.complaint-done:focus {
+  outline: none;
+}
+.complaint-done-icon {
+  width: 56px;
+  height: 56px;
+}
+.complaint-done > p {
+  color: rgb(16 29 50 / 0.72);
+}
+.complaint-receipt {
+  width: 100%;
+  margin: 0;
+  padding: 4px 28px;
+  border-radius: 20px;
+  background: var(--paper);
+}
+.complaint-receipt div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 17px;
+}
+.complaint-receipt div + div {
+  border-top: 1px solid rgb(16 29 50 / 0.08);
+}
+.complaint-receipt dt {
+  color: rgb(16 29 50 / 0.65);
+  font-size: 16px;
+}
+.complaint-receipt dd {
+  margin: 0;
+  color: var(--navy);
+  font-weight: 600;
+  text-align: right;
+}
+.complaint-receipt .complaint-number {
+  font-size: 24px;
+}
+@media (max-width: 699px) {
+  .complaint-group,
+  .choice-row {
+    grid-template-columns: 1fr;
+  }
+  .complaint-group-title {
+    font-size: 19px;
+  }
+  .complaint-receipt {
+    padding: 4px 18px;
+  }
+  .complaint-receipt div {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .complaint-receipt dd {
+    text-align: left;
+  }
+}

@@ -428,3 +428,49 @@
     border-top: 1px solid rgb(16 29 50 / 0.08);
   }
 }
+
+/* Entrada del hero (docs/animaciones.md): el mosaico entra escalonado desde
+   translateY(16px) con intervalos no uniformes; las etiquetas llegan después
+   con un leve rebote. Con "reducir movimiento" la regla global lo anula. */
+.mosaic-tile {
+  animation: mosaic-in 520ms var(--ease-out) both;
+}
+.mosaic-tile--main {
+  animation-delay: 60ms;
+}
+.mosaic-tile--web {
+  animation-delay: 120ms;
+}
+.mosaic-tile--app {
+  animation-delay: 170ms;
+}
+.mosaic-tile--need {
+  animation-delay: 240ms;
+}
+.mosaic-tile--options {
+  animation-delay: 300ms;
+}
+.stage-chip {
+  animation: chip-in 560ms cubic-bezier(0.34, 1.36, 0.64, 1) both;
+}
+.stage-chip--2 {
+  animation-delay: 520ms;
+}
+.stage-chip--1 {
+  animation-delay: 600ms;
+}
+.stage-chip--3 {
+  animation-delay: 660ms;
+}
+@keyframes mosaic-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@keyframes chip-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.94);
+  }
+}

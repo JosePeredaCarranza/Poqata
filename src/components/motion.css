@@ -1,0 +1,52 @@
+/* Animaciones del rediseño · docs/animaciones.md.
+   Solo transform / opacity / clip-path; ease-out para entradas.
+   Todo vive bajo html.motion, que solo existe con JS y sin "reducir movimiento". */
+
+/* Método: la línea naranja se llena de 01 a 03 (600 ms) y los nodos se encienden. */
+.motion .process[data-reveal] .process-progress {
+  transform: scaleX(0);
+  transition: transform 600ms var(--ease-out);
+}
+.motion .process[data-reveal].is-visible .process-progress {
+  transform: scaleX(1);
+}
+.motion .process[data-reveal] .process-node {
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+  transition-delay: calc(var(--i) * 280ms);
+}
+.motion .process[data-reveal].is-visible .process-node {
+  border-color: rgb(198 92 56 / 0.35);
+  background: var(--orange);
+  box-shadow: 0 0 0 4px rgb(198 92 56 / 0.2);
+}
+
+/* Servicios: cada fila revela su ilustración de arriba hacia abajo. */
+.motion .service-row[data-reveal] .service-row-visual .media {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 700ms var(--ease-out);
+}
+.motion .service-row[data-reveal].is-visible .service-row-visual .media {
+  clip-path: inset(0);
+}
+
+/* Páginas de servicio: situaciones escalonadas. */
+.motion .numbered-cards[data-reveal] .numbered-card {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 400ms var(--ease-out),
+    transform 400ms var(--ease-out);
+}
+.motion .numbered-cards[data-reveal] .numbered-card:nth-child(2) {
+  transition-delay: 70ms;
+}
+.motion .numbered-cards[data-reveal] .numbered-card:nth-child(3) {
+  transition-delay: 140ms;
+}
+.motion .numbered-cards[data-reveal].is-visible .numbered-card {
+  opacity: 1;
+  transform: none;
+}

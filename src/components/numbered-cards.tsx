@@ -8,7 +8,7 @@ export function NumberedCards({
   items: readonly (readonly [string, string])[];
 }) {
   return (
-    <ol className="numbered-cards">
+    <ol className="numbered-cards" data-reveal>
       {items.map(([title, text], index) => (
         <li key={title} className="numbered-card">
           <span

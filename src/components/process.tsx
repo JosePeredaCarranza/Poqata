@@ -11,7 +11,7 @@ export type ProcessStep = {
 // de 01 a 03 en escritorio; en tablet y móvil solo quedan las tarjetas.
 export function Process({ steps }: { steps: readonly ProcessStep[] }) {
   return (
-    <div className="process">
+    <div className="process" data-reveal>
       <div className="process-track" aria-hidden="true">
         <span className="process-line" />
         <span className="process-progress" />

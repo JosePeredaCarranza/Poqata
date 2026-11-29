@@ -38,6 +38,7 @@ export default function ServicesPage() {
             <section
               key={service.key}
               className={`service-row${index % 2 ? " service-row--reverse" : ""}`}
+              data-reveal
               aria-labelledby={`servicio-${service.slug}`}
             >
               <div className={`service-row-visual service-row-visual--${tones[index]}`}>

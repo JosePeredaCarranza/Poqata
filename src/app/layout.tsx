@@ -7,6 +7,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { legalInfo } from "@/lib/published-content";
 import { CookieConsent } from "@/components/cookie-consent";
+import { Motion } from "@/components/motion";
 import {
   gaMeasurementId,
   siteDescription,
@@ -71,6 +72,7 @@ export default function RootLayout({
         {children}
         <SiteFooter legal={legalInfo()} />
         <CookieConsent gaId={gaMeasurementId} />
+        <Motion />
       </body>
     </html>
   );

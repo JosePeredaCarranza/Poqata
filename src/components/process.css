@@ -22,8 +22,10 @@
   background: rgb(255 255 255 / 0.14);
 }
 /* Avance hasta el nodo 02, como en Figma; la animación lo llena al entrar. */
+/* La línea de avance cubre de 01 a 03; sin animación se ve hasta 02 (Figma). */
 .process-progress {
-  width: calc(var(--col) + 24px);
+  width: calc((var(--col) + 24px) * 2);
+  transform: scaleX(0.5);
   background: var(--orange);
   transform-origin: left;
 }

@@ -1,13 +1,13 @@
 /* Nosotros · Figma 2138:1100. */
 .about-approach-wrap {
-  padding-bottom: 144px;
+  padding-bottom: calc(144 * var(--sc));
 }
 .about-approach {
   display: grid;
-  grid-template-columns: 1fr 420px;
+  grid-template-columns: 1fr calc(420 * var(--sc));
   align-items: center;
-  gap: 80px;
-  padding: 88px 80px;
+  gap: calc(80 * var(--sc));
+  padding: calc(88 * var(--sc)) calc(80 * var(--sc));
   border-radius: var(--radius-block);
   background: var(--navy-deep);
   color: var(--white);
@@ -15,7 +15,7 @@
 .about-approach-text {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: calc(20 * var(--sc));
 }
 .about-approach-text p {
   color: var(--peach);
@@ -30,20 +30,20 @@
 .about-approach-visual {
   --media-skeleton: rgb(255 255 255 / 0.14);
   aspect-ratio: 1;
-  padding: 20px;
+  padding: calc(20 * var(--sc));
   overflow: hidden;
-  border-radius: 28px;
+  border-radius: calc(28 * var(--sc));
   background: var(--orange);
 }
 .about-approach-visual .media {
   width: 100%;
   height: 100%;
-  border-radius: 12px;
+  border-radius: calc(12 * var(--sc));
 }
 .about-principles {
   display: flex;
   flex-direction: column;
-  gap: 48px;
+  gap: calc(48 * var(--sc));
   padding-bottom: var(--section-y);
 }
 .about-collaboration-wrap {
@@ -52,8 +52,8 @@
 .about-collaboration {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 80px;
-  padding-top: 56px;
+  gap: calc(80 * var(--sc));
+  padding-top: calc(56 * var(--sc));
   border-top: 1px solid rgb(16 29 50 / 0.12);
 }
 .about-collaboration h2 {
@@ -61,7 +61,7 @@
 }
 .about-collaboration p {
   color: rgb(16 29 50 / 0.75);
-  font-size: 22px;
+  font-size: max(calc(22 * var(--sc)), 18.4px);
 }
 @media (max-width: 1199px) {
   .about-approach-wrap {

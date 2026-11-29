@@ -3,9 +3,9 @@
   --media-skeleton: rgb(255 255 255 / 0.08);
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  min-height: 580px;
-  padding: 36px;
+  gap: calc(16 * var(--sc));
+  min-height: calc(580 * var(--sc));
+  padding: calc(36 * var(--sc));
   border-radius: var(--radius-block);
   background: var(--navy-deep);
   color: var(--white);
@@ -29,7 +29,7 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 16px;
+  gap: calc(16 * var(--sc));
 }
 .service-card-title {
   font-size: var(--fs-card);
@@ -40,8 +40,8 @@
   display: grid;
   place-items: center;
   flex: none;
-  width: 56px;
-  height: 56px;
+  width: calc(56 * var(--sc));
+  height: calc(56 * var(--sc));
   border-radius: var(--radius-pill);
   background: var(--white);
   color: var(--navy);
@@ -49,15 +49,15 @@
 }
 .service-card-text {
   color: rgb(255 255 255 / 0.76);
-  font-size: 18px;
+  font-size: max(calc(18 * var(--sc)), 16.8px);
   line-height: 1.5;
 }
 .service-card-visual {
   display: block;
-  height: 272px;
-  margin-top: 10px;
+  height: calc(272 * var(--sc));
+  margin-top: calc(10 * var(--sc));
   overflow: hidden;
-  border-radius: 20px;
+  border-radius: calc(20 * var(--sc));
   background: var(--media-skeleton);
 }
 .service-card-visual .media {

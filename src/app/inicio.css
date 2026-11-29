@@ -2,28 +2,28 @@
 .home-services {
   display: flex;
   flex-direction: column;
-  gap: 64px;
-  padding-block: 176px var(--section-y);
+  gap: calc(64 * var(--sc));
+  padding-block: calc(176 * var(--sc)) var(--section-y);
 }
 @media (min-width: 1200px) {
   .home-services .section-header-aside {
-    width: 440px;
+    width: calc(440 * var(--sc));
   }
 }
 .home-service-cards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  gap: calc(24 * var(--sc));
 }
 .home-method {
   display: flex;
   flex-direction: column;
-  gap: 80px;
+  gap: calc(80 * var(--sc));
 }
 .home-projects {
   display: flex;
   flex-direction: column;
-  gap: 56px;
+  gap: calc(56 * var(--sc));
 }
 .home-projects .section-header {
   align-items: center;

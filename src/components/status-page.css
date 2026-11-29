@@ -1,10 +1,10 @@
 /* Estados del sitio: texto a la izquierda e ilustración 520 × 520 a la derecha. */
 .status-page {
   display: grid;
-  grid-template-columns: 1fr 520px;
+  grid-template-columns: 1fr calc(520 * var(--sc));
   align-items: center;
-  gap: 96px;
-  padding-top: 120px;
+  gap: calc(96 * var(--sc));
+  padding-top: calc(120 * var(--sc));
   padding-bottom: var(--section-y);
 }
 .status-text {
@@ -13,7 +13,7 @@
   align-items: flex-start;
 }
 .status-note {
-  padding: 7px 14px;
+  padding: calc(7 * var(--sc)) calc(14 * var(--sc));
   border-radius: var(--radius-pill);
   background: rgb(250 171 144 / 0.25);
   color: var(--orange-text);
@@ -21,25 +21,25 @@
   font-weight: 500;
 }
 .status-text h1 {
-  margin-top: 28px;
+  margin-top: calc(28 * var(--sc));
   line-height: 1.02;
 }
 .status-lead {
-  max-width: 824px;
-  margin-top: 24px;
+  max-width: calc(824 * var(--sc));
+  margin-top: calc(24 * var(--sc));
   color: rgb(16 29 50 / 0.72);
-  font-size: 22px;
+  font-size: max(calc(22 * var(--sc)), 18.4px);
 }
 .status-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
-  margin-top: 44px;
+  gap: calc(16 * var(--sc));
+  margin-top: calc(44 * var(--sc));
 }
 .status-visual {
   --media-skeleton: rgb(255 255 255 / 0.2);
   aspect-ratio: 1;
-  padding: 20px;
+  padding: calc(20 * var(--sc));
   overflow: hidden;
   border-radius: var(--radius-block);
   background: var(--peach);
@@ -51,7 +51,7 @@
 .status-visual .media {
   width: 100%;
   height: 100%;
-  border-radius: 12px;
+  border-radius: calc(12 * var(--sc));
 }
 /* Entrada única de la ilustración al cargar (docs/animaciones.md). */
 @keyframes status-enter {

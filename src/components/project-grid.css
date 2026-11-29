@@ -1,7 +1,7 @@
 .project-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 56px 24px;
+  gap: calc(56 * var(--sc)) calc(24 * var(--sc));
 }
 @media (max-width: 1199px) {
   .project-grid {

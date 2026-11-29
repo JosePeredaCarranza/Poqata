@@ -1,14 +1,14 @@
 /* Libro de Reclamaciones · Figma 2170:1281. */
 .complaints-page {
-  padding-top: 96px;
+  padding-top: calc(96 * var(--sc));
   padding-bottom: var(--section-y);
 }
 .complaints-hero {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 96px;
-  margin-top: 32px;
+  gap: calc(96 * var(--sc));
+  margin-top: calc(32 * var(--sc));
 }
 .complaints-hero h1 {
   font-size: calc(var(--fs-page) * 1.1);
@@ -16,27 +16,27 @@
 }
 .complaints-hero p {
   flex: none;
-  width: 520px;
+  width: calc(520 * var(--sc));
   color: rgb(16 29 50 / 0.78);
-  font-size: 20px;
+  font-size: max(calc(20 * var(--sc)), 17.6px);
 }
 .complaints-row {
   display: grid;
-  grid-template-columns: 480px 1fr;
+  grid-template-columns: calc(480 * var(--sc)) 1fr;
   align-items: start;
-  gap: 96px;
-  margin-top: 72px;
+  gap: calc(96 * var(--sc));
+  margin-top: calc(72 * var(--sc));
 }
 .complaints-aside {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: calc(24 * var(--sc));
 }
 .complaints-card {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 32px;
+  gap: calc(12 * var(--sc));
+  padding: calc(32 * var(--sc));
   border-radius: var(--radius-card);
   background: var(--white);
 }
@@ -48,13 +48,13 @@
 .complaints-figure {
   display: flex;
   align-items: baseline;
-  gap: 12px;
+  gap: calc(12 * var(--sc));
   color: var(--navy);
-  font-size: 22px;
+  font-size: max(calc(22 * var(--sc)), 18.4px);
   font-weight: 500;
 }
 .complaints-figure strong {
-  font-size: 64px;
+  font-size: max(calc(64 * var(--sc)), 35.2px);
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1;
@@ -64,7 +64,7 @@
   font-size: 16px;
 }
 .complaints-card h2 {
-  font-size: 22px;
+  font-size: max(calc(22 * var(--sc)), 18.4px);
   letter-spacing: 0;
 }
 .complaints-terms {
@@ -73,8 +73,8 @@
 .complaints-terms div {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding-block: 18px;
+  gap: calc(6 * var(--sc));
+  padding-block: calc(18 * var(--sc));
   border-top: 1px solid rgb(16 29 50 / 0.1);
 }
 .complaints-terms div:last-child {
@@ -82,7 +82,7 @@
 }
 .complaints-terms dt {
   color: var(--orange-text);
-  font-size: 17px;
+  font-size: max(calc(17 * var(--sc)), 16.4px);
   font-weight: 600;
 }
 .complaints-terms dd {
@@ -91,7 +91,7 @@
   font-size: 16px;
 }
 .complaints-provider {
-  padding: 32px 32px 16px;
+  padding: calc(32 * var(--sc)) calc(32 * var(--sc)) calc(16 * var(--sc));
   border-radius: var(--radius-card);
   background: var(--navy-deep);
   color: var(--white);
@@ -100,13 +100,13 @@
   color: var(--peach);
 }
 .complaints-provider dl {
-  margin: 12px 0 0;
+  margin: calc(12 * var(--sc)) 0 0;
 }
 .complaints-provider div {
   display: flex;
   justify-content: space-between;
-  gap: 16px;
-  padding-block: 14px;
+  gap: calc(16 * var(--sc));
+  padding-block: calc(14 * var(--sc));
   border-top: 1px solid rgb(255 255 255 / 0.12);
 }
 .complaints-provider dt {
@@ -130,8 +130,8 @@
 }
 @media (max-width: 1439px) {
   .complaints-row {
-    grid-template-columns: 400px 1fr;
-    gap: 48px;
+    grid-template-columns: calc(400 * var(--sc)) 1fr;
+    gap: calc(48 * var(--sc));
   }
 }
 @media (max-width: 1199px) {

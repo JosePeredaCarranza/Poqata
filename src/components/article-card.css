@@ -3,7 +3,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: 32px;
+  padding: calc(32 * var(--sc));
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-card);
   background: var(--white);
@@ -15,8 +15,8 @@
   transform: scale(0.98);
 }
 .article-card-title {
-  margin-top: 28px;
-  font-size: 26px;
+  margin-top: calc(28 * var(--sc));
+  font-size: max(calc(26 * var(--sc)), 20px);
   letter-spacing: -0.012em;
   line-height: 1.2;
 }
@@ -31,19 +31,19 @@
 }
 .article-card-title a:focus-visible::after {
   outline: 3px solid var(--orange);
-  outline-offset: 4px;
+  outline-offset: calc(4 * var(--sc));
 }
 .article-card-summary {
-  margin-top: 12px;
+  margin-top: calc(12 * var(--sc));
   color: rgb(16 29 50 / 0.7);
-  font-size: 17px;
+  font-size: max(calc(17 * var(--sc)), 16.4px);
 }
 .article-card-meta {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 28px;
-  padding-top: 18px;
+  margin-top: calc(28 * var(--sc));
+  padding-top: calc(18 * var(--sc));
   border-top: 1px solid rgb(16 29 50 / 0.1);
   color: rgb(16 29 50 / 0.66);
   font-size: 15px;

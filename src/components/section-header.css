@@ -2,21 +2,21 @@
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 40px;
+  gap: calc(40 * var(--sc));
 }
 .section-header h2 {
-  max-width: 760px;
+  max-width: calc(760 * var(--sc));
 }
 .section-header-aside {
   display: flex;
   flex: none;
   flex-direction: column;
   align-items: flex-start;
-  gap: 28px;
-  width: 460px;
+  gap: calc(28 * var(--sc));
+  width: calc(460 * var(--sc));
 }
 .section-header-aside p {
-  font-size: 20px;
+  font-size: max(calc(20 * var(--sc)), 17.6px);
   color: rgb(16 29 50 / 0.7);
 }
 .section--dark .section-header-aside p {

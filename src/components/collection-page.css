@@ -2,18 +2,18 @@
 .collection-body {
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: calc(40 * var(--sc));
   padding-bottom: var(--section-y);
 }
 .collection-list {
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: calc(40 * var(--sc));
 }
 .article-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  gap: calc(24 * var(--sc));
 }
 .article-grid > div,
 .article-grid .article-card {
@@ -23,23 +23,23 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 12px;
-  min-height: 317px;
-  padding: 32px;
+  gap: calc(12 * var(--sc));
+  min-height: calc(317 * var(--sc));
+  padding: calc(32 * var(--sc));
   border: 1.5px dashed rgb(16 29 50 / 0.16);
   border-radius: var(--radius-card);
 }
 .collection-empty h2 {
-  font-size: 24px;
+  font-size: max(calc(24 * var(--sc)), 19.2px);
   letter-spacing: -0.01em;
   line-height: 1.2;
 }
 .collection-empty p {
   color: rgb(16 29 50 / 0.65);
-  font-size: 17px;
+  font-size: max(calc(17 * var(--sc)), 16.4px);
 }
 .collection--proyectos .collection-empty {
-  min-height: 240px;
+  min-height: calc(240 * var(--sc));
   align-items: flex-start;
 }
 @media (max-width: 1199px) {

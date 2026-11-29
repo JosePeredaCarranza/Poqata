@@ -1,13 +1,13 @@
 .tag-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: calc(8 * var(--sc));
   padding: 0;
   list-style: none;
 }
 .tag {
   display: inline-flex;
-  padding: 5px 12px;
+  padding: calc(5 * var(--sc)) calc(12 * var(--sc));
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   color: rgb(16 29 50 / 0.8);

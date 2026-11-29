@@ -1,19 +1,19 @@
 .process {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: calc(28 * var(--sc));
 }
 /* Centros de columna con 24 px de separación: (100% − 48px) / 6 × (2i + 1) + 24px × i. */
 .process-track {
-  --col: calc((100% - 48px) / 3);
+  --col: calc((100% - calc(48 * var(--sc))) / 3);
   --track-start: calc(var(--col) / 2);
   position: relative;
-  height: 20px;
+  height: calc(20 * var(--sc));
 }
 .process-line,
 .process-progress {
   position: absolute;
-  top: 9px;
+  top: calc(9 * var(--sc));
   left: var(--track-start);
   height: 2px;
 }
@@ -24,7 +24,7 @@
 /* Avance hasta el nodo 02, como en Figma; la animación lo llena al entrar. */
 /* La línea de avance cubre de 01 a 03; sin animación se ve hasta 02 (Figma). */
 .process-progress {
-  width: calc((var(--col) + 24px) * 2);
+  width: calc((var(--col) + calc(24 * var(--sc))) * 2);
   transform: scaleX(0.5);
   background: var(--orange);
   transform-origin: left;
@@ -32,10 +32,10 @@
 .process-node {
   position: absolute;
   top: 0;
-  left: calc(var(--track-start) + (var(--col) + 24px) * var(--i));
-  width: 20px;
-  height: 20px;
-  margin-left: -10px;
+  left: calc(var(--track-start) + (var(--col) + calc(24 * var(--sc))) * var(--i));
+  width: calc(20 * var(--sc));
+  height: calc(20 * var(--sc));
+  margin-left: calc(-10 * var(--sc));
   border: 2px solid rgb(255 255 255 / 0.4);
   border-radius: 50%;
   background: var(--navy);
@@ -43,12 +43,12 @@
 .process-node--active {
   border-color: rgb(198 92 56 / 0.35);
   background: var(--orange);
-  box-shadow: 0 0 0 4px rgb(198 92 56 / 0.2);
+  box-shadow: 0 0 0 calc(4 * var(--sc)) rgb(198 92 56 / 0.2);
 }
 .process-steps {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  gap: calc(24 * var(--sc));
   margin: 0;
   padding: 0;
   list-style: none;
@@ -56,36 +56,36 @@
 .process-step {
   display: flex;
   flex-direction: column;
-  padding: 40px;
+  padding: calc(40 * var(--sc));
   border: 1px solid rgb(255 255 255 / 0.09);
   border-radius: var(--radius-card);
   background: rgb(255 255 255 / 0.04);
 }
 .process-number {
   color: var(--peach);
-  font-size: 72px;
+  font-size: max(calc(72 * var(--sc)), 38.4px);
   font-weight: 600;
   letter-spacing: -0.04em;
   line-height: 1;
 }
 .process-step h3 {
-  margin-top: 40px;
+  margin-top: calc(40 * var(--sc));
   color: var(--white);
-  font-size: 36px;
+  font-size: max(calc(36 * var(--sc)), 24px);
   letter-spacing: -0.02em;
   line-height: 1.1;
 }
 .process-step > p {
-  margin-top: 14px;
+  margin-top: calc(14 * var(--sc));
   color: rgb(255 255 255 / 0.74);
-  font-size: 18px;
+  font-size: max(calc(18 * var(--sc)), 16.8px);
 }
 .process-focus {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  margin-top: 36px;
-  padding-top: 20px;
+  gap: calc(6 * var(--sc));
+  margin-top: calc(36 * var(--sc));
+  padding-top: calc(20 * var(--sc));
   border-top: 1px solid rgb(255 255 255 / 0.1);
 }
 .process-focus p {
@@ -96,13 +96,13 @@
 .process-focus .process-focus-label {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: calc(8 * var(--sc));
   color: rgb(255 255 255 / 0.62);
   font-size: 14px;
   font-weight: 500;
 }
 .process-focus-label span {
-  padding: 4px 10px;
+  padding: calc(4 * var(--sc)) calc(10 * var(--sc));
   border-radius: var(--radius-pill);
   background: rgb(250 171 144 / 0.14);
   color: var(--peach);

@@ -7,14 +7,14 @@
 .breadcrumbs ol {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: calc(8 * var(--sc));
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .breadcrumbs li + li::before {
   content: "/";
-  margin-right: 8px;
+  margin-right: calc(8 * var(--sc));
 }
 .breadcrumbs a {
   text-decoration-line: underline;

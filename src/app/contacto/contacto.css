@@ -1,15 +1,15 @@
 /* Contacto · Figma 2142:1152. */
 .contact-page {
-  padding-top: 96px;
+  padding-top: calc(96 * var(--sc));
   padding-bottom: var(--section-y);
 }
 .contact-grid {
   display: grid;
-  grid-template-columns: 624px 720px;
+  grid-template-columns: calc(624 * var(--sc)) calc(720 * var(--sc));
   justify-content: space-between;
   align-items: start;
-  gap: 48px;
-  margin-top: 32px;
+  gap: calc(48 * var(--sc));
+  margin-top: calc(32 * var(--sc));
 }
 .contact-intro {
   display: flex;
@@ -21,16 +21,16 @@
   text-wrap: wrap;
 }
 .contact-lead {
-  margin-top: 24px;
+  margin-top: calc(24 * var(--sc));
   color: rgb(16 29 50 / 0.72);
-  font-size: 22px;
+  font-size: max(calc(22 * var(--sc)), 18.4px);
 }
 .contact-whatsapp {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  margin-top: 48px;
-  padding: 36px;
+  margin-top: calc(48 * var(--sc));
+  padding: calc(36 * var(--sc));
   border-radius: var(--radius-card);
   background: var(--navy-deep);
   color: var(--white);
@@ -41,47 +41,47 @@
   font-weight: 500;
 }
 .contact-whatsapp h2 {
-  margin-top: 14px;
-  font-size: 30px;
+  margin-top: calc(14 * var(--sc));
+  font-size: max(calc(30 * var(--sc)), 21.6px);
   letter-spacing: -0.015em;
   line-height: 1.15;
 }
 .contact-whatsapp-text {
-  margin-top: 14px;
+  margin-top: calc(14 * var(--sc));
   color: rgb(255 255 255 / 0.72);
-  font-size: 17px;
+  font-size: max(calc(17 * var(--sc)), 16.4px);
 }
 .contact-whatsapp .button {
-  margin-top: 30px;
+  margin-top: calc(30 * var(--sc));
 }
 .contact-after {
-  margin-top: 48px;
+  margin-top: calc(48 * var(--sc));
 }
 .contact-after h2 {
-  font-size: 24px;
+  font-size: max(calc(24 * var(--sc)), 19.2px);
   letter-spacing: -0.01em;
   line-height: 1.2;
 }
 .contact-after ol {
-  margin: 20px 0 0;
+  margin: calc(20 * var(--sc)) 0 0;
   padding: 0;
   list-style: none;
 }
 .contact-after li {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding-block: 14px;
+  gap: calc(16 * var(--sc));
+  padding-block: calc(14 * var(--sc));
   border-top: 1px solid rgb(16 29 50 / 0.1);
   color: rgb(16 29 50 / 0.82);
-  font-size: 17px;
+  font-size: max(calc(17 * var(--sc)), 16.4px);
 }
 .contact-after li span {
   display: grid;
   place-items: center;
   flex: none;
-  width: 32px;
-  height: 32px;
+  width: calc(32 * var(--sc));
+  height: calc(32 * var(--sc));
   border-radius: var(--radius-pill);
   background: rgb(250 171 144 / 0.3);
   color: var(--orange-text);

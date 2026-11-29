@@ -20,7 +20,7 @@
 .motion .process[data-reveal].is-visible .process-node {
   border-color: rgb(198 92 56 / 0.35);
   background: var(--orange);
-  box-shadow: 0 0 0 4px rgb(198 92 56 / 0.2);
+  box-shadow: 0 0 0 calc(4 * var(--sc)) rgb(198 92 56 / 0.2);
 }
 
 /* Servicios: cada fila revela su ilustración de arriba hacia abajo. */
@@ -35,7 +35,7 @@
 /* Páginas de servicio: situaciones escalonadas. */
 .motion .numbered-cards[data-reveal] .numbered-card {
   opacity: 0;
-  transform: translateY(16px);
+  transform: translateY(calc(16 * var(--sc)));
   transition:
     opacity 400ms var(--ease-out),
     transform 400ms var(--ease-out);

@@ -2,26 +2,26 @@
 .contact-form {
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  padding: 48px;
+  gap: calc(24 * var(--sc));
+  padding: calc(48 * var(--sc));
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-block);
   background: var(--white);
-  box-shadow: 0 24px 64px -24px rgb(16 29 50 / 0.06);
+  box-shadow: 0 calc(24 * var(--sc)) calc(64 * var(--sc)) calc(-24 * var(--sc)) rgb(16 29 50 / 0.06);
 }
 .contact-form h2 {
-  font-size: 32px;
+  font-size: max(calc(32 * var(--sc)), 22.4px);
   letter-spacing: -0.015em;
   line-height: 1.15;
 }
 .form-intro,
 .contact-form--done > p {
-  margin-top: -8px;
+  margin-top: calc(-8 * var(--sc));
   color: var(--text-muted);
-  font-size: 17px;
+  font-size: max(calc(17 * var(--sc)), 16.4px);
 }
 .form-pending {
-  padding: 12px 16px;
+  padding: calc(12 * var(--sc)) calc(16 * var(--sc));
   border-radius: var(--radius-field);
   background: var(--paper);
   color: var(--text-muted);
@@ -34,8 +34,8 @@
 .form-notice {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  padding: 16px 18px;
+  gap: calc(12 * var(--sc));
+  padding: calc(16 * var(--sc)) calc(18 * var(--sc));
   border: 1px solid;
   border-radius: var(--radius-field);
   animation: form-notice-in 200ms var(--ease-out);
@@ -65,7 +65,7 @@
 }
 .form-notice:focus-visible {
   outline: 3px solid var(--orange);
-  outline-offset: 4px;
+  outline-offset: calc(4 * var(--sc));
 }
 .form-spinner {
   animation: form-spin 900ms linear infinite;
@@ -74,7 +74,7 @@
 .form-fields {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 24px 16px;
+  gap: calc(24 * var(--sc)) calc(16 * var(--sc));
   min-width: 0;
   margin: 0;
   padding: 0;
@@ -83,7 +83,7 @@
 .form-field {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: calc(8 * var(--sc));
   grid-column: 1 / -1;
   min-width: 0;
 }
@@ -100,21 +100,21 @@
 .form-field select,
 .form-field textarea {
   width: 100%;
-  min-height: 56px;
-  padding: 0 18px;
+  min-height: calc(56 * var(--sc));
+  padding: 0 calc(18 * var(--sc));
   border: 1px solid rgb(16 29 50 / 0.14);
   border-radius: var(--radius-icon);
   background: var(--paper);
   color: rgb(16 29 50 / 0.9);
-  font-size: 17px;
+  font-size: max(calc(17 * var(--sc)), 16.4px);
   transition:
     border-color var(--dur-hover) ease,
     box-shadow var(--dur-hover) ease,
     background-color var(--dur-hover) ease;
 }
 .form-field textarea {
-  min-height: 160px;
-  padding-block: 16px;
+  min-height: calc(160 * var(--sc));
+  padding-block: calc(16 * var(--sc));
   line-height: 1.45;
   resize: vertical;
 }
@@ -129,18 +129,18 @@
   outline: none;
   border-color: var(--navy);
   background: var(--white);
-  box-shadow: 0 0 0 4px rgb(198 92 56 / 0.18);
+  box-shadow: 0 0 0 calc(4 * var(--sc)) rgb(198 92 56 / 0.18);
 }
 .form-field [aria-invalid="true"] {
   border: 2px solid var(--error);
-  padding-inline: 17px;
+  padding-inline: calc(17 * var(--sc));
 }
 .form-field [aria-invalid="true"]:focus-visible {
   border-color: var(--error);
-  box-shadow: 0 0 0 4px rgb(176 58 46 / 0.16);
+  box-shadow: 0 0 0 calc(4 * var(--sc)) rgb(176 58 46 / 0.16);
 }
 .form-field textarea[aria-invalid="true"] {
-  padding-block: 15px;
+  padding-block: calc(15 * var(--sc));
 }
 .form-select {
   position: relative;
@@ -148,13 +148,13 @@
 }
 .form-select select {
   appearance: none;
-  padding-right: 48px;
+  padding-right: calc(48 * var(--sc));
   cursor: pointer;
 }
 .form-select svg {
   position: absolute;
   top: 50%;
-  right: 18px;
+  right: calc(18 * var(--sc));
   color: var(--navy);
   transform: translateY(-50%);
   pointer-events: none;
@@ -174,20 +174,20 @@
 }
 .form-contact-hint {
   grid-column: 1 / -1;
-  margin-top: -8px;
+  margin-top: calc(-8 * var(--sc));
 }
 
 .form-consent {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: calc(8 * var(--sc));
   grid-column: 1 / -1;
 }
 .form-check {
   position: relative;
   display: flex;
   align-items: flex-start;
-  gap: 12px;
+  gap: calc(12 * var(--sc));
   color: rgb(16 29 50 / 0.82);
   font-size: 15px;
   line-height: 1.5;
@@ -195,8 +195,8 @@
 }
 .form-check input {
   position: absolute;
-  width: 22px;
-  height: 22px;
+  width: calc(22 * var(--sc));
+  height: calc(22 * var(--sc));
   margin: 0;
   opacity: 0;
   cursor: pointer;
@@ -205,10 +205,10 @@
   display: grid;
   place-items: center;
   flex: none;
-  width: 22px;
-  height: 22px;
+  width: calc(22 * var(--sc));
+  height: calc(22 * var(--sc));
   border: 1.5px solid rgb(16 29 50 / 0.3);
-  border-radius: 6px;
+  border-radius: calc(6 * var(--sc));
   background: var(--white);
   color: var(--white);
   transition:
@@ -246,7 +246,7 @@
 .form-actions {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: calc(24 * var(--sc));
 }
 .form-actions .button {
   width: 100%;
@@ -271,8 +271,8 @@
 .form-success-icon {
   display: grid;
   place-items: center;
-  width: 72px;
-  height: 72px;
+  width: calc(72 * var(--sc));
+  height: calc(72 * var(--sc));
   border-radius: var(--radius-pill);
   background: rgb(46 125 90 / 0.12);
   color: var(--success);

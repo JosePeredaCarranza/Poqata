@@ -1,6 +1,6 @@
 /* Navegación · escritorio 112 px, tablet 88 px, móvil 76 px. */
 .site-header {
-  --header-h: 112px;
+  --header-h: calc(112 * var(--sc));
   position: relative;
   z-index: 30;
   background: var(--paper);
@@ -14,7 +14,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 32px;
+  gap: calc(32 * var(--sc));
   height: var(--header-h);
 }
 .brand {
@@ -24,8 +24,8 @@
 }
 .brand img {
   display: block;
-  width: 159px;
-  height: 64px;
+  width: calc(159 * var(--sc));
+  height: calc(64 * var(--sc));
 }
 .desktop-nav,
 .header-actions {
@@ -33,16 +33,16 @@
   align-items: center;
 }
 .desktop-nav {
-  gap: 44px;
+  gap: calc(44 * var(--sc));
 }
 .header-actions {
-  gap: 28px;
+  gap: calc(28 * var(--sc));
 }
 .desktop-nav a,
 .header-contact {
   display: flex;
   align-items: center;
-  min-height: 44px;
+  min-height: calc(44 * var(--sc));
   color: rgb(16 29 50 / 0.78);
   font-size: 16px;
   font-weight: 500;
@@ -66,8 +66,8 @@
   flex: none;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
+  width: calc(48 * var(--sc));
+  height: calc(48 * var(--sc));
   padding: 0;
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
@@ -105,28 +105,28 @@
 .mobile-menu[hidden] {
   display: none;
   opacity: 0;
-  transform: translateY(-12px);
+  transform: translateY(calc(-12 * var(--sc)));
 }
 @starting-style {
   .mobile-menu {
     opacity: 0;
-    transform: translateY(-12px);
+    transform: translateY(calc(-12 * var(--sc)));
   }
 }
 .mobile-menu-links {
   display: flex;
   flex-direction: column;
   width: 100%;
-  padding-top: 24px;
+  padding-top: calc(24 * var(--sc));
 }
 .mobile-menu-links a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-block: 16px;
+  padding-block: calc(16 * var(--sc));
   border-bottom: 1px solid rgb(16 29 50 / 0.1);
   color: var(--navy);
-  font-size: 32px;
+  font-size: max(calc(32 * var(--sc)), 22.4px);
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.2;
@@ -138,7 +138,7 @@
 @starting-style {
   .mobile-menu-links a {
     opacity: 0;
-    transform: translateY(-8px);
+    transform: translateY(calc(-8 * var(--sc)));
   }
 }
 .mobile-menu-links a svg {
@@ -151,10 +151,10 @@
 .mobile-menu-actions {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: calc(12 * var(--sc));
   width: 100%;
-  padding-top: 40px;
-  padding-bottom: 32px;
+  padding-top: calc(40 * var(--sc));
+  padding-bottom: calc(32 * var(--sc));
 }
 .mobile-menu-actions .button {
   width: 100%;

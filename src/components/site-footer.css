@@ -1,49 +1,49 @@
 /* Pie · Figma 2115:868 (escritorio), 2121:991 (tablet). */
 .site-footer {
-  padding-block: 96px 40px;
+  padding-block: calc(96 * var(--sc)) calc(40 * var(--sc));
   background: var(--navy);
   color: var(--white);
 }
 .footer-inner {
   display: flex;
   flex-direction: column;
-  gap: 56px;
+  gap: calc(56 * var(--sc));
 }
 .footer-row {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 48px;
-  padding-bottom: 56px;
+  gap: calc(48 * var(--sc));
+  padding-bottom: calc(56 * var(--sc));
   border-bottom: 1px solid rgb(255 255 255 / 0.14);
 }
 .footer-brand {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  max-width: 360px;
+  gap: calc(12 * var(--sc));
+  max-width: calc(360 * var(--sc));
 }
 .footer-wordmark {
   align-self: flex-start;
-  font-size: 36px;
+  font-size: max(calc(36 * var(--sc)), 24px);
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.3;
 }
 .footer-brand p {
   color: rgb(255 255 255 / 0.66);
-  font-size: 17px;
+  font-size: max(calc(17 * var(--sc)), 16.4px);
   line-height: 1.5;
 }
 .footer-columns {
   display: flex;
-  gap: 96px;
+  gap: calc(96 * var(--sc));
 }
 .footer-columns nav {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 14px;
+  gap: calc(14 * var(--sc));
 }
 .footer-heading {
   color: var(--peach);
@@ -52,7 +52,7 @@
 }
 .footer-columns a {
   color: rgb(255 255 255 / 0.8);
-  font-size: 17px;
+  font-size: max(calc(17 * var(--sc)), 16.4px);
   line-height: 1.3;
   transition: color var(--dur-hover) ease;
 }
@@ -60,9 +60,9 @@
   display: grid;
   place-items: center;
   flex: none;
-  width: 250px;
-  height: 175px;
-  border-radius: 25px;
+  width: calc(250 * var(--sc));
+  height: calc(175 * var(--sc));
+  border-radius: calc(25 * var(--sc));
   background: var(--white);
   transition: transform var(--dur-press) var(--ease-out);
 }
@@ -71,8 +71,8 @@
 }
 .footer-complaints img {
   display: block;
-  width: 206px;
-  height: 150px;
+  width: calc(206 * var(--sc));
+  height: calc(150 * var(--sc));
   object-fit: contain;
 }
 .footer-legal {
@@ -80,12 +80,12 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px 32px;
+  gap: calc(16 * var(--sc)) calc(32 * var(--sc));
 }
 .footer-holder {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 12px;
+  gap: calc(8 * var(--sc)) calc(12 * var(--sc));
 }
 .footer-holder,
 .footer-legal-links a,
@@ -97,7 +97,7 @@
 .footer-legal-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 28px;
+  gap: calc(10 * var(--sc)) calc(28 * var(--sc));
 }
 .footer-link-button {
   padding: 0;

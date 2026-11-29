@@ -8,8 +8,8 @@
 .project-card-view {
   display: flex;
   width: 100%;
-  height: 443px;
-  padding: 32px 32px 0;
+  height: calc(443 * var(--sc));
+  padding: calc(32 * var(--sc)) calc(32 * var(--sc)) 0;
   overflow: hidden;
   border-radius: var(--radius-card);
   background: var(--panel);
@@ -19,20 +19,20 @@
   flex: 1;
   flex-direction: column;
   overflow: hidden;
-  border-radius: 12px 12px 0 0;
+  border-radius: calc(12 * var(--sc)) calc(12 * var(--sc)) 0 0;
   background: var(--white);
-  box-shadow: 0 16px 40px -12px rgb(16 29 50 / 0.12);
+  box-shadow: 0 calc(16 * var(--sc)) calc(40 * var(--sc)) calc(-12 * var(--sc)) rgb(16 29 50 / 0.12);
   transition: transform 200ms var(--ease-out);
 }
 .project-card-bar {
   display: flex;
-  gap: 6px;
-  padding: 10px 14px;
+  gap: calc(6 * var(--sc));
+  padding: calc(10 * var(--sc)) calc(14 * var(--sc));
   background: var(--paper);
 }
 .project-card-bar i {
-  width: 8px;
-  height: 8px;
+  width: calc(8 * var(--sc));
+  height: calc(8 * var(--sc));
   border-radius: 50%;
   background: rgb(16 29 50 / 0.18);
 }
@@ -41,11 +41,11 @@
   min-height: 0;
 }
 .project-card .tag-list {
-  margin-top: 24px;
+  margin-top: calc(24 * var(--sc));
 }
 .project-card-title {
-  margin-top: 16px;
-  font-size: 30px;
+  margin-top: calc(16 * var(--sc));
+  font-size: max(calc(30 * var(--sc)), 21.6px);
   letter-spacing: -0.02em;
   line-height: 1.15;
 }
@@ -60,20 +60,20 @@
 }
 .project-card-title a:focus-visible::after {
   outline: 3px solid var(--orange);
-  outline-offset: 6px;
+  outline-offset: calc(6 * var(--sc));
 }
 .project-card-summary {
-  margin-top: 10px;
+  margin-top: calc(10 * var(--sc));
   color: rgb(16 29 50 / 0.7);
-  font-size: 18px;
+  font-size: max(calc(18 * var(--sc)), 16.8px);
 }
 .project-card-link {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  margin-top: 20px;
+  gap: calc(8 * var(--sc));
+  margin-top: calc(20 * var(--sc));
   color: var(--orange-text);
-  font-size: 17px;
+  font-size: max(calc(17 * var(--sc)), 16.4px);
   font-weight: 500;
 }
 .project-card-link .arrow {
@@ -81,7 +81,7 @@
 }
 @media (hover: hover) and (pointer: fine) {
   .project-card:hover .project-card-screen {
-    transform: translateY(-6px);
+    transform: translateY(calc(-6 * var(--sc)));
   }
   .project-card:hover .project-card-link .arrow {
     transform: translate(2px, -2px);

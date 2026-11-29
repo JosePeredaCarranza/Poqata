@@ -2,12 +2,12 @@
   position: relative;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: calc(8 * var(--sc));
 }
 .collection-filter button {
   position: relative;
   z-index: 1;
-  padding: 10px 18px;
+  padding: calc(10 * var(--sc)) calc(18 * var(--sc));
   border: 1px solid rgb(16 29 50 / 0.14);
   border-radius: var(--radius-pill);
   background: var(--white);

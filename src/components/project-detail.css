@@ -3,19 +3,19 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding-top: 96px;
-  padding-bottom: 64px;
+  padding-top: calc(96 * var(--sc));
+  padding-bottom: calc(64 * var(--sc));
 }
 .case-hero .tag-list {
-  margin-top: 32px;
+  margin-top: calc(32 * var(--sc));
 }
 .case-hero-row {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 40px;
+  gap: calc(40 * var(--sc));
   width: 100%;
-  margin-top: 24px;
+  margin-top: calc(24 * var(--sc));
 }
 .case-hero h1 {
   font-size: var(--fs-display);
@@ -27,39 +27,39 @@
   flex: none;
   flex-direction: column;
   align-items: flex-start;
-  gap: 24px;
-  width: 520px;
+  gap: calc(24 * var(--sc));
+  width: calc(520 * var(--sc));
 }
 .case-hero-aside p {
   color: rgb(16 29 50 / 0.72);
-  font-size: 20px;
+  font-size: max(calc(20 * var(--sc)), 17.6px);
 }
 
 .case-figure-wrap {
-  padding-bottom: 144px;
+  padding-bottom: calc(144 * var(--sc));
 }
 .case-figure {
   margin: 0;
-  padding: 56px 72px 0;
+  padding: calc(56 * var(--sc)) calc(72 * var(--sc)) 0;
   overflow: hidden;
   border-radius: var(--radius-block);
   background: var(--panel);
 }
 .case-screen {
   overflow: hidden;
-  border-radius: 16px 16px 0 0;
+  border-radius: calc(16 * var(--sc)) calc(16 * var(--sc)) 0 0;
   background: var(--white);
-  box-shadow: 0 24px 60px -20px rgb(16 29 50 / 0.18);
+  box-shadow: 0 calc(24 * var(--sc)) calc(60 * var(--sc)) calc(-20 * var(--sc)) rgb(16 29 50 / 0.18);
 }
 .case-screen-bar {
   display: flex;
-  gap: 7px;
-  padding: 14px 18px;
+  gap: calc(7 * var(--sc));
+  padding: calc(14 * var(--sc)) calc(18 * var(--sc));
   background: var(--paper);
 }
 .case-screen-bar i {
-  width: 10px;
-  height: 10px;
+  width: calc(10 * var(--sc));
+  height: calc(10 * var(--sc));
   border-radius: 50%;
   background: rgb(16 29 50 / 0.18);
 }
@@ -69,7 +69,7 @@
 
 .case-label {
   display: flex;
-  gap: 10px;
+  gap: calc(10 * var(--sc));
   color: rgb(16 29 50 / 0.66);
   font-size: 16px;
   font-weight: 500;
@@ -85,27 +85,27 @@
   color: var(--peach);
 }
 .case-statement {
-  font-size: 40px;
+  font-size: max(calc(40 * var(--sc)), 25.6px);
   letter-spacing: -0.018em;
   line-height: 1.2;
 }
 
 .case-context {
   display: grid;
-  grid-template-columns: 1fr 440px;
+  grid-template-columns: 1fr calc(440 * var(--sc));
   align-items: start;
-  gap: 96px;
-  padding-bottom: 144px;
+  gap: calc(96 * var(--sc));
+  padding-bottom: calc(144 * var(--sc));
 }
 .case-context-text,
 .case-evidence-text {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: calc(20 * var(--sc));
 }
 .case-facts {
   margin: 0;
-  padding: 12px 32px;
+  padding: calc(12 * var(--sc)) calc(32 * var(--sc));
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-card);
   background: var(--white);
@@ -113,8 +113,8 @@
 .case-facts div {
   display: flex;
   justify-content: space-between;
-  gap: 24px;
-  padding-block: 18px;
+  gap: calc(24 * var(--sc));
+  padding-block: calc(18 * var(--sc));
 }
 .case-facts div + div {
   border-top: 1px solid var(--border-soft);
@@ -144,13 +144,13 @@
 }
 
 .case-developed {
-  padding-block: 128px;
+  padding-block: calc(128 * var(--sc));
 }
 .case-developed-row {
   display: grid;
-  grid-template-columns: 440px 1fr;
+  grid-template-columns: calc(440 * var(--sc)) 1fr;
   align-items: center;
-  gap: 96px;
+  gap: calc(96 * var(--sc));
 }
 .case-developed-row--text {
   grid-template-columns: 1fr;
@@ -158,22 +158,22 @@
 .case-phone-panel {
   display: grid;
   place-items: center;
-  height: 640px;
+  height: calc(640 * var(--sc));
   border-radius: var(--radius-block);
   background: var(--navy-deep);
 }
 .case-phone {
-  width: 280px;
-  height: 580px;
+  width: calc(280 * var(--sc));
+  height: calc(580 * var(--sc));
   overflow: hidden;
-  border: 8px solid var(--white);
-  border-radius: 40px;
+  border: calc(8 * var(--sc)) solid var(--white);
+  border-radius: calc(40 * var(--sc));
   background: var(--white);
-  box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.35);
+  box-shadow: 0 calc(30 * var(--sc)) calc(60 * var(--sc)) calc(-20 * var(--sc)) rgb(0 0 0 / 0.35);
 }
 .case-phone .media {
   height: 100%;
-  border-radius: 32px;
+  border-radius: calc(32 * var(--sc));
 }
 .case-developed-text {
   display: flex;
@@ -181,15 +181,15 @@
   align-items: flex-start;
 }
 .case-developed-text h2 {
-  margin-top: 20px;
-  font-size: 44px;
+  margin-top: calc(20 * var(--sc));
+  font-size: max(calc(44 * var(--sc)), 27.2px);
   letter-spacing: -0.022em;
   line-height: 1.1;
 }
 .case-developed-body {
-  margin-top: 16px;
+  margin-top: calc(16 * var(--sc));
   color: rgb(255 255 255 / 0.62);
-  font-size: 18px;
+  font-size: max(calc(18 * var(--sc)), 16.8px);
   line-height: 1.55;
 }
 .case-developed-body p,
@@ -199,19 +199,19 @@
 .case-features {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+  gap: calc(16 * var(--sc));
   width: 100%;
-  margin: 40px 0 0;
+  margin: calc(40 * var(--sc)) 0 0;
   padding: 0;
   list-style: none;
 }
 .case-features li {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 10px 18px 10px 10px;
+  gap: calc(14 * var(--sc));
+  padding: calc(10 * var(--sc)) calc(18 * var(--sc)) calc(10 * var(--sc)) calc(10 * var(--sc));
   border: 1px solid rgb(255 255 255 / 0.1);
-  border-radius: 18px;
+  border-radius: calc(18 * var(--sc));
   background: rgb(255 255 255 / 0.05);
   color: var(--white);
   font-size: 16px;
@@ -222,21 +222,21 @@
   display: grid;
   place-items: center;
   flex: none;
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
+  width: calc(40 * var(--sc));
+  height: calc(40 * var(--sc));
+  border-radius: calc(12 * var(--sc));
   background: var(--orange);
 }
 
 .case-evidence {
   display: grid;
-  grid-template-columns: 1fr 640px;
+  grid-template-columns: 1fr calc(640 * var(--sc));
   align-items: start;
-  gap: 96px;
-  padding-block: 144px;
+  gap: calc(96 * var(--sc));
+  padding-block: calc(144 * var(--sc));
 }
 .case-evidence-box {
-  padding: 36px;
+  padding: calc(36 * var(--sc));
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-card);
   background: var(--white);
@@ -248,7 +248,7 @@
 .case-others {
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: calc(40 * var(--sc));
   padding-bottom: var(--section-y);
 }
 .case-others .section-header {

@@ -1,7 +1,7 @@
 /* Hero de Inicio. El mosaico se dibuja en una retícula lógica (1536 px en
    escritorio, 1008 en tablet, 360 en móvil) escalada con --u = 1 px lógico. */
 .home-hero {
-  padding-top: 104px;
+  padding-top: calc(104 * var(--sc));
 }
 .home-hero-copy {
   display: flex;
@@ -13,7 +13,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: calc(4 * var(--sc));
   font-size: var(--fs-display);
   letter-spacing: -0.035em;
   line-height: 1;
@@ -21,11 +21,11 @@
 .home-hero-line {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: calc(24 * var(--sc));
 }
 .home-hero-pill {
   display: inline-flex;
-  padding: 18px 40px;
+  padding: calc(18 * var(--sc)) calc(40 * var(--sc));
   border-radius: var(--radius-pill);
   background: var(--orange);
   color: var(--white);
@@ -40,8 +40,8 @@
   }
 }
 .home-hero-support {
-  max-width: 640px;
-  margin-top: 36px;
+  max-width: calc(640 * var(--sc));
+  margin-top: calc(36 * var(--sc));
   color: rgb(16 29 50 / 0.72);
   font-size: var(--fs-lead);
 }
@@ -49,16 +49,16 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 16px;
-  margin-top: 44px;
+  gap: calc(16 * var(--sc));
+  margin-top: calc(44 * var(--sc));
 }
 
 /* Mosaico */
 .home-mosaic-frame {
   --mosaic-w: 1536;
   container-type: inline-size;
-  width: min(1536px, 100% - 2 * var(--gutter));
-  margin: 112px auto 0;
+  width: min(calc(1536 * var(--sc)), 100% - 2 * var(--gutter));
+  margin: calc(112 * var(--sc)) auto 0;
 }
 .home-mosaic {
   --u: calc(100cqw / var(--mosaic-w));
@@ -244,7 +244,7 @@
   padding: calc(14 * var(--u)) calc(16 * var(--u));
   border-radius: calc(16 * var(--u));
   background: var(--white);
-  box-shadow: 0 12px 32px -8px rgb(16 29 50 / 0.14);
+  box-shadow: 0 calc(12 * var(--sc)) calc(32 * var(--sc)) calc(-8 * var(--sc)) rgb(16 29 50 / 0.14);
   text-align: left;
 }
 .stage-chip--1 {
@@ -291,7 +291,7 @@
 .home-stages li {
   display: flex;
   align-items: flex-start;
-  gap: 14px;
+  gap: calc(14 * var(--sc));
 }
 .home-stage-number {
   color: var(--orange-text);

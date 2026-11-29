@@ -1,49 +1,49 @@
 .page-hero {
-  padding-top: 96px;
-  padding-bottom: 104px;
+  padding-top: calc(96 * var(--sc));
+  padding-bottom: calc(104 * var(--sc));
 }
 .page-hero-row {
-  margin-top: 32px;
+  margin-top: calc(32 * var(--sc));
 }
 .page-hero-text {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 28px;
+  gap: calc(28 * var(--sc));
 }
 .page-hero h1 {
-  max-width: 880px;
+  max-width: calc(880 * var(--sc));
   line-height: 1;
 }
 .page-hero-intro {
-  max-width: 640px;
+  max-width: calc(640 * var(--sc));
   color: rgb(16 29 50 / 0.72);
-  font-size: 24px;
+  font-size: max(calc(24 * var(--sc)), 19.2px);
   line-height: 1.45;
 }
 .page-hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
-  margin-top: 16px;
+  gap: calc(16 * var(--sc));
+  margin-top: calc(16 * var(--sc));
 }
 /* Con visual: texto (680) e ilustración (680 × 480) en dos columnas. */
 .page-hero--visual {
-  padding-top: 88px;
-  padding-bottom: 120px;
+  padding-top: calc(88 * var(--sc));
+  padding-bottom: calc(120 * var(--sc));
 }
 .page-hero--visual .page-hero-row {
   display: grid;
-  grid-template-columns: 1fr 680px;
+  grid-template-columns: 1fr calc(680 * var(--sc));
   align-items: center;
-  gap: 80px;
-  margin-top: 40px;
+  gap: calc(80 * var(--sc));
+  margin-top: calc(40 * var(--sc));
 }
 .page-hero--visual .page-hero-intro {
-  font-size: 22px;
+  font-size: max(calc(22 * var(--sc)), 18.4px);
 }
 .page-hero-visual {
-  height: 480px;
+  height: calc(480 * var(--sc));
 }
 /* Dividido: título (1000) a la izquierda y bajada (420) abajo a la derecha. */
 @media (min-width: 1200px) {
@@ -51,17 +51,17 @@
     flex-direction: row;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 20px;
+    gap: calc(20 * var(--sc));
   }
   .page-hero--split h1 {
-    flex: 1 1 1000px;
-    max-width: 1000px;
+    flex: 1 1 calc(1000 * var(--sc));
+    max-width: calc(1000 * var(--sc));
     line-height: 1.02;
   }
   .page-hero--split .page-hero-intro {
     flex: none;
-    width: 420px;
-    font-size: 20px;
+    width: calc(420 * var(--sc));
+    font-size: max(calc(20 * var(--sc)), 17.6px);
     line-height: 1.5;
   }
 }

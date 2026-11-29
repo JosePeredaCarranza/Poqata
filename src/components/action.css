@@ -4,14 +4,14 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  min-height: 58px;
-  padding: 17px 27px;
+  gap: calc(12 * var(--sc));
+  min-height: calc(58 * var(--sc));
+  padding: calc(17 * var(--sc)) calc(27 * var(--sc));
   border: 1px solid transparent;
   border-radius: var(--radius-pill);
   background: var(--orange-strong);
   color: var(--white);
-  font-size: 17px;
+  font-size: max(calc(17 * var(--sc)), 16.4px);
   font-weight: 500;
   line-height: 1.3;
   text-align: center;

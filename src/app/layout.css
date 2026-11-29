@@ -1,9 +1,9 @@
 .skip-link {
   position: fixed;
   z-index: 50;
-  top: 8px;
-  left: 8px;
-  padding: 12px 18px;
+  top: calc(8 * var(--sc));
+  left: calc(8 * var(--sc));
+  padding: calc(12 * var(--sc)) calc(18 * var(--sc));
   background: var(--ink);
   color: white;
   transform: translateY(-150%);

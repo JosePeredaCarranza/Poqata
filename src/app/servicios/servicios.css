@@ -5,29 +5,29 @@
 .service-rows {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: calc(24 * var(--sc));
   padding-bottom: var(--section-y);
 }
 .service-row {
   display: grid;
-  grid-template-columns: 640px 1fr;
+  grid-template-columns: calc(640 * var(--sc)) 1fr;
   align-items: center;
-  gap: 64px;
-  padding: 24px 64px 24px 24px;
+  gap: calc(64 * var(--sc));
+  padding: calc(24 * var(--sc)) calc(64 * var(--sc)) calc(24 * var(--sc)) calc(24 * var(--sc));
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-block);
   background: var(--white);
 }
 .service-row--reverse {
-  grid-template-columns: 1fr 640px;
-  padding: 24px 24px 24px 64px;
+  grid-template-columns: 1fr calc(640 * var(--sc));
+  padding: calc(24 * var(--sc)) calc(24 * var(--sc)) calc(24 * var(--sc)) calc(64 * var(--sc));
 }
 .service-row--reverse .service-row-visual {
   order: 2;
 }
 .service-row-visual {
-  height: 440px;
-  padding: 20px;
+  height: calc(440 * var(--sc));
+  padding: calc(20 * var(--sc));
   overflow: hidden;
   border-radius: var(--radius-card);
   background: var(--navy-deep);
@@ -54,25 +54,25 @@
 }
 .service-row-number {
   color: var(--orange-text);
-  font-size: 18px;
+  font-size: max(calc(18 * var(--sc)), 16.8px);
   font-weight: 600;
 }
 .service-row-content h2 {
-  margin-top: 16px;
+  margin-top: calc(16 * var(--sc));
   line-height: 1.05;
 }
 .service-row-facts {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 32px;
+  gap: calc(32 * var(--sc));
   width: 100%;
-  margin-top: 36px;
+  margin-top: calc(36 * var(--sc));
 }
 .service-row-facts div {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding-top: 16px;
+  gap: calc(10 * var(--sc));
+  padding-top: calc(16 * var(--sc));
   border-top: 1px solid rgb(16 29 50 / 0.12);
 }
 .service-row-facts dt {
@@ -83,11 +83,11 @@
 .service-row-facts dd {
   margin: 0;
   color: rgb(16 29 50 / 0.85);
-  font-size: 18px;
+  font-size: max(calc(18 * var(--sc)), 16.8px);
   line-height: 1.5;
 }
 .service-row-content .button {
-  margin-top: 40px;
+  margin-top: calc(40 * var(--sc));
 }
 @media (max-width: 1199px) {
   .services-page .page-hero h1 {

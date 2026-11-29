@@ -6,15 +6,15 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 48px;
-  padding: 128px 40px;
-  border-radius: 40px;
+  gap: calc(48 * var(--sc));
+  padding: calc(128 * var(--sc)) calc(40 * var(--sc));
+  border-radius: calc(40 * var(--sc));
   background: var(--navy-deep);
   color: var(--white);
   text-align: center;
 }
 .contact-band h2 {
-  max-width: 1080px;
+  max-width: calc(1080 * var(--sc));
   line-height: 1.14;
 }
 .contact-band-pill {
@@ -26,15 +26,15 @@
   line-height: 1.04;
 }
 .contact-band-inner > .lead {
-  max-width: 640px;
-  margin-top: -24px;
+  max-width: calc(640 * var(--sc));
+  margin-top: calc(-24 * var(--sc));
   color: var(--on-dark-body);
 }
 .contact-band-actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 16px;
+  gap: calc(16 * var(--sc));
 }
 @media (max-width: 1199px) {
   .contact-band-inner {

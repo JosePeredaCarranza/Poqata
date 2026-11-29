@@ -1,27 +1,27 @@
 .public-rich-text {
-  margin-top: 30px;
+  margin-top: calc(30 * var(--sc));
 }
 .public-rich-text p,
 .public-rich-text ul,
 .public-rich-text ol,
 .public-rich-text blockquote {
-  margin-block: 20px;
+  margin-block: calc(20 * var(--sc));
   line-height: 1.6;
 }
 .public-rich-text h2,
 .public-rich-text h3 {
-  margin-block: 36px 20px;
+  margin-block: calc(36 * var(--sc)) calc(20 * var(--sc));
 }
 .public-rich-text a {
   color: var(--accent);
   text-decoration: underline;
 }
 .public-rich-text blockquote {
-  padding-left: 24px;
+  padding-left: calc(24 * var(--sc));
   border-left: 1px solid var(--line);
 }
 .public-rich-text code {
   background: var(--soft);
-  padding: 2px 5px;
+  padding: 2px calc(5 * var(--sc));
   border-radius: 3px;
 }

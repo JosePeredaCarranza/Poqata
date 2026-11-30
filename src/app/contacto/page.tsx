@@ -8,7 +8,7 @@ import "./contacto.css";
 
 export const metadata = pageMetadata(
   "Contacto",
-  "Cuéntanos la necesidad de software de tu negocio. No necesitas una especificación técnica.",
+  "Cuéntanos la necesidad de software de tu negocio con tus propias palabras.",
   "/contacto",
 );
 

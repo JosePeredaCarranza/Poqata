@@ -126,7 +126,7 @@ export function CookieConsent({ gaId }: { gaId: string | null }) {
           <h2 id="cookie-banner-title">Usamos cookies</h2>
           <p>
             Usamos Google Analytics para saber qué páginas se visitan y mejorar
-            el sitio. Solo lo activamos si aceptas. Más detalles en la{" "}
+            el sitio. Lo activamos si aceptas. Más detalles en la{" "}
             <Link href="/cookies">Política de cookies</Link>.
           </p>
           <div className="cookie-actions">
@@ -196,8 +196,7 @@ export function CookieConsent({ gaId }: { gaId: string | null }) {
                 Necesarias <span>Siempre activas</span>
               </p>
               <p>
-                Recuerdan tu elección sobre cookies. Sin ellas el sitio no
-                funciona como debe.
+                Recuerdan tu elección sobre cookies.
               </p>
             </div>
             <button

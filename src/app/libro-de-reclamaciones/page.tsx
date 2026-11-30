@@ -51,14 +51,13 @@ export default function ComplaintsBookPage() {
               <div>
                 <dt>Reclamo</dt>
                 <dd>
-                  No estás conforme con el servicio o producto que contrataste.
+                  Disconformidad con el servicio o producto que contrataste.
                 </dd>
               </div>
               <div>
                 <dt>Queja</dt>
                 <dd>
-                  Te molestó la atención que recibiste, sin relación directa con
-                  lo contratado.
+                  Malestar por la atención que recibiste.
                 </dd>
               </div>
             </dl>

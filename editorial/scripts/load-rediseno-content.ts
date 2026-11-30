@@ -96,8 +96,7 @@ async function page(key: string, content: string) {
   });
 }
 
-const waiting =
-  "Pronto compartiremos los resultados de este proyecto, cuando el cliente los confirme.";
+const waiting = "";
 
 await project({
   slug: "mannucci",
@@ -191,6 +190,15 @@ await page(
 await page(
   "servicios",
   "Cada solución la definimos contigo, según lo que tu negocio necesita.",
+);
+
+await page(
+  "nosotros",
+  "Desarrollamos soluciones digitales a medida para empresas. Empezamos por entender el problema; la tecnología viene después.",
+);
+await page(
+  "contacto",
+  "Cuéntanos tu necesidad con tus palabras, por formulario o por WhatsApp.",
 );
 
 console.log("Contenido del rediseño cargado y publicado.");

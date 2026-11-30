@@ -236,7 +236,7 @@ export async function captureSnapshot(
       context: doc.context,
       developed: "",
       developedBody: normalizeRichText(doc.developed),
-      evidence: doc.evidence,
+      evidence: doc.evidence || "",
       ...(await projectExtras(doc)),
       updatedAt: doc.updatedAt,
     });

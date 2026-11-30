@@ -35,7 +35,7 @@ const rights = [
   ["Rectificación", "Corregir datos inexactos o incompletos."],
   [
     "Cancelación",
-    "Pedir que eliminemos tus datos cuando ya no sean necesarios.",
+    "Pedir que eliminemos tus datos.",
   ],
   ["Oposición", "Oponerte a que usemos tus datos para un fin concreto."],
   ["Portabilidad", "Recibir tus datos en un formato de uso común."],
@@ -94,11 +94,10 @@ export default function PrivacyPage() {
             ],
             [
               "Navegación:",
-              "páginas visitadas, tipo de dispositivo y ubicación aproximada, mediante Google Analytics y solo si aceptas las cookies analíticas.",
+              "páginas visitadas, tipo de dispositivo y ubicación aproximada, mediante Google Analytics, cuando aceptas las cookies analíticas.",
             ],
           ]}
         />
-        <p>No pedimos datos sensibles ni datos bancarios a través del sitio.</p>
       </LegalSection>
 
       <LegalSection id="finalidades" number={3} title={sections[2].title}>
@@ -130,10 +129,6 @@ export default function PrivacyPage() {
             ],
           ]}
         />
-        <p>
-          No vendemos tus datos ni los usamos para enviarte publicidad sin tu
-          permiso.
-        </p>
       </LegalSection>
 
       <LegalSection id="conservacion" number={4} title={sections[3].title}>
@@ -158,8 +153,7 @@ export default function PrivacyPage() {
 
       <LegalSection id="destinatarios" number={5} title={sections[4].title}>
         <p>
-          Solo con los proveedores que necesitamos para que el sitio funcione,
-          con contrato y medidas de seguridad:
+          Con los proveedores que hacen funcionar el sitio, bajo contrato y con medidas de seguridad:
         </p>
         <LegalList
           items={[
@@ -169,15 +163,14 @@ export default function PrivacyPage() {
             ],
             [
               "Google:",
-              "medición de visitas con Google Analytics, solo si lo aceptas.",
+              "medición de visitas con Google Analytics, si lo aceptas.",
             ],
           ]}
         />
         <p>
           Estos proveedores pueden guardar datos fuera del Perú, por ejemplo en
           Estados Unidos. En esos casos aplicamos las garantías que exige la ley
-          para la transferencia internacional. Solo entregamos datos a una
-          autoridad cuando la ley lo exige.
+          para la transferencia internacional.
         </p>
       </LegalSection>
 
@@ -196,16 +189,14 @@ export default function PrivacyPage() {
           Te responderemos dentro de los plazos que fija la ley.
         </p>
         <LegalNote>
-          Si no estás conforme con nuestra respuesta, puedes presentar una
-          reclamación ante la Autoridad Nacional de Protección de Datos
+          También puedes acudir a la Autoridad Nacional de Protección de Datos
           Personales del Ministerio de Justicia y Derechos Humanos.
         </LegalNote>
       </LegalSection>
 
       <LegalSection id="cookies" number={7} title={sections[6].title}>
         <p>
-          Usamos una cookie necesaria para recordar tu elección y, solo si las
-          aceptas, cookies de Google Analytics para medir visitas. El detalle
+          Usamos una cookie necesaria para recordar tu elección y, si las aceptas, cookies de Google Analytics para medir visitas. El detalle
           está en la <Link href="/cookies">Política de cookies</Link>.
         </p>
         <CookieSettingsButton variant="secondary" />

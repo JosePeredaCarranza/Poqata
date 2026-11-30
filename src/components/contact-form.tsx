@@ -92,7 +92,7 @@ const textFields = [
   ["name", "Nombre *", "Tu nombre", "text", "name", 120],
   [
     "email",
-    "Correo electrónico (opcional)",
+    "Correo electrónico",
     "tu@empresa.com",
     "email",
     "email",
@@ -100,7 +100,7 @@ const textFields = [
   ],
   [
     "phone",
-    "Teléfono (opcional)",
+    "Teléfono o WhatsApp",
     "+51 · Número de contacto",
     "tel",
     "tel",
@@ -153,6 +153,22 @@ export function ContactForm({ whatsappUrl }: { whatsappUrl: string | null }) {
       form.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       return;
     }
+    if (!deliveryEnabled && whatsappUrl) {
+      const lines = [
+        `Hola, soy ${inquiry.name.trim()}${inquiry.company.trim() ? ` de ${inquiry.company.trim()}` : ""}.`,
+        inquiry.service ? `Me interesa: ${inquiry.service}.` : "",
+        inquiry.need.trim(),
+        inquiry.email.trim() ? `Correo: ${inquiry.email.trim()}` : "",
+        inquiry.phone.trim() ? `Teléfono: ${inquiry.phone.trim()}` : "",
+      ].filter(Boolean);
+      window.open(
+        `${whatsappUrl}?text=${encodeURIComponent(lines.join("\n"))}`,
+        "_blank",
+        "noopener",
+      );
+      setState("idle");
+      return;
+    }
     setState("sending");
     try {
       const receipt = await deliverInquiry(inquiry);
@@ -184,10 +200,7 @@ export function ContactForm({ whatsappUrl }: { whatsappUrl: string | null }) {
           </svg>
         </span>
         <h2>Recibimos tu consulta</h2>
-        <p>
-          La solicitud fue aceptada para envío. Esto no confirma que ya haya
-          sido leída; te responderemos por el medio que indicaste.
-        </p>
+        <p>Te responderemos por el medio que indicaste.</p>
         <button
           type="button"
           className={buttonClass("secondary")}
@@ -214,15 +227,6 @@ export function ContactForm({ whatsappUrl }: { whatsappUrl: string | null }) {
       data-state={state}
     >
       <h2>Escribe tu consulta</h2>
-      <p className="form-intro">
-        Indica tu nombre, la necesidad y al menos un medio de contacto.
-      </p>
-      {!deliveryEnabled && state === "idle" && (
-        <p className="form-pending">
-          El envío en línea se habilitará pronto. Si lo intentas ahora,
-          conservaremos lo que escribas.
-        </p>
-      )}
       <div aria-live="polite" className="form-notice-slot">
         {state === "invalid" && (
           <div className="form-notice form-notice--error">
@@ -233,10 +237,7 @@ export function ContactForm({ whatsappUrl }: { whatsappUrl: string | null }) {
         {sending && (
           <div className="form-notice form-notice--info">
             {icons.spinner}
-            <p>
-              Estamos enviando tu consulta. No cierres esta página ni la envíes
-              de nuevo.
-            </p>
+            <p>Enviando tu consulta…</p>
           </div>
         )}
         {state === "failed" && (
@@ -248,8 +249,8 @@ export function ContactForm({ whatsappUrl }: { whatsappUrl: string | null }) {
           >
             {icons.warning}
             <p>
-              No pudimos confirmar el envío. Conservamos lo que escribiste para
-              que lo intentes otra vez.
+              No pudimos enviar tu consulta. Tu mensaje sigue aquí para que lo
+              intentes de nuevo.
             </p>
           </div>
         )}
@@ -275,7 +276,7 @@ export function ContactForm({ whatsappUrl }: { whatsappUrl: string | null }) {
                     aria-invalid={!!error || undefined}
                     aria-describedby={describedBy(
                       error && `error-${key}`,
-                      contactHint && "contact-method-hint",
+                      contactHint && errors.contact && "contact-method-hint",
                     )}
                   />
                   {error && (
@@ -284,12 +285,12 @@ export function ContactForm({ whatsappUrl }: { whatsappUrl: string | null }) {
                     </p>
                   )}
                 </div>
-                {key === "phone" && (
+                {key === "phone" && errors.contact && (
                   <p
                     id="contact-method-hint"
                     className={`field-hint form-contact-hint${errors.contact ? " field-hint--error" : ""}`}
                   >
-                    Completa al menos uno: correo electrónico o teléfono.
+                    Déjanos un correo o un teléfono para responderte.
                   </p>
                 )}
               </Fragment>
@@ -300,7 +301,7 @@ export function ContactForm({ whatsappUrl }: { whatsappUrl: string | null }) {
           <label htmlFor="contact-service">Servicio (opcional)</label>
           <span className="form-select">
             <select id="contact-service" name="service" defaultValue="">
-              <option value="">No estoy seguro de cuál necesito</option>
+              <option value="">Aún no lo sé</option>
               {services.map((service) => (
                 <option key={service.key} value={service.key}>
                   {service.name}
@@ -388,7 +389,9 @@ export function ContactForm({ whatsappUrl }: { whatsappUrl: string | null }) {
               ? "Corregir campos"
               : state === "failed"
                 ? "Reintentar"
-                : "Enviar consulta"}
+                : !deliveryEnabled && whatsappUrl
+                  ? "Enviar por WhatsApp"
+                  : "Enviar consulta"}
           {!sending && <Arrow />}
         </button>
         {state === "failed" && (
@@ -397,10 +400,6 @@ export function ContactForm({ whatsappUrl }: { whatsappUrl: string | null }) {
           </WhatsAppAction>
         )}
       </div>
-      <p className="form-footnote">
-        No se genera una cotización ni se confirma entrega al correo
-        automáticamente.
-      </p>
       <noscript>
         <p className="form-footnote">
           Activa JavaScript para validar y enviar el formulario.

@@ -39,13 +39,13 @@
     "name": "Nosotros",
     "route": "/nosotros",
     "fieldKey": "intro",
-    "initialContent": "Somos una marca dedicada al desarrollo de soluciones digitales a medida para empresas. El trabajo comienza entendiendo el problema, no imponiendo una tecnología."
+    "initialContent": "Desarrollamos soluciones digitales a medida para empresas. Empezamos por entender el problema; la tecnología viene después."
   },
   {
     "key": "contacto",
     "name": "Contacto",
     "route": "/contacto",
     "fieldKey": "intro",
-    "initialContent": "No necesitas una especificación técnica. Describe tu necesidad y elige formulario o WhatsApp."
+    "initialContent": "Cuéntanos tu necesidad con tus palabras, por formulario o por WhatsApp."
   }
 ]

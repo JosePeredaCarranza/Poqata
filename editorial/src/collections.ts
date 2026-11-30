@@ -310,9 +310,9 @@ export const Projects: CollectionConfig = {
     },
     {
       name: "evidence",
-      label: "Evidencia y límites",
+      label: "Resultados",
       type: "textarea",
-      required: true,
+      // Opcional: si está vacío, la sección "Resultados" no se muestra.
     },
     // Rediseño 2026: etiquetas, filtros y "Proyectos de este servicio".
     // Todos opcionales para no invalidar proyectos existentes.

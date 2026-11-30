@@ -18,7 +18,7 @@ export const footerSiteLinks = navigation.slice(0, 4);
 export const shared = {
   cta: "Cuéntanos qué necesitas",
   whatsappCta: "Escríbenos por WhatsApp",
-  menuNote: "No necesitas tener definida la solución técnica.",
+  menuNote: "Cuéntanos qué necesitas; la solución la definimos juntos.",
   description: "Software a medida para resolver necesidades empresariales.",
   scope: [
     ["Entender la necesidad", "Objetivos, usuarios y problemas concretos."],
@@ -33,7 +33,7 @@ export const shared = {
     ],
     [
       "Proponemos",
-      "Preparamos una propuesta personalizada, sin precios automáticos.",
+      "Preparamos una propuesta a la medida de tu negocio.",
     ],
   ],
 } as const;
@@ -59,7 +59,7 @@ export const home = {
   },
   method: {
     title: "De una conversación a un alcance concreto",
-    text: "Antes de hablar de precios, entendemos tu operación. La propuesta económica se prepara de forma personalizada, sin precios automáticos.",
+    text: "Primero entendemos tu operación; después te presentamos una propuesta a tu medida.",
     action: "Empecemos por conversar",
   },
   projects: { title: "Proyectos recientes", action: "Ver todos los proyectos" },
@@ -73,9 +73,9 @@ export const servicesPage = {
   possibilities: "Posibilidades",
   action: "Explorar este servicio",
   closing: {
-    before: "¿No sabes cuál te",
+    before: "¿Cuál te",
     highlight: "corresponde?",
-    text: "Puedes describir el problema sin elegir una tecnología.",
+    text: "Cuéntanos el problema; la tecnología la elegimos juntos.",
   },
 } as const;
 
@@ -88,7 +88,7 @@ export const serviceDetail = {
   projectsTitle: "Proyectos de este servicio",
   projectsAction: "Ver todos los proyectos",
   faqTitle: "Dudas antes de comenzar",
-  faqIntro: "Si tu pregunta no está aquí, escríbenos y la conversamos.",
+  faqIntro: "¿Otra duda? Escríbenos y la conversamos.",
   closingText: "La conversación permite evaluar alcance y posibilidades.",
 } as const;
 
@@ -150,7 +150,7 @@ export const services = [
     heroImage: ["servicio-sistemas-encabezado", "Ilustración de un sistema con tablas, inventario y lista de tareas"],
     scope: {
       title: "Primero entendemos cómo trabaja tu equipo",
-      text: "Revisamos contigo cómo circula hoy la información para proponer solo lo que de verdad simplifica tu operación.",
+      text: "Revisamos contigo cómo circula hoy la información para proponer lo que de verdad simplifica tu operación.",
       action: "Cuéntanos cómo trabajan",
       steps: [
         ["Conocer tu operación", "Quién registra qué, dónde y con qué herramientas."],
@@ -178,7 +178,7 @@ export const services = [
       ],
       [
         "Procesos manuales",
-        "Evaluar qué pasos conviene simplificar sin automatizar por inercia.",
+        "Definir qué pasos conviene simplificar.",
       ],
       [
         "Herramientas conectadas",
@@ -244,7 +244,7 @@ export const services = [
       ],
       [
         "¿Una app siempre es mejor que una web?",
-        "No. Una solución web puede cubrir la necesidad con menor complejidad.",
+        "Una solución web puede cubrir la necesidad con menor complejidad.",
       ],
     ],
   },
@@ -253,7 +253,7 @@ export const services = [
 export const about = {
   title: "Poqata desarrolla software a partir de necesidades reales.",
   intro:
-    "Somos una marca dedicada al desarrollo de soluciones digitales a medida para empresas. El trabajo comienza entendiendo el problema, no imponiendo una tecnología.",
+    "Desarrollamos soluciones digitales a medida para empresas. Empezamos por entender el problema; la tecnología viene después.",
   principles: [
     [
       "Escucha y contexto",
@@ -277,10 +277,10 @@ export const about = {
   closing: {
     before: "¿Conversamos sobre lo que",
     highlight: "necesitas?",
-    text: "El alcance y presupuesto se determinan para cada caso.",
+    text: "Te respondemos con una propuesta pensada para tu negocio.",
   },
   collaboration:
-    "Los equipos y responsabilidades se organizan según las necesidades de cada encargo. No se presenta una nómina o trayectoria individual sin información pública aprobada.",
+    "Armamos el equipo según lo que pide cada proyecto.",
 } as const;
 
 // Proyectos y Artículos · Figma 2138:1214 y 2139:1135.
@@ -289,14 +289,14 @@ export const collections = {
     name: "Proyectos",
     title: "Proyectos que podemos mostrar con contexto y autorización.",
     intro:
-      "Cada proyecto indica qué se desarrolló, su naturaleza y la evidencia disponible; nunca atribuimos resultados no comprobados.",
+      "Cada proyecto cuenta qué construimos y para quién.",
     emptyTitle: "Próximamente más proyectos",
     emptyText:
       "Publicamos proyectos cuando cuentan con contexto, evidencia y autorización.",
     closing: {
       before: "¿Tienes una necesidad que quieres",
       highlight: "resolver?",
-      text: "El alcance y presupuesto se determinan para cada caso.",
+      text: "Te respondemos con una propuesta pensada para tu negocio.",
     },
   },
   articulos: {
@@ -322,8 +322,8 @@ export const projectDetail = {
   visit: "Visitar el sitio",
   context: "Contexto y objetivo",
   developed: "Qué se desarrolló",
-  evidence: "Evidencia y límites",
-  evidenceStatement: "Solo publicamos resultados que el cliente pueda respaldar.",
+  evidence: "Resultados",
+  evidenceStatement: "Lo que logró el proyecto.",
   service: "Servicio",
   site: "Sitio",
   otherOne: "Otro proyecto",
@@ -332,7 +332,7 @@ export const projectDetail = {
   closing: {
     before: "¿Buscas una solución con necesidades",
     highlight: "similares?",
-    text: "El alcance y presupuesto se determinan para cada caso.",
+    text: "Te respondemos con una propuesta pensada para tu negocio.",
   },
 } as const;
 
@@ -358,15 +358,15 @@ export const contact = {
   whatsappLabel: "Otro canal",
   whatsappTitle: "También puedes escribir por WhatsApp.",
   whatsappText:
-    "Abre una conversación desde tu aplicación. Esto no significa que el mensaje haya sido enviado.",
+    "Escríbenos directo desde tu celular o tu computadora.",
   whatsappAction: "Escribir por WhatsApp",
   afterTitle: "Después de escribir",
   intro:
-    "No necesitas una especificación técnica. Describe tu necesidad y elige formulario o WhatsApp.",
+    "Cuéntanos tu necesidad con tus palabras, por formulario o por WhatsApp.",
   after: [
-    "Revisamos la información.",
-    "Puede ser necesaria una aclaración.",
-    "Se evalúa el alcance.",
-    "Si corresponde, se prepara una propuesta.",
+    "Leemos tu necesidad.",
+    "Te escribimos para conversar.",
+    "Definimos juntos el alcance.",
+    "Te enviamos una propuesta.",
   ],
 } as const;

@@ -221,8 +221,7 @@ export function ComplaintForm() {
           </div>
         </dl>
         <p>
-          Enviamos una copia a <strong>{receipt.copySentTo}</strong>. Si no la
-          ves en unos minutos, revisa la carpeta de correo no deseado.
+          Enviamos una copia a <strong>{receipt.copySentTo}</strong>.
         </p>
         <Action href="/" variant="secondary">
           Volver al inicio
@@ -249,8 +248,7 @@ export function ComplaintForm() {
           </div>
         </div>
         <p className="form-intro">
-          Completa los campos marcados con *. Te enviaremos una copia de esta
-          hoja a tu correo.
+          Te enviaremos una copia de esta hoja a tu correo.
         </p>
         {!registrationEnabled && state === "idle" && (
           <p className="form-pending">
@@ -525,14 +523,14 @@ export function ComplaintForm() {
               name="kind"
               value="Reclamo"
               title="Reclamo"
-              text="No estoy conforme con el servicio o producto."
+              text="Disconformidad con el servicio o producto."
               defaultChecked
             />
             <Choice
               name="kind"
               value="Queja"
               title="Queja"
-              text="Me molestó la atención recibida."
+              text="Malestar por la atención recibida."
             />
           </div>
         </div>

@@ -173,3 +173,9 @@ Cada página tiene ahora su escritorio en 1440 px con los valores reales de la w
 | 18 Política de cookies | 2190:5127 |
 
 Pendiente de pasar a la escala nueva: 11.4 Estados del formulario, 16.4 Hoja registrada y 19 Aviso de cookies (siguen a escala 1920). Inicio 1920 también ajustado a 72 de aire superior en el hero.
+
+## Tono de los textos
+
+No hay notas aclaratorias. Si un texto necesita una aclaración, el texto o la interfaz está mal planteado y se corrige ahí: se dice lo que Poqata hace y lo que la persona obtiene, en positivo y directo. Nada de "no hacemos X", "sin precios automáticos", "esto no significa que…", avisos de ayuda permanentes bajo los campos ni secciones vacías con "pendiente" o "pronto": si no hay contenido (por ejemplo, resultados de un proyecto), la sección no se muestra. Solo quedan los textos que la ley impone tal cual (leyenda del Indecopi en la hoja de reclamación) y los mensajes de error reales cuando ocurren.
+
+Contacto: mientras el envío en línea no esté activo, el botón dice "Enviar por WhatsApp" y abre WhatsApp con el mensaje armado a partir del formulario, en lugar de mostrar un aviso.

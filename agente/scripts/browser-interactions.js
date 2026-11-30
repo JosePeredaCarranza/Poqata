@@ -57,7 +57,7 @@ async (page) => {
   assert(
     (await page
       .getByRole("alert")
-      .filter({ hasText: "Tu consulta no se ha enviado" })
+      .filter({ hasText: "No pudimos enviar tu consulta" })
       .count()) === 1,
     "Aviso de envío pendiente",
   );

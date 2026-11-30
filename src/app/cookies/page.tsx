@@ -4,7 +4,6 @@ import {
   LegalChip,
   LegalDocument,
   LegalList,
-  LegalNote,
   LegalSection,
   LegalTable,
 } from "@/components/legal-document";
@@ -69,7 +68,7 @@ export default function CookiesPage() {
             [
               "_ga",
               "Google Analytics",
-              "Distinguir visitantes sin identificarte por tu nombre.",
+              "Distinguir visitas de forma anónima.",
               "2 años",
               <LegalChip key="a1" tone="accent">
                 Analítica
@@ -86,7 +85,6 @@ export default function CookiesPage() {
             ],
           ]}
         />
-        <p>No usamos cookies de publicidad ni de redes sociales.</p>
       </LegalSection>
 
       <LegalSection id="eleccion" number={3} title={sections[2].title}>
@@ -94,18 +92,14 @@ export default function CookiesPage() {
           items={[
             [
               "Necesarias:",
-              "siempre activas. Sin ellas el sitio no podría recordar tu elección.",
+              "siempre activas; recuerdan tu elección.",
             ],
             [
               "Analíticas:",
-              "solo se activan si las aceptas. Si las rechazas, Google Analytics no se carga.",
+              "se activan cuando las aceptas.",
             ],
           ]}
         />
-        <LegalNote>
-          Rechazar las cookies analíticas no cambia nada de lo que puedes hacer
-          en el sitio.
-        </LegalNote>
       </LegalSection>
 
       <LegalSection id="cambiar" number={4} title={sections[3].title}>

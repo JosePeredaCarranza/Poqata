@@ -28,7 +28,7 @@ export function validateInquiry(value: Inquiry): InquiryErrors {
   const errors: InquiryErrors = {};
   if (!value.name.trim()) errors.name = "Escribe tu nombre.";
   if (!value.email.trim() && !value.phone.trim())
-    errors.contact = "Completa al menos uno: correo electrónico o teléfono.";
+    errors.contact = "Déjanos un correo o un teléfono para responderte.";
   if (
     value.email.trim() &&
     !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.email.trim())

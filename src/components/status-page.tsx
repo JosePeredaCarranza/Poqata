@@ -8,7 +8,7 @@ const states = {
   missing: {
     note: "404",
     title: "No encontramos esta página.",
-    text: "Es posible que la dirección sea incorrecta o que el contenido ya no esté disponible.",
+    text: "Revisa la dirección o vuelve al inicio.",
     image: "estado-404",
     alt: "Ilustración de un poste con señales y un mapa",
     tone: "peach",
@@ -16,7 +16,7 @@ const states = {
   retired: {
     note: "Contenido retirado",
     title: "Este contenido ya no está disponible.",
-    text: "No mostramos publicaciones retiradas ni enlaces a detalles despublicados.",
+    text: "Te dejamos otras páginas que pueden servirte.",
     image: "estado-contenido-retirado",
     alt: "Ilustración de un documento guardado en una caja de archivo",
     tone: "peach",
@@ -24,7 +24,7 @@ const states = {
   error: {
     note: "Error temporal",
     title: "No pudimos mostrar este contenido.",
-    text: "Se produjo un problema temporal. Tu consulta no se ha enviado desde esta pantalla. Puedes volver a Inicio o intentarlo más tarde.",
+    text: "Tuvimos un problema temporal. Intenta de nuevo en unos minutos o vuelve a Inicio.",
     image: "estado-error-temporal",
     alt: "Ilustración de un enchufe desconectado y una llave de herramientas",
     tone: "orange",

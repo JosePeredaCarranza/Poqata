@@ -184,6 +184,7 @@ export function ProjectDetail({ project }: { project: Project }) {
         </div>
       </section>
 
+{project.evidence && (
       <section
         className="container case-evidence"
         aria-labelledby="caso-evidencia"
@@ -198,6 +199,7 @@ export function ProjectDetail({ project }: { project: Project }) {
           <p>{project.evidence}</p>
         </div>
       </section>
+      )}
 
       {others.length > 0 && (
         <section

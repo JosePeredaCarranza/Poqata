@@ -6,63 +6,63 @@
       "status": 200
     },
     {
-      "route": "/servicios/",
+      "route": "/servicios",
       "status": 200
     },
     {
-      "route": "/servicios/desarrollo-web/",
+      "route": "/servicios/desarrollo-web",
       "status": 200
     },
     {
-      "route": "/servicios/sistemas-empresariales-personalizados/",
+      "route": "/servicios/sistemas-empresariales-personalizados",
       "status": 200
     },
     {
-      "route": "/servicios/aplicaciones-moviles/",
+      "route": "/servicios/aplicaciones-moviles",
       "status": 200
     },
     {
-      "route": "/nosotros/",
+      "route": "/nosotros",
       "status": 200
     },
     {
-      "route": "/contacto/",
+      "route": "/contacto",
       "status": 200
     },
     {
-      "route": "/proyectos/",
+      "route": "/proyectos",
       "status": 200
     },
     {
-      "route": "/articulos/",
+      "route": "/articulos",
       "status": 200
     },
     {
-      "route": "/privacidad/",
+      "route": "/privacidad",
       "status": 200
     },
     {
-      "route": "/cookies/",
+      "route": "/cookies",
       "status": 200
     },
     {
-      "route": "/libro-de-reclamaciones/",
+      "route": "/libro-de-reclamaciones",
       "status": 200
     },
     {
-      "route": "/ruta-inexistente/",
+      "route": "/ruta-inexistente",
       "status": 404
     },
     {
-      "route": "/proyectos/no-publicado/",
+      "route": "/proyectos/no-publicado",
       "status": 404
     },
     {
-      "route": "/articulos/retirado/",
+      "route": "/articulos/retirado",
       "status": 404
     },
     {
-      "route": "/textos/inicio/",
+      "route": "/textos/inicio",
       "status": 404
     }
   ],

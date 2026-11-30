@@ -54,6 +54,7 @@ export function SiteFooter({ legal = {} }: { legal?: FooterLegal }) {
                 srcSet={`${basePath}/images/legal/libro-reclamaciones-206.avif 1x, ${basePath}/images/legal/libro-reclamaciones-412.avif 2x`}
               />
               <img
+            draggable={false}
                 src={`${basePath}/images/legal/libro-reclamaciones-206.webp`}
                 srcSet={`${basePath}/images/legal/libro-reclamaciones-412.webp 2x`}
                 alt="Libro de Reclamaciones"

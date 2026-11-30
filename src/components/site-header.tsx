@@ -79,6 +79,7 @@ export function SiteHeader({ whatsappUrl }: { whatsappUrl: string | null }) {
           onClick={() => close(false)}
         >
           <img
+            draggable={false}
             src={`${basePath}/brand/horizontal-color-on-light.svg`}
             alt=""
             width="159"

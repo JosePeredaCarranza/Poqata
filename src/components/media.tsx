@@ -53,6 +53,9 @@ export function Media({
           loading={priority ? "eager" : "lazy"}
           fetchPriority={priority ? "high" : undefined}
           decoding="async"
+          // Disuade copiar la imagen: sin arrastre ni menú "Guardar imagen".
+          draggable={false}
+          onContextMenu={(event) => event.preventDefault()}
           ref={(node) => {
             if (node?.complete && node.naturalWidth) setLoaded(true);
           }}

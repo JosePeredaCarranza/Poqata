@@ -34,7 +34,9 @@ jobs:
       - name: Compilar y verificar el sitio
         run: npm run site:build:local -- --snapshot "${{ steps.publication.outputs.revision }}"
         env:
-          SITE_URL: ${{ steps.pages.outputs.base_url }}
+          # El dominio pasa por Cloudflare, que sirve HTTPS; GitHub no puede
+          # forzarlo y su base_url sale en http. Se fija la URL pública real.
+          SITE_URL: ${{ vars.SITE_URL || 'https://www.poqata.com' }}
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
           GA_MEASUREMENT_ID: ${{ vars.GA_MEASUREMENT_ID }}
       - run: npm run site:test

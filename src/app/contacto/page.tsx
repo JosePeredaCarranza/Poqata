@@ -9,7 +9,7 @@ import "./contacto.css";
 export const metadata = pageMetadata(
   "Contacto",
   "Cuéntanos la necesidad de software de tu negocio. No necesitas una especificación técnica.",
-  "/contacto/",
+  "/contacto",
 );
 
 // Contacto · Figma 2142:1152. Sin cierre: la página ya es la conversación.

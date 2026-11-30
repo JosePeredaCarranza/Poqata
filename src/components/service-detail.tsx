@@ -24,7 +24,7 @@ export function ServiceDetail({ service }: { service: Service }) {
     <main id="contenido" className="service-detail">
       <PageHero
         name={service.name}
-        parent={{ label: "Servicios", href: "/servicios/" }}
+        parent={{ label: "Servicios", href: "/servicios" }}
         title={service.name}
         intro={service.intro}
         editorialField="intro"
@@ -96,7 +96,7 @@ export function ServiceDetail({ service }: { service: Service }) {
             id="proyectos-servicio"
             title={serviceDetail.projectsTitle}
             action={
-              <Action href="/proyectos/" variant="secondary">
+              <Action href="/proyectos" variant="secondary">
                 {serviceDetail.projectsAction}
               </Action>
             }

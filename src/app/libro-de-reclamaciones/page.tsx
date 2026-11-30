@@ -7,7 +7,7 @@ import "./libro.css";
 export const metadata = pageMetadata(
   "Libro de Reclamaciones",
   "Registra un reclamo o una queja sobre el servicio de Poqata. Respondemos por escrito en un plazo máximo de 15 días hábiles.",
-  "/libro-de-reclamaciones/",
+  "/libro-de-reclamaciones",
 );
 
 // Libro de Reclamaciones · Figma 2170:1281.

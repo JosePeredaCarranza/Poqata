@@ -99,9 +99,9 @@ export function SiteHeader({ whatsappUrl }: { whatsappUrl: string | null }) {
         </nav>
         <div className="header-actions">
           <Link
-            href="/contacto/"
+            href="/contacto"
             className="header-contact"
-            aria-current={active("/contacto/") ? "page" : undefined}
+            aria-current={active("/contacto") ? "page" : undefined}
           >
             Contacto
           </Link>

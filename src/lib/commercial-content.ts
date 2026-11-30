@@ -3,15 +3,15 @@
 // Rediseño 2026 (Figma 2114:796, 2142:1509, 2115:868).
 export const navigation = [
   { href: "/", label: "Inicio" },
-  { href: "/servicios/", label: "Servicios" },
-  { href: "/proyectos/", label: "Proyectos" },
-  { href: "/nosotros/", label: "Nosotros" },
-  { href: "/articulos/", label: "Artículos" },
-  { href: "/contacto/", label: "Contacto" },
+  { href: "/servicios", label: "Servicios" },
+  { href: "/proyectos", label: "Proyectos" },
+  { href: "/nosotros", label: "Nosotros" },
+  { href: "/articulos", label: "Artículos" },
+  { href: "/contacto", label: "Contacto" },
 ] as const;
 // Escritorio: el logo lleva a Inicio y Contacto va junto al botón principal.
 export const headerLinks = navigation.filter(
-  (item) => item.href !== "/" && item.href !== "/contacto/",
+  (item) => item.href !== "/" && item.href !== "/contacto",
 );
 export const footerSiteLinks = navigation.slice(0, 4);
 

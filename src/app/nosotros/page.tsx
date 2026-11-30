@@ -8,7 +8,7 @@ import { publishedPage } from "@/lib/published-content";
 import { pageMetadata } from "@/lib/site";
 import "./nosotros.css";
 
-export const metadata = pageMetadata("Nosotros", about.intro, "/nosotros/");
+export const metadata = pageMetadata("Nosotros", about.intro, "/nosotros");
 
 // Nosotros · Figma 2138:1100.
 export default function AboutPage() {

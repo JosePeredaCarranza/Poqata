@@ -37,17 +37,17 @@ export function SiteFooter({ legal = {} }: { legal?: FooterLegal }) {
               <p id="footer-contact" className="footer-heading">
                 Contacto
               </p>
-              <Link href="/contacto/">Formulario</Link>
+              <Link href="/contacto">Formulario</Link>
               {whatsappUrl && (
                 <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
                   WhatsApp
                   <span className="visually-hidden"> (se abre en una pestaña nueva)</span>
                 </a>
               )}
-              <Link href="/articulos/">Artículos técnicos</Link>
+              <Link href="/articulos">Artículos técnicos</Link>
             </nav>
           </div>
-          <Link href="/libro-de-reclamaciones/" className="footer-complaints">
+          <Link href="/libro-de-reclamaciones" className="footer-complaints">
             <picture>
               <source
                 type="image/avif"
@@ -71,8 +71,8 @@ export function SiteFooter({ legal = {} }: { legal?: FooterLegal }) {
             {holder && <span>{holder}</span>}
           </p>
           <nav aria-label="Información legal" className="footer-legal-links">
-            <Link href="/privacidad/">Política de privacidad</Link>
-            <Link href="/cookies/">Política de cookies</Link>
+            <Link href="/privacidad">Política de privacidad</Link>
+            <Link href="/cookies">Política de cookies</Link>
             <CookieSettingsButton />
           </nav>
         </div>

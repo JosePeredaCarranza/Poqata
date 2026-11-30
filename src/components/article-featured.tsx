@@ -25,7 +25,7 @@ export function ArticleFeatured({ article }: { article: TechnicalArticle }) {
     (item) => item.slug === article.relatedServiceSlug,
   );
   const visual = serviceVisual[article.relatedServiceSlug];
-  const href = `/articulos/${article.slug}/`;
+  const href = `/articulos/${article.slug}`;
   return (
     <article className="article-featured">
       {visual && (

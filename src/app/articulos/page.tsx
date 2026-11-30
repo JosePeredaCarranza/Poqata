@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/site";
 export const metadata = pageMetadata(
   "Artículos técnicos",
   collections.articulos.intro,
-  "/articulos/",
+  "/articulos",
 );
 
 // Artículos técnicos · Figma 2139:1135. El más reciente va destacado; la
@@ -36,7 +36,7 @@ export default function ArticlesPage() {
             data-service={article.relatedServiceSlug || "otros"}
           >
             <ArticleCard
-              href={`/articulos/${article.slug}/`}
+              href={`/articulos/${article.slug}`}
               topic={article.topic}
               title={article.title}
               summary={article.summary || article.question}

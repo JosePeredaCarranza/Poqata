@@ -16,7 +16,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const service = services.find((item) => item.slug === slug);
   return service
-    ? pageMetadata(service.name, service.intro, `/servicios/${slug}/`)
+    ? pageMetadata(service.name, service.intro, `/servicios/${slug}`)
     : {};
 }
 export default async function ServicePage({

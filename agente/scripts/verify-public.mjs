@@ -6,17 +6,17 @@ import { startStaticServer } from "../../scripts/static-server.mjs";
 const root = resolve("out");
 const routes = [
   "/",
-  "/servicios/",
-  "/servicios/desarrollo-web/",
-  "/servicios/sistemas-empresariales-personalizados/",
-  "/servicios/aplicaciones-moviles/",
-  "/nosotros/",
-  "/contacto/",
-  "/proyectos/",
-  "/articulos/",
-  "/privacidad/",
-  "/cookies/",
-  "/libro-de-reclamaciones/",
+  "/servicios",
+  "/servicios/desarrollo-web",
+  "/servicios/sistemas-empresariales-personalizados",
+  "/servicios/aplicaciones-moviles",
+  "/nosotros",
+  "/contacto",
+  "/proyectos",
+  "/articulos",
+  "/privacidad",
+  "/cookies",
+  "/libro-de-reclamaciones",
 ];
 const server = await startStaticServer(root);
 const results = [];
@@ -43,10 +43,10 @@ try {
     results.push({ route, status: response.status });
   }
   for (const route of [
-    "/ruta-inexistente/",
-    "/proyectos/no-publicado/",
-    "/articulos/retirado/",
-    "/textos/inicio/",
+    "/ruta-inexistente",
+    "/proyectos/no-publicado",
+    "/articulos/retirado",
+    "/textos/inicio",
   ]) {
     const response = await fetch(server.origin + route);
     assert.equal(response.status, 404);

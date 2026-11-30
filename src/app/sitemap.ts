@@ -8,20 +8,20 @@ export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     "/",
-    "/servicios/",
-    ...services.map((item) => `/servicios/${item.slug}/`),
-    "/proyectos/",
-    "/nosotros/",
-    "/contacto/",
-    "/articulos/",
-    "/privacidad/",
-    "/cookies/",
-    "/libro-de-reclamaciones/",
+    "/servicios",
+    ...services.map((item) => `/servicios/${item.slug}`),
+    "/proyectos",
+    "/nosotros",
+    "/contacto",
+    "/articulos",
+    "/privacidad",
+    "/cookies",
+    "/libro-de-reclamaciones",
     ...(publishedContent()?.projects || []).map(
-      (item) => `/proyectos/${item.slug}/`,
+      (item) => `/proyectos/${item.slug}`,
     ),
     ...(publishedContent()?.articles || []).map(
-      (item) => `/articulos/${item.slug}/`,
+      (item) => `/articulos/${item.slug}`,
     ),
   ].map((path) => ({ url: `${siteUrl}${path}` }));
 }

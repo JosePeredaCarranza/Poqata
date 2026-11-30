@@ -18,7 +18,7 @@ export async function generateMetadata({
     (item) => item.slug === slug,
   );
   return project
-    ? pageMetadata(project.title, project.summary, `/proyectos/${slug}/`)
+    ? pageMetadata(project.title, project.summary, `/proyectos/${slug}`)
     : {};
 }
 export default async function Page({

@@ -13,7 +13,7 @@ export function buttonClass(variant: ButtonVariant = "primary") {
 }
 
 export function Action({
-  href = "/contacto/",
+  href = "/contacto",
   children = shared.cta,
   variant = "primary",
   icon = <Arrow />,

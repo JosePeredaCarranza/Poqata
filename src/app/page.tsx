@@ -52,7 +52,7 @@ export default function HomePage() {
           {services.map((service, index) => (
             <ServiceCard
               key={service.key}
-              href={`/servicios/${service.slug}/`}
+              href={`/servicios/${service.slug}`}
               title={service.name}
               description={service.card}
               tone={tones[index]}
@@ -90,7 +90,7 @@ export default function HomePage() {
             id="home-projects-title"
             title={home.projects.title}
             action={
-              <Action href="/proyectos/" variant="secondary">
+              <Action href="/proyectos" variant="secondary">
                 {home.projects.action}
               </Action>
             }

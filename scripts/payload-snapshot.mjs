@@ -175,7 +175,7 @@ export async function captureSnapshot(
     const extras = {};
     const service = clean(doc.relatedServiceSlug, 80);
     if (service) {
-      if (!destinations.some((item) => item.route === `/servicios/${service}/`))
+      if (!destinations.some((item) => item.route === `/servicios/${service}`))
         throw new Error("Servicio relacionado no válido.");
       extras.relatedServiceSlug = service;
     }

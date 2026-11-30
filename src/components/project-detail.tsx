@@ -38,7 +38,7 @@ export function ProjectDetail({ project }: { project: Project }) {
       <header className="container case-hero">
         <Breadcrumbs
           items={[
-            { label: "Proyectos", href: "/proyectos/" },
+            { label: "Proyectos", href: "/proyectos" },
             { label: project.title },
           ]}
         />
@@ -213,7 +213,7 @@ export function ProjectDetail({ project }: { project: Project }) {
                 : projectDetail.otherMany
             }
             action={
-              <Action href="/proyectos/" variant="secondary">
+              <Action href="/proyectos" variant="secondary">
                 {projectDetail.allProjects}
               </Action>
             }

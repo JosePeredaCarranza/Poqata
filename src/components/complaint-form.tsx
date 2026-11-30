@@ -593,7 +593,7 @@ export function ComplaintForm() {
               </svg>
             </span>
             <span>
-              Leí la <Link href="/privacidad/">Política de privacidad</Link> y
+              Leí la <Link href="/privacidad">Política de privacidad</Link> y
               autorizo el uso de mis datos para atender esta hoja de
               reclamación.
             </span>

@@ -13,7 +13,7 @@ import { pageMetadata } from "@/lib/site";
 export const metadata = pageMetadata(
   "Política de cookies",
   "Qué cookies usa el sitio de Poqata, para qué sirven y cómo cambiar tu elección.",
-  "/cookies/",
+  "/cookies",
 );
 
 const sections = [
@@ -125,7 +125,7 @@ export default function CookiesPage() {
         <p>
           Google puede tratar los datos de Google Analytics en servidores fuera
           del Perú. Más detalles sobre cómo protegemos tus datos en la{" "}
-          <Link href="/privacidad/">Política de privacidad</Link>.
+          <Link href="/privacidad">Política de privacidad</Link>.
         </p>
       </LegalSection>
 

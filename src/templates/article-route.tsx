@@ -21,7 +21,7 @@ export async function generateMetadata({
     ? pageMetadata(
         article.title,
         article.summary || article.question,
-        `/articulos/${slug}/`,
+        `/articulos/${slug}`,
       )
     : {};
 }

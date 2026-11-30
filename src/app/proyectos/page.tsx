@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/site";
 export const metadata = pageMetadata(
   "Proyectos",
   collections.proyectos.intro,
-  "/proyectos/",
+  "/proyectos",
 );
 
 // Proyectos · Figma 2138:1214.

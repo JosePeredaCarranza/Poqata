@@ -6,17 +6,17 @@ async (page) => {
   });
   const routes = [
     "/",
-    "/servicios/",
-    "/servicios/desarrollo-web/",
-    "/servicios/sistemas-empresariales-personalizados/",
-    "/servicios/aplicaciones-moviles/",
-    "/nosotros/",
-    "/contacto/",
-    "/proyectos/",
-    "/articulos/",
-    "/privacidad/",
-    "/cookies/",
-    "/libro-de-reclamaciones/",
+    "/servicios",
+    "/servicios/desarrollo-web",
+    "/servicios/sistemas-empresariales-personalizados",
+    "/servicios/aplicaciones-moviles",
+    "/nosotros",
+    "/contacto",
+    "/proyectos",
+    "/articulos",
+    "/privacidad",
+    "/cookies",
+    "/libro-de-reclamaciones",
   ];
   const results = [];
   for (const width of [1440, 834, 390, 320]) {

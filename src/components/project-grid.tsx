@@ -20,7 +20,7 @@ export function ProjectGrid({
           data-service={project.relatedServiceSlug || "otros"}
         >
           <ProjectCard
-            href={`/proyectos/${project.slug}/`}
+            href={`/proyectos/${project.slug}`}
             headingLevel={headingLevel}
             title={project.title}
             summary={project.summary}

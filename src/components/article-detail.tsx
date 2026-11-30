@@ -39,7 +39,7 @@ export function ArticleDetail({ article }: { article: TechnicalArticle }) {
       <header className="container article-hero">
         <Breadcrumbs
           items={[
-            { label: "Artículos técnicos", href: "/articulos/" },
+            { label: "Artículos técnicos", href: "/articulos" },
             { label: article.title },
           ]}
         />
@@ -85,7 +85,7 @@ export function ArticleDetail({ article }: { article: TechnicalArticle }) {
                 </ul>
               </section>
             )}
-            <Link href="/articulos/" className="article-back">
+            <Link href="/articulos" className="article-back">
               <span aria-hidden="true">&larr;</span> {articleDetail.back}
             </Link>
           </article>
@@ -97,7 +97,7 @@ export function ArticleDetail({ article }: { article: TechnicalArticle }) {
               <p>{articleDetail.relatedLabel}</p>
               <h2 id="servicio-relacionado">{service.name}</h2>
               <p className="article-related-text">{service.card}</p>
-              <Action href={`/servicios/${service.slug}/`} variant="secondary">
+              <Action href={`/servicios/${service.slug}`} variant="secondary">
                 {articleDetail.relatedAction}
               </Action>
             </aside>
@@ -117,7 +117,7 @@ export function ArticleDetail({ article }: { article: TechnicalArticle }) {
             {others.map((item) => (
               <ArticleCard
                 key={item.slug}
-                href={`/articulos/${item.slug}/`}
+                href={`/articulos/${item.slug}`}
                 topic={item.topic}
                 title={item.title}
                 summary={item.summary || item.question}

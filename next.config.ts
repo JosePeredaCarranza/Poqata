@@ -20,7 +20,7 @@ const nextConfig: NextConfig = {
   agentRules: false,
   output: "export",
   distDir: process.env.POQATA_LOCAL_OUTPUT_DIR || undefined,
-  trailingSlash: true,
+  trailingSlash: false,
   basePath: process.env.BASE_PATH || "",
   turbopack: { root: process.cwd() },
   ...(process.env.POQATA_PUBLIC_APPROVAL_ID

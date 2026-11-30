@@ -51,7 +51,7 @@ export function StatusPage({ kind }: { kind: keyof typeof states }) {
         <p className="status-lead">{state.text}</p>
         <div className="status-actions">
           <Action href="/">Volver a Inicio</Action>
-          <Action href="/servicios/" variant="secondary">
+          <Action href="/servicios" variant="secondary">
             Ver servicios
           </Action>
         </div>

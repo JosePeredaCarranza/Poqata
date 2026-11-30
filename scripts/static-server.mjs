@@ -20,7 +20,10 @@ export async function startStaticServer(directory, port = 0) {
     catch { response.writeHead(400).end(); return; }
     let candidate = resolve(root, "." + pathname);
     if (!candidate.startsWith(root + sep) && candidate !== root) { response.writeHead(404).end(); return; }
-    if (existsSync(candidate) && statSync(candidate).isDirectory()) candidate = resolve(candidate, "index.html");
+    // Igual que GitHub Pages sin barra final: /ruta -> ruta.html; carpeta -> index.html.
+    const isFile = (path) => existsSync(path) && statSync(path).isFile();
+    if (!isFile(candidate) && isFile(candidate + ".html")) candidate += ".html";
+    else if (existsSync(candidate) && statSync(candidate).isDirectory()) candidate = resolve(candidate, "index.html");
     const found = existsSync(candidate) && statSync(candidate).isFile();
     if (!found) candidate = resolve(root, "404.html");
     if (!existsSync(candidate)) { response.writeHead(404).end(); return; }

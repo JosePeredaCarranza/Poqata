@@ -11,7 +11,7 @@ import "./servicios.css";
 export const metadata = pageMetadata(
   "Servicios",
   "Tres tipos de soluciones digitales: desarrollo web, sistemas empresariales personalizados y aplicaciones móviles.",
-  "/servicios/",
+  "/servicios",
 );
 
 const visuals = {
@@ -61,7 +61,7 @@ export default function ServicesPage() {
                     <dd>{service.possibilities}</dd>
                   </div>
                 </dl>
-                <Action href={`/servicios/${service.slug}/`} variant="secondary">
+                <Action href={`/servicios/${service.slug}`} variant="secondary">
                   {servicesPage.action}
                   <span className="visually-hidden">: {service.name}</span>
                 </Action>

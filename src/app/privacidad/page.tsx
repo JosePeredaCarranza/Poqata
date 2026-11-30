@@ -15,7 +15,7 @@ import { pageMetadata } from "@/lib/site";
 export const metadata = pageMetadata(
   "Política de privacidad",
   "Qué datos recogemos en el sitio de Poqata, para qué los usamos y cómo ejercer tus derechos.",
-  "/privacidad/",
+  "/privacidad",
 );
 
 const sections = [
@@ -206,7 +206,7 @@ export default function PrivacyPage() {
         <p>
           Usamos una cookie necesaria para recordar tu elección y, solo si las
           aceptas, cookies de Google Analytics para medir visitas. El detalle
-          está en la <Link href="/cookies/">Política de cookies</Link>.
+          está en la <Link href="/cookies">Política de cookies</Link>.
         </p>
         <CookieSettingsButton variant="secondary" />
       </LegalSection>

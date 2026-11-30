@@ -48,10 +48,10 @@ async (page) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   const footer = page.getByRole("navigation", { name: "Navegación al pie" });
   for (const [name, path] of [
-    ["Servicios", "/servicios/"],
-    ["Proyectos", "/proyectos/"],
-    ["Nosotros", "/nosotros/"],
-    ["Contacto", "/contacto/"],
+    ["Servicios", "/servicios"],
+    ["Proyectos", "/proyectos"],
+    ["Nosotros", "/nosotros"],
+    ["Contacto", "/contacto"],
     ["Inicio", "/"],
   ]) {
     await footer.getByRole("link", { name, exact: true }).click();

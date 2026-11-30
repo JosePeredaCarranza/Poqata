@@ -363,7 +363,7 @@ export function ContactForm({ whatsappUrl }: { whatsappUrl: string | null }) {
               </svg>
             </span>
             <span>
-              Acepto la <Link href="/privacidad/">Política de privacidad</Link>{" "}
+              Acepto la <Link href="/privacidad">Política de privacidad</Link>{" "}
               y autorizo el uso de mis datos para responder a mi consulta.
             </span>
           </label>

@@ -127,7 +127,7 @@ export function CookieConsent({ gaId }: { gaId: string | null }) {
           <p>
             Usamos Google Analytics para saber qué páginas se visitan y mejorar
             el sitio. Solo lo activamos si aceptas. Más detalles en la{" "}
-            <Link href="/cookies/">Política de cookies</Link>.
+            <Link href="/cookies">Política de cookies</Link>.
           </p>
           <div className="cookie-actions">
             <button
